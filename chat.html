@@ -15,36 +15,40 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
 
-    <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <meta name="theme-color" content="#2563eb"></head>
+  <meta name="theme-color" content="#2563eb">
+</head>
 
-<body data-page="chat" class="font-sans bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+<body data-page="chat"
+  class="font-sans bg-slate-50 text-slate-800 h-screen overflow-hidden flex flex-col antialiased selection:bg-blue-600 selection:text-white">
 
   <!-- Header -->
-  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
+  <header class="shrink-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16 sm:h-20">
         <a href="index.html" class="flex items-center gap-3 group">
-          <img src="LOGO.png" alt="NextStep" class="w-10 h-10 rounded-xl object-cover shadow-md shadow-brand-500/20">
-          <span class="text-2xl font-extrabold text-slate-900 tracking-tight">Next<span
-              class="text-brand-600">Step</span></span>
+          <img src="LOGO.png" alt="NextStep"
+            class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-cover shadow-md shadow-blue-600/15 transition-transform group-hover:scale-105">
+          <span class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+            Next<span class="text-blue-600">Step</span>
+          </span>
         </a>
 
         <nav class="hidden md:flex items-center gap-8">
-          <a href="./index.html"
-            class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Bosh sahifa</a>
+          <a href="./index.html" class="text-sm font-semibold text-slate-600 hover:text-blue-600 transition-colors">Bosh
+            sahifa</a>
           <a href="./profil.html"
-            class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Profil</a>
+            class="text-sm font-semibold text-slate-600 hover:text-blue-600 transition-colors">Profil</a>
         </nav>
 
         <a href="./profil.html"
-          class="flex items-center gap-2.5 px-3 py-1.5 rounded-full hover:bg-slate-100 transition-colors border border-slate-200/60">
+          class="flex items-center gap-2.5 px-3 py-1.5 rounded-full hover:bg-slate-100 transition-colors border border-slate-200/80 bg-white">
           <div
-            class="user-avatar-initial w-8 h-8 rounded-full bg-brand-600 text-white font-bold flex items-center justify-center text-xs">
+            class="user-avatar-initial w-8 h-8 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-xs">
             M</div>
           <span class="user-name-display text-sm font-semibold text-slate-700 hidden sm:inline-block">Mehmon</span>
         </a>
@@ -52,44 +56,57 @@
     </div>
   </header>
 
-  <!-- Main Chat Container -->
-  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 flex flex-col">
+  <!-- Main Chat Container (Sahifa cho'zilmaydi, ichki chat scroll bo'ladi) -->
+  <main class="flex-1 min-h-0 max-w-5xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-6 flex flex-col gap-4">
 
     <!-- Title Section -->
-    <div class="mb-6 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+    <div
+      class="shrink-0 bg-white px-4 py-3.5 sm:px-6 sm:py-4 rounded-2xl border border-slate-200/90 shadow-sm flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
-          <i class="fa-solid fa-headset text-brand-600"></i> Admin bilan Muloqot
+        <h1 class="text-lg sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-base">
+            <i class="fa-solid fa-headset"></i>
+          </span>
+          Admin bilan Muloqot
         </h1>
-        <p class="text-xs sm:text-sm text-slate-500 mt-1">Savollaringiz, darslardagi xatolar yoki takliflaringizni
-          yuboring.</p>
+        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+          Savollaringiz, darslardagi xatolar yoki takliflaringizni yuboring.
+        </p>
       </div>
+
       <div id="authWarningBadge"
-        class="px-3 py-1.5 bg-amber-50 border border-amber-200 rounded-xl text-amber-700 text-xs font-bold flex items-center gap-1.5">
-        <i class="fa-solid fa-triangle-exclamation"><span>Ro'yxatdan o'tilmagan</span></i>
+        class="px-3 py-1.5 bg-amber-50 border border-amber-200 rounded-xl text-amber-700 text-xs font-bold flex items-center gap-1.5 shrink-0">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span>Ro'yxatdan o'tilmagan</span>
       </div>
     </div>
 
-    <!-- Chat Messages Box -->
+    <!-- Chat Messages Box (Faqat shu qism ichida scroll ishlaydi) -->
     <div id="chatMessagesBox"
-      class="flex-1 bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 mb-4 min-h-[250px] max-h-[300px] overflow-y-auto space-y-4 shadow-inner flex flex-col">
+      class="flex-1 min-h-0 bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-6 overflow-y-auto space-y-3.5 shadow-inner flex flex-col">
       <!-- Xabarlar shu yerga dinamik qo'shiladi -->
-      <div class="text-center text-slate-400 py-12 text-sm">
-        <i class="fa-regular fa-comments text-3xl mb-2 text-slate-300"></i>
-        <p>Hozircha xabarlar yo'q. Savolingizni yozib yuboring!</p>
+      <div class="m-auto text-center text-slate-400 py-10 text-sm">
+        <div
+          class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3 text-xl">
+          <i class="fa-regular fa-comments"></i>
+        </div>
+        <p class="font-medium text-slate-500">Hozircha xabarlar yo'q.</p>
+        <p class="text-xs text-slate-400 mt-1">Savol yoki murojaatingizni pastdan yozib yuboring!</p>
       </div>
     </div>
 
     <!-- Message Input Form -->
-    <form id="chatForm" class="bg-white rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3">
-      <input type="text" id="chatInput" required placeholder="Savol yoki murojaatingizni yozing..."
-        class="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-600 text-sm font-medium">
+    <form id="chatForm"
+      class="shrink-0 bg-white p-2 sm:p-2.5 rounded-2xl border border-slate-200/90 shadow-sm flex items-center gap-2 sm:gap-3">
+      <input type="text" id="chatInput" required autocomplete="off" placeholder="Savol yoki murojaatingizni yozing..."
+        class="flex-1 min-w-0 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 text-sm font-medium text-slate-800 placeholder:text-slate-400 transition-all">
       <button type="submit"
-        class="px-6 py-3 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-md transition-all flex items-center gap-2 shrink-0">
-        <span>Yuborish</span>
+        class="px-4 py-2.5 sm:px-6 sm:py-3 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold rounded-xl shadow-md shadow-blue-600/20 transition-all flex items-center gap-2 shrink-0 text-sm cursor-pointer">
+        <span class="hidden sm:inline">Yuborish</span>
         <i class="fa-solid fa-paper-plane text-xs"></i>
       </button>
     </form>
+
   </main>
 
   <!-- Login/Register Required Modal -->
@@ -97,29 +114,40 @@
     class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div
       class="bg-white w-full max-w-md rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 text-center border border-slate-100">
-      <div class="w-16 h-16 bg-brand-50 text-brand-600 rounded-2xl mx-auto flex items-center justify-center text-2xl">
+      <div class="w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl mx-auto flex items-center justify-center text-2xl">
         <i class="fa-solid fa-user-lock"></i>
       </div>
       <div>
         <h3 class="text-xl font-bold text-slate-900">Tizimga kirish talab etiladi</h3>
-        <p class="text-xs sm:text-sm text-slate-500 mt-1.5">Admin bilan muloqot qilish va xabarlaringiz saqlanishi uchun
-          avval ro'yxatdan o'ting yoki kiring.</p>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">
+          Admin bilan muloqot qilish va xabarlaringiz saqlanishi uchun avval ro'yxatdan o'ting yoki kiring.
+        </p>
       </div>
       <div class="flex flex-col gap-3">
         <a href="./profil.html"
-          class="w-full py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-md transition-all text-sm">
+          class="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md shadow-blue-600/20 transition-all text-sm">
           Profilga o'tib kirish
         </a>
-        <button onclick="document.getElementById('chatAuthModal').style.display='none'"
-          class="text-xs text-slate-400 hover:text-slate-600 font-semibold">
+        <button type="button" id="closeChatAuthModalBtn"
+          class="text-xs text-slate-400 hover:text-slate-600 font-semibold py-1 cursor-pointer">
           Yopish
         </button>
       </div>
     </div>
   </div>
 
- 
-<script type="module" src="./app.js"></script>
+  <script>
+    const closeAuthModalBtn = document.getElementById('closeChatAuthModalBtn');
+    const authModal = document.getElementById('chatAuthModal');
+    if (closeAuthModalBtn && authModal) {
+      closeAuthModalBtn.addEventListener('click', () => {
+        authModal.classList.add('hidden');
+        authModal.classList.remove('flex');
+      });
+    }
+  </script>
+
+  <script type="module" src="./app.js"></script>
 </body>
 
 </html>
