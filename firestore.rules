@@ -1,14 +1,7 @@
 rules_version = '2';
 
 // ============================================================================
-// NextStep — Firestore xavfsizlik qoidalari
-//
-// QANDAY QO'LLASH:
-//   1. Firebase Console → Firestore Database → Rules
-//   2. Shu faylning mazmunini nusxalab, "Publish" tugmasini bosing.
-//
-// MUHIM: ADMIN_EMAILS ro'yxatini app.js faylidagi bilan BIR XIL qiling.
-// Bu yerdagi ro'yxat — haqiqiy himoya, app.js dagisi faqat interfeys uchun.
+// NextStep — Firestore xavfsizlik qoidalari (Tuzatilgan versiya)
 // ============================================================================
 
 service cloud.firestore {
@@ -22,30 +15,30 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid == uid;
     }
 
-    // Admin emaillari — app.js dagi ADMIN_EMAILS bilan bir xil bo'lishi shart.
+    // Admin email tekshiruvi (Lower-case va xavfsiz shaklda)
     function isAdmin() {
-      return isSignedIn() && request.auth.token.email in [
-        'alimardon201101@gmail.com'
-      ];
+      return isSignedIn() 
+        && request.auth.token != null 
+        && 'email' in request.auth.token 
+        && request.auth.token.email.lower() in [
+          'alimardon201101@gmail.com'
+        ];
     }
 
     // Foydalanuvchi hujjati: ism, email, progress, test tarixi, yozishmalar
     match /users/{uid} {
 
-      // Egasi o'z hujjatini, admin esa barchasini o'qiy oladi (admin panel ro'yxati uchun).
+      // Egasi o'z hujjatini, admin esa barchasini o'qiy oladi.
       allow read: if isOwner(uid) || isAdmin();
 
-      // Yangi hujjatni faqat egasi yaratadi.
+      // Yangi hujjatni faqat egasi (ro'yxatdan o'tganda) yaratadi.
       allow create: if isOwner(uid);
 
-      // Egasi hujjatini to'liq yangilay oladi.
-      // Admin faqat "messages" maydonini o'zgartira oladi (javob yozish uchun).
-      allow update: if isOwner(uid)
-                    || (isAdmin()
-                        && request.resource.data.diff(resource.data)
-                             .affectedKeys().hasOnly(['messages']));
+      // Egasi o'z hujjatini yangilay oladi (xabar yuborganda ham).
+      // Admin ham foydalanuvchiga javob yozish (messages) uchun yangilay oladi.
+      allow update: if isOwner(uid) || isAdmin();
 
-      // O'chirish — faqat egasi (hisobni tozalash).
+      // O'chirish — faqat egasi.
       allow delete: if isOwner(uid);
     }
 
