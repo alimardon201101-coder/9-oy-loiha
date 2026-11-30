@@ -1,0 +1,198 @@
+/* =====================================================================
+   NextStep — iOS uslubidagi mobil interfeys (glass + pastki navigatsiya)
+   ---------------------------------------------------------------------
+   Bu fayl Tailwind'dan keyin ulanadi, shuning uchun bu yerdagi qiymatlar
+   mavjud utility klasslarni ustidan yozadi. Faqat qo'shimcha komponent
+   klasslar — Tailwind'ni qayta build qilish shart emas.
+   ===================================================================== */
+
+/* ---------- 1. Yumshoq "aurora" fon (glass effekt ko'rinishi uchun) ---------- */
+body[data-page="home"],
+body[data-page="chat"],
+body[data-page="profile"],
+body[data-page="certificate"] {
+  background-color: #f5f7fb;
+  background-image:
+    radial-gradient(55rem 38rem at 12% -12%, rgba(59, 130, 246, 0.20), transparent 62%),
+    radial-gradient(48rem 34rem at 92% -6%, rgba(139, 92, 246, 0.16), transparent 62%),
+    radial-gradient(46rem 32rem at 50% 112%, rgba(16, 185, 129, 0.14), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Pastki navigatsiya kontentni to'sib qo'ymasligi uchun joy */
+@media (max-width: 767px) {
+  body[data-page="home"],
+  body[data-page="profile"],
+  body[data-page="certificate"] {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 96px);
+  }
+
+  body[data-page="chat"] main {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 92px);
+  }
+}
+
+/* ---------- 2. Glass panellar ---------- */
+.ns-glass,
+.ns-glass-strong {
+  border-radius: 1.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.66);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.ns-glass-strong {
+  border-color: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  backdrop-filter: blur(26px) saturate(185%);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Sticky header uchun glass (burchaklarsiz) */
+.ns-glass-bar {
+  background: rgba(255, 255, 255, 0.72) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.55);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset;
+}
+
+/* Maksimal yumaloq burchak (qirrasi yo'q) */
+.ns-pill {
+  border-radius: 9999px !important;
+}
+
+.ns-round {
+  border-radius: 1.75rem !important;
+}
+
+/* ---------- 3. Pastki suzuvchi navigatsiya ---------- */
+.ns-bottom-nav {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+  transform: translateX(-50%);
+  z-index: 45;
+  width: calc(100% - 20px);
+  max-width: 430px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 7px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.62);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  backdrop-filter: blur(24px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 14px 38px rgba(15, 23, 42, 0.18), 0 2px 6px rgba(15, 23, 42, 0.06);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ns-bottom-nav__item {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 9px 2px 8px;
+  border-radius: 9999px;
+  color: #64748b;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  transition: color 0.18s ease, background-color 0.18s ease, transform 0.14s ease;
+}
+
+.ns-bottom-nav__item svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.ns-bottom-nav__item:active {
+  transform: scale(0.94);
+}
+
+.ns-bottom-nav__item.is-active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 55%, #1d4ed8 100%);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+}
+
+/* Mobil emas — pastki navigatsiya kerak emas */
+@media (min-width: 768px) {
+  .ns-bottom-nav {
+    display: none;
+  }
+}
+
+/* Pastki navigatsiya kontent ustiga tushmasin */
+.ns-with-bottom-nav {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 96px);
+}
+
+@media (min-width: 768px) {
+  .ns-with-bottom-nav {
+    padding-bottom: 0;
+  }
+}
+
+/* ---------- 4. Kichik ekranlarda teginish qulayligi ---------- */
+@media (max-width: 767px) {
+  /* iOS'da input fokusida sahifa zoom bo'lmasin */
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+
+  .ns-tap {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Harakatni kamaytirish sozlamasi hurmat qilinadi */
+@media (prefers-reduced-motion: reduce) {
+  .ns-bottom-nav__item {
+    transition: none;
+  }
+}
+
+/* ---------- 5. Mobil uchun yumshoqroq burchaklar (qirrasi sezilmasin) ---------- */
+@media (max-width: 767px) {
+  .rounded-2xl {
+    border-radius: 1.5rem;
+  }
+
+  .rounded-3xl {
+    border-radius: 2rem;
+  }
+}
+
+/* ---------- 6. Juda tor ekranlarda nav yozuvlari ---------- */
+.ns-bottom-nav__item span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+@media (max-width: 359px) {
+  .ns-bottom-nav__item {
+    font-size: 9px;
+  }
+
+  .ns-bottom-nav__item svg {
+    width: 18px;
+    height: 18px;
+  }
+}

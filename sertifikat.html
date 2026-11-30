@@ -3,11 +3,12 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Sertifikatlar | NextStep</title>
   <meta name="description" content="NextStep kursini yakunlab, raqamli sertifikat oling: ismingiz, kurs nomi va sana bilan PNG sertifikat.">
   <link rel="canonical" href="https://nextstep-uz.netlify.app/sertifikat.html">
   <link rel="stylesheet" href="./assets/tailwind.css">
+  <link rel="stylesheet" href="./assets/mobile-ui.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -106,6 +107,26 @@
   <canvas id="certificate-canvas" width="1600" height="1130" class="hidden"></canvas>
 
   <script type="module" src="./app.js"></script>
+  <!-- Mobil pastki navigatsiya (iOS uslubi) -->
+  <nav class="ns-bottom-nav" aria-label="Asosiy navigatsiya">
+    <a href="./index.html" class="ns-bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.7 12 3.5l9 7.2"/><path d="M5.6 9.4V20.5h12.8V9.4"/></svg>
+      <span>Bosh sahifa</span>
+    </a>
+    <a href="./index.html#kurslar" class="ns-bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7.2c-2-1.4-4.6-1.8-7.3-1.4V19c2.7-.4 5.3 0 7.3 1.4"/><path d="M12 7.2c2-1.4 4.6-1.8 7.3-1.4V19c-2.7-.4-5.3 0-7.3 1.4"/><path d="M12 7.2v13.2"/></svg>
+      <span>Kurslar</span>
+    </a>
+    <a href="./chat.html" class="ns-bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.8a7.7 7.7 0 0 1-7.7 7.7H7.6L3.5 22v-6.9a7.7 7.7 0 0 1 7.7-7.7h1.6a7.7 7.7 0 0 1 7.7 7.7Z"/></svg>
+      <span>Chat</span>
+    </a>
+    <a href="./profil.html" class="ns-bottom-nav__item is-active" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20.4c.8-3.6 3.7-5.5 7.2-5.5s6.4 1.9 7.2 5.5"/></svg>
+      <span>Profil</span>
+    </a>
+  </nav>
+
 </body>
 
 </html>

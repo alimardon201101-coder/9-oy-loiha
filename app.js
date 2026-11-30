@@ -1472,9 +1472,12 @@ function initChatPage() {
 
   const emptyState = () => {
     box.innerHTML = `
-      <div class="text-center text-slate-400 py-12 text-sm">
-        <i class="fa-regular fa-comments text-3xl mb-2 text-slate-300"></i>
-        <p>Hozircha xabarlar yo'q. Savolingizni yozib yuboring!</p>
+      <div class="m-auto text-center text-slate-400 py-8 text-sm">
+        <div class="w-11 h-11 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-2.5 text-lg">
+          <i class="fa-regular fa-comments"></i>
+        </div>
+        <p class="font-medium text-slate-500">Hozircha xabarlar yo'q.</p>
+        <p class="text-xs text-slate-400 mt-0.5">Savol yoki murojaatingizni pastdan yozib yuboring!</p>
       </div>`;
   };
 
@@ -1506,9 +1509,9 @@ function initChatPage() {
       paintUser(null);
       if (authBadge) authBadge.classList.remove("hidden");
       box.innerHTML = `
-        <div class="text-center text-slate-400 py-12 text-sm">
+        <div class="m-auto text-center text-slate-400 py-10 text-sm">
           <i class="fa-solid fa-lock text-3xl mb-2 text-amber-500"></i>
-          <p>Xabarlarni ko'rish va yozish uchun <a href="./profil.html" class="text-brand-600 font-bold underline">ro'yxatdan o'ting</a>.</p>
+          <p class="mx-auto max-w-[18rem] leading-relaxed">Xabarlarni ko'rish va yozish uchun <a href="./profil.html" class="text-brand-600 font-bold underline">ro'yxatdan o'ting</a>.</p>
         </div>`;
       return;
     }
@@ -1529,7 +1532,10 @@ function initChatPage() {
     event.preventDefault();
     const user = auth.currentUser;
     if (!user) {
-      if (authModal) authModal.style.display = "flex";
+      if (authModal) {
+        authModal.classList.remove("hidden");
+        authModal.classList.add("flex");
+      }
       return;
     }
 

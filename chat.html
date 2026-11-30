@@ -3,12 +3,13 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Admin bilan Muloqot va Murojaat | NextStep</title>
   <meta name="description" content="NextStep adminiga savol, taklif yoki darslardagi xatolar haqida xabar yuboring.">
   <link rel="canonical" href="https://nextstep-uz.netlify.app/chat.html">
   <!-- Tailwind CSS CDN -->
   <link rel="stylesheet" href="./assets/tailwind.css">
+  <link rel="stylesheet" href="./assets/mobile-ui.css">
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <!-- Google Fonts -->
@@ -27,13 +28,13 @@
   class="font-sans bg-slate-50 text-slate-800 h-[100dvh] overflow-hidden flex flex-col antialiased selection:bg-blue-600 selection:text-white">
 
   <!-- Header -->
-  <header class="shrink-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+  <header class="shrink-0 z-40 ns-glass-bar border-b border-slate-200/80">
     <div class="max-w-5xl mx-auto px-3 sm:px-6">
-      <div class="flex items-center justify-between h-14 sm:h-16">
-        <a href="index.html" class="flex items-center gap-2.5 group">
+      <div class="flex items-center justify-between gap-2 h-14 sm:h-16">
+        <a href="index.html" class="flex items-center gap-2.5 group min-w-0">
           <img src="LOGO.png" alt="NextStep"
-            class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl object-cover shadow-md shadow-blue-600/15 transition-transform group-hover:scale-105">
-          <span class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
+            class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl object-cover shrink-0 shadow-md shadow-blue-600/15 transition-transform group-hover:scale-105">
+          <span class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight truncate">
             Next<span class="text-blue-600">Step</span>
           </span>
         </a>
@@ -45,13 +46,13 @@
             class="text-sm font-semibold text-slate-600 hover:text-blue-600 transition-colors">Profil</a>
         </nav>
 
-        <a href="./profil.html"
-          class="flex items-center gap-2 px-2.5 py-1 rounded-full hover:bg-slate-100 transition-colors border border-slate-200/80 bg-white">
+        <a href="./profil.html" title="Profil"
+          class="flex items-center gap-2 px-2.5 py-1 rounded-full hover:bg-slate-100 transition-colors border border-slate-200/80 bg-white shrink-0">
           <div
             class="user-avatar-initial w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-xs">
             M</div>
           <span
-            class="user-name-display text-xs sm:text-sm font-semibold text-slate-700 hidden sm:inline-block">Mehmon</span>
+            class="user-name-display text-xs sm:text-sm font-semibold text-slate-700 hidden sm:inline-block max-w-[9rem] truncate">Mehmon</span>
         </a>
       </div>
     </div>
@@ -62,9 +63,9 @@
 
     <!-- Title Section -->
     <div
-      class="shrink-0 bg-white px-3.5 py-2.5 sm:px-5 sm:py-3 rounded-2xl border border-slate-200/90 shadow-sm flex items-center justify-between gap-2">
+      class="shrink-0 ns-glass px-3.5 py-2.5 sm:px-5 sm:py-3 flex items-center justify-between gap-2">
       <div class="min-w-0">
-        <h1 class="text-base sm:text-xl font-extrabold text-slate-900 flex items-center gap-2 truncate">
+        <h1 class="text-base sm:text-xl font-extrabold text-slate-900 flex items-center gap-2 min-w-0">
           <span
             class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-xs sm:text-sm shrink-0">
             <i class="fa-solid fa-headset"></i>
@@ -77,7 +78,7 @@
       </div>
 
       <div id="authWarningBadge"
-        class="px-2.5 py-1 bg-amber-50 border border-amber-200 rounded-lg text-amber-700 text-[11px] font-bold flex items-center gap-1 shrink-0">
+        class="hidden flex px-2.5 py-1.5 bg-amber-50 border border-amber-200 rounded-lg text-amber-700 text-[11px] font-bold items-center gap-1.5 shrink-0">
         <i class="fa-solid fa-triangle-exclamation"></i>
         <span class="hidden sm:inline">Ro'yxatdan o'tilmagan</span>
       </div>
@@ -85,7 +86,7 @@
 
     <!-- Chat Messages Box -->
     <div id="chatMessagesBox"
-      class="flex-1 min-h-0 bg-white rounded-2xl border border-slate-200/90 p-3 sm:p-5 overflow-y-auto space-y-2.5 shadow-inner flex flex-col max-h-[calc(100%-4.5rem)] sm:max-h-[calc(100%-5.5rem)]">
+      class="flex-1 min-h-0 ns-glass-strong p-3 sm:p-5 overflow-y-auto overscroll-contain flex flex-col gap-2.5">
       <!-- Xabarlar shu yerga dinamik qo'shiladi -->
       <div class="m-auto text-center text-slate-400 py-8 text-sm">
         <div
@@ -99,11 +100,12 @@
 
     <!-- Message Input Form -->
     <form id="chatForm"
-      class="shrink-0 bg-white p-1.5 sm:p-2 rounded-2xl border border-slate-200/90 shadow-sm flex items-center gap-2">
-      <input type="text" id="chatInput" required autocomplete="off" placeholder="Savol yoki murojaatingizni yozing..."
-        class="flex-1 min-w-0 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 text-sm font-medium text-slate-800 placeholder:text-slate-400 transition-all">
-      <button type="submit"
-        class="px-3.5 py-2 sm:px-5 sm:py-2.5 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold rounded-xl shadow-md shadow-blue-600/20 transition-all flex items-center gap-1.5 shrink-0 text-sm cursor-pointer">
+      class="shrink-0 ns-glass p-1.5 sm:p-2 flex items-center gap-2">
+      <input type="text" id="chatInput" required autocomplete="off" enterkeyhint="send" maxlength="2000"
+        aria-label="Xabar matni" placeholder="Savol yoki murojaatingizni yozing..."
+        class="flex-1 min-w-0 ns-pill px-4 py-2.5 bg-white/80 border border-white/80 focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 text-base sm:text-sm font-medium text-slate-800 placeholder:text-slate-400 transition-all">
+      <button type="submit" aria-label="Yuborish"
+        class="ns-pill px-4 py-2.5 sm:px-5 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold rounded-xl shadow-md shadow-blue-600/20 transition-all flex items-center gap-1.5 shrink-0 text-sm cursor-pointer">
         <span class="hidden sm:inline">Yuborish</span>
         <i class="fa-solid fa-paper-plane text-xs"></i>
       </button>
@@ -112,7 +114,7 @@
   </main>
 
   <!-- Login/Register Required Modal -->
-  <div id="chatAuthModal"
+  <div id="chatAuthModal" role="dialog" aria-modal="true" aria-labelledby="chatAuthModalTitle"
     class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div
       class="bg-white w-full max-w-md rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 text-center border border-slate-100">
@@ -120,7 +122,7 @@
         <i class="fa-solid fa-user-lock"></i>
       </div>
       <div>
-        <h3 class="text-xl font-bold text-slate-900">Tizimga kirish talab etiladi</h3>
+        <h3 id="chatAuthModalTitle" class="text-xl font-bold text-slate-900">Tizimga kirish talab etiladi</h3>
         <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">
           Admin bilan muloqot qilish va xabarlaringiz saqlanishi uchun avval ro'yxatdan o'ting yoki kiring.
         </p>
@@ -139,17 +141,51 @@
   </div>
 
   <script>
-    const closeAuthModalBtn = document.getElementById('closeChatAuthModalBtn');
-    const authModal = document.getElementById('chatAuthModal');
-    if (closeAuthModalBtn && authModal) {
-      closeAuthModalBtn.addEventListener('click', () => {
-        authModal.classList.add('hidden');
+    (function () {
+      const authModal = document.getElementById('chatAuthModal');
+      const closeBtn = document.getElementById('closeChatAuthModalBtn');
+      if (!authModal) return;
+
+      // Modal `hidden` klassi bilan yopiq turadi. Yopishda inline `display`
+      // qiymati qolib ketmasligi uchun uni ham tozalaymiz (aks holda
+      // inline uslub `hidden` klassini bekor qilib, modal yopilmaydi).
+      function closeAuthModal() {
+        authModal.style.display = '';
         authModal.classList.remove('flex');
+        authModal.classList.add('hidden');
+      }
+
+      closeBtn?.addEventListener('click', closeAuthModal);
+      authModal.addEventListener('click', (event) => {
+        if (event.target === authModal) closeAuthModal();
       });
-    }
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !authModal.classList.contains('hidden')) closeAuthModal();
+      });
+    })();
   </script>
 
   <script type="module" src="./app.js"></script>
+  <!-- Mobil pastki navigatsiya (iOS uslubi) -->
+  <nav class="ns-bottom-nav" aria-label="Asosiy navigatsiya">
+    <a href="./index.html" class="ns-bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.7 12 3.5l9 7.2"/><path d="M5.6 9.4V20.5h12.8V9.4"/></svg>
+      <span>Bosh sahifa</span>
+    </a>
+    <a href="./index.html#kurslar" class="ns-bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7.2c-2-1.4-4.6-1.8-7.3-1.4V19c2.7-.4 5.3 0 7.3 1.4"/><path d="M12 7.2c2-1.4 4.6-1.8 7.3-1.4V19c-2.7-.4-5.3 0-7.3 1.4"/><path d="M12 7.2v13.2"/></svg>
+      <span>Kurslar</span>
+    </a>
+    <a href="./chat.html" class="ns-bottom-nav__item is-active" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.8a7.7 7.7 0 0 1-7.7 7.7H7.6L3.5 22v-6.9a7.7 7.7 0 0 1 7.7-7.7h1.6a7.7 7.7 0 0 1 7.7 7.7Z"/></svg>
+      <span>Chat</span>
+    </a>
+    <a href="./profil.html" class="ns-bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20.4c.8-3.6 3.7-5.5 7.2-5.5s6.4 1.9 7.2 5.5"/></svg>
+      <span>Profil</span>
+    </a>
+  </nav>
+
 </body>
 
 </html>
