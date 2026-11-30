@@ -317,12 +317,15 @@ function closeRegisterModal() {
 }
 
 async function registerWithGoogle() {
+  document.dispatchEvent(new CustomEvent("ns:auth-loading", { detail: { loading: true } }));
   try {
     const result = await signInWithPopup(auth, googleProvider);
     notify(`Xush kelibsiz, ${currentName(result.user)}!`, "success");
     closeRegisterModal();
   } catch (error) {
     notify("Google orqali kirishda xatolik: " + error.message, "error");
+  } finally {
+    document.dispatchEvent(new CustomEvent("ns:auth-loading", { detail: { loading: false } }));
   }
 }
 
@@ -1730,10 +1733,10 @@ const MONTHS_UZ = [
 ];
 
 const COURSE_PAGES = {
-  english: "./kurslar/ing.html",
-  korean: "./kurslar/kor.html",
-  russian: "./kurslar/rus.html",
-  german: "./kurslar/nem.html"
+  english: "./kurslar/kurs.html?lang=english",
+  korean: "./kurslar/kurs.html?lang=korean",
+  russian: "./kurslar/kurs.html?lang=russian",
+  german: "./kurslar/kurs.html?lang=german"
 };
 
 function uzbekDate(date = new Date()) {
@@ -2153,9 +2156,12 @@ function passwordScore(value) {
 }
 
 function setAuthLoading(loading) {
+  // Umumiy UI (assets/ui.js) tepadagi yuklanish indikatorini shu event orqali ko'rsatadi
+  document.dispatchEvent(new CustomEvent("ns:auth-loading", { detail: { loading } }));
   const button = $("authSubmit");
   if (!button) return;
   button.disabled = loading;
+  button.classList.toggle("is-loading", loading);
   button.textContent = loading ? "Kuting..." : (authMode === "register" ? "Ro'yxatdan o'tish" : "Kirish");
 }
 
@@ -2366,10 +2372,10 @@ function detectPage() {
   if (file.includes("sertifikat")) return "certificate";
   if (file.includes("chat")) return "chat";
   if (file.includes("profil")) return "profile";
-  if (file.includes("test-")) return "quiz";
+  if (file.includes("test-") || file === "test.html") return "quiz";
   if (file.includes("mashq")) return "practice";
   if (file.includes("dictionary")) return "dictionary";
-  if (file.includes("_tili") || file.includes("korean.html")) return "course";
+  if (file.includes("_tili") || file.includes("korean.html") || file.includes("darslar")) return "course";
   return "home";
 }
 

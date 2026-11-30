@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ingliz tili - NextStep</title>
+  <meta name="description" content="Ingliz tili kursi: 180 ta video dars, A1–C1 daraja testi, interaktiv lug'at va talaffuz mashqlari.">
+  <link rel="canonical" href="https://nextstep-uz.netlify.app/kurslar/kurs.html">
+  <link rel="stylesheet" href="../assets/tailwind.css">
+  <link rel="stylesheet" href="../assets/mobile-ui.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    /* Til almashtirgich (JS tomonidan LANGS dan to'ldiriladi) */
+    .ns-lang-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.375rem 0.75rem;
+      border-radius: 9999px;
+      border: 1px solid #dbeafe;
+      background: #ffffff;
+      color: #1e40af;
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 1.25;
+      text-decoration: none;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .ns-lang-chip:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+
+    .ns-lang-chip[aria-current="page"] {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 6px 16px -8px rgba(37, 99, 235, 0.9);
+    }
+
+    .ns-lang-chip:focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+
+    .ns-lang-chip__flag {
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+
+    #langSwitch:empty {
+      display: none;
+    }
+  </style>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#2563eb"></head>
+
+<body data-page="static" class="bg-slate-50 text-slate-800 min-h-screen font-sans">
+  <!-- Header / Navigation -->
+  <header class="bg-white border-b border-blue-100 shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="../index.html#kurslar"
+        class="flex items-center space-x-2 text-blue-600 font-semibold hover:text-blue-800 transition">
+        <i class="fas fa-arrow-left"></i>
+        <span>Bosh sahifaga qaytish</span>
+      </a>
+      <a href="../index.html" class="hidden sm:flex items-center gap-2 shrink-0">
+        <img src="../LOGO.png" alt="NextStep" class="w-8 h-8 rounded-lg object-cover shadow-sm">
+        <span class="text-lg font-extrabold text-slate-900 tracking-tight">Next<span class="text-brand-600">Step</span></span>
+      </a>
+
+      <div class="flex items-center space-x-3 bg-blue-50 px-4 py-1.5 rounded-full border border-blue-100">
+        <span id="courseFlag" class="text-2xl" data-lang-text="flag" aria-hidden="true">🇬🇧</span>
+        <h1 id="courseName" class="text-lg font-bold text-blue-900" data-lang-text="courseName">Ingliz tili kursi</h1>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 py-12">
+    <div class="text-center mb-8">
+      <h2 id="pageHeading" class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-3" data-lang-text="heading">O'quv bo'limini tanlang</h2>
+      <p id="pageSubtitle" class="text-slate-600 max-w-xl mx-auto" data-lang-text="subtitle">Ingliz tilini mukammal o'rganishingiz uchun barcha zaruriy uskunalar va interaktiv darsliklar</p>
+    </div>
+
+    <!-- Til almashtirgich: matnlar LANGS dan JS bilan quriladi -->
+    <nav id="langSwitch" aria-label="Til tanlash" class="flex flex-wrap items-center justify-center gap-2 mb-10"></nav>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" data-picker>
+      <!-- Video Darslik -->
+      <a id="cardDarslar" data-lang-href="darslar" href="darslar.html?lang=english"
+        class="group bg-white border border-blue-100 hover:border-blue-500 rounded-2xl p-6 transition duration-300 shadow-sm hover:shadow-md hover:shadow-blue-500/10 flex flex-col justify-between">
+        <div>
+          <div
+            class="w-14 h-14 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition duration-300">
+            <i class="fas fa-play-circle"></i>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-blue-600 transition">Video darsliklar</h3>
+          <p class="text-slate-600 text-sm" data-lang-text="videoDesc">Interaktiv va tushunarli video darslar to'plami.</p>
+        </div>
+        <div class="mt-8 flex items-center text-blue-600 font-semibold text-sm group-hover:translate-x-1 transition">
+          <span>O'tish</span>
+          <i class="fas fa-arrow-right ml-2"></i>
+        </div>
+      </a>
+
+      <!-- Test -->
+      <a id="cardTest" data-lang-href="test" href="test.html?lang=english"
+        class="group bg-white border border-blue-100 hover:border-blue-500 rounded-2xl p-6 transition duration-300 shadow-sm hover:shadow-md hover:shadow-blue-500/10 flex flex-col justify-between">
+        <div>
+          <div
+            class="w-14 h-14 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition duration-300">
+            <i class="fas fa-file-signature"></i>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-blue-600 transition">Individual Test</h3>
+          <p class="text-slate-600 text-sm" data-lang-text="testDesc">Bilimingizni sinash uchun individual saralangan testlar.</p>
+        </div>
+        <div class="mt-8 flex items-center text-blue-600 font-semibold text-sm group-hover:translate-x-1 transition">
+          <span>O'tish</span>
+          <i class="fas fa-arrow-right ml-2"></i>
+        </div>
+      </a>
+
+      <!-- Interaktiv Lug'at -->
+      <a id="cardLugat" data-lang-href="lugat" href="lugat.html?lang=english"
+        class="group bg-white border border-blue-100 hover:border-blue-500 rounded-2xl p-6 transition duration-300 shadow-sm hover:shadow-md hover:shadow-blue-500/10 flex flex-col justify-between">
+        <div>
+          <div
+            class="w-14 h-14 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition duration-300">
+            <i class="fas fa-book-open"></i>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-blue-600 transition">Interaktiv Lug'at</h3>
+          <p class="text-slate-600 text-sm" data-lang-text="dictionaryDesc">Eng ko'p ishlatiladigan so'zlar va iboralar to'plami.</p>
+        </div>
+        <div class="mt-8 flex items-center text-blue-600 font-semibold text-sm group-hover:translate-x-1 transition">
+          <span>O'tish</span>
+          <i class="fas fa-arrow-right ml-2"></i>
+        </div>
+      </a>
+
+      <!-- Talaffuz Mashqi -->
+      <a id="cardMashq" data-lang-href="mashq" href="mashq.html?lang=english"
+        class="group bg-white border border-blue-100 hover:border-blue-500 rounded-2xl p-6 transition duration-300 shadow-sm hover:shadow-md hover:shadow-blue-500/10 flex flex-col justify-between">
+        <div>
+          <div
+            class="w-14 h-14 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition duration-300">
+            <i class="fas fa-microphone-alt"></i>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-blue-600 transition">Talaffuz mashqi</h3>
+          <p class="text-slate-600 text-sm" data-lang-text="practiceDesc">Ovozli mashqlar orqali so'zlashuvni yaxshilash.</p>
+        </div>
+        <div class="mt-8 flex items-center text-blue-600 font-semibold text-sm group-hover:translate-x-1 transition">
+          <span>O'tish</span>
+          <i class="fas fa-arrow-right ml-2"></i>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <!-- Til parametri (?lang=english|korean|german|russian) — sahifa app.js dan oldin sozlanadi -->
+  <script>
+    (function () {
+      var LANGS = {
+        english: {
+          label: "Ingliz tili",
+          flag: "🇬🇧",
+          courseName: "Ingliz tili kursi",
+          heading: "O'quv bo'limini tanlang",
+          subtitle: "Ingliz tilini mukammal o'rganishingiz uchun barcha zaruriy uskunalar va interaktiv darsliklar",
+          videoDesc: "Interaktiv va tushunarli video darslar to'plami.",
+          testDesc: "Bilimingizni sinash uchun individual saralangan testlar.",
+          dictionaryDesc: "Eng ko'p ishlatiladigan so'zlar va iboralar to'plami.",
+          practiceDesc: "Ovozli mashqlar orqali so'zlashuvni yaxshilash.",
+          meta: "Ingliz tili kursi: 180 ta video dars, A1–C1 daraja testi, interaktiv lug'at va talaffuz mashqlari."
+        },
+        korean: {
+          label: "Koreys tili",
+          flag: "🇰🇷",
+          courseName: "Koreys tili kursi",
+          heading: "O'quv bo'limini tanlang",
+          subtitle: "Hangil va Koreys tili grammatikasini o'rganish bo'limi",
+          videoDesc: "Noldan TOPIK darajasigacha bo'lgan darsliklar.",
+          testDesc: "Koreys tilidagi test topshiriqlari.",
+          dictionaryDesc: "Koreyscha eng muhim so'zlar lug'ati.",
+          practiceDesc: "Koreyscha to'g'ri talaffuz qilish amaliyoti.",
+          meta: "Koreys tili kursi: 126 ta video dars, daraja testi, lug'at va talaffuz mashqlari."
+        },
+        german: {
+          label: "Nemis tili",
+          flag: "🇩🇪",
+          courseName: "Nemis tili kursi",
+          heading: "O'quv bo'limlari",
+          subtitle: "Nemis tilini noldan o'rganish uchun barcha bo'limlar",
+          videoDesc: "Nemis bo'yicha maxsus video darslar.",
+          testDesc: "A1–C1 darajadagi 150 savol, xatolar tahlili bilan.",
+          dictionaryDesc: "Nemischa eng muhim so'zlar lug'ati.",
+          practiceDesc: "Nemischa talaffuzni shakllantirish bo'limi.",
+          meta: "Nemis tili kursi: 100 ta video dars, lug'at va talaffuz mashqlari."
+        },
+        russian: {
+          label: "Rus tili",
+          flag: "🇷🇺",
+          courseName: "Rus tili kursi",
+          heading: "O'quv bo'limlari",
+          subtitle: "Rus tilini noldan o'rganish uchun barcha bo'limlar",
+          videoDesc: "Rus tili bo'yicha maxsus video darslar.",
+          testDesc: "A1–C1 darajadagi 150 savol, xatolar tahlili bilan.",
+          dictionaryDesc: "Ruscha eng muhim so'zlar lug'ati.",
+          practiceDesc: "Ruscha talaffuzni shakllantirish bo'limi.",
+          meta: "Rus tili kursi: 100 ta video dars, lug'at va talaffuz mashqlari."
+        }
+      };
+
+      // Kartalar uchun yagona manzillar (?lang=<lang> JS da qo'shiladi)
+      var PAGES = {
+        darslar: "darslar.html",
+        test: "test.html",
+        lugat: "lugat.html",
+        mashq: "mashq.html"
+      };
+
+      var key = (new URLSearchParams(location.search).get("lang") || "english").toLowerCase();
+      var lang = LANGS[key] ? key : "english";
+      var cfg = LANGS[lang];
+
+      // 1) Body holati (app.js ham shu atributga tayanadi)
+      document.body.dataset.lang = lang;
+
+      // 2) Sarlavha va meta tavsif
+      document.title = cfg.label + " - NextStep";
+      var desc = document.querySelector('meta[name="description"]');
+      if (desc) desc.setAttribute("content", cfg.meta);
+
+      // 3) Tilga bog'liq matnlar: data-lang-text -> LANGS kaliti
+      var nodes = document.querySelectorAll("[data-lang-text]");
+      for (var i = 0; i < nodes.length; i++) {
+        var textKey = nodes[i].getAttribute("data-lang-text");
+        if (typeof cfg[textKey] === "string") nodes[i].textContent = cfg[textKey];
+      }
+
+      // 4) Kartalar havolalari: yangi sahifalar + ?lang=<lang>
+      var cards = document.querySelectorAll("[data-lang-href]");
+      for (var j = 0; j < cards.length; j++) {
+        var base = PAGES[cards[j].getAttribute("data-lang-href")];
+        if (base) cards[j].setAttribute("href", base + "?lang=" + lang);
+      }
+
+      // 5) Til almashtirgich (matnlar faqat LANGS dan olinadi)
+      var switcher = document.getElementById("langSwitch");
+      if (switcher) {
+        Object.keys(LANGS).forEach(function (code) {
+          var chip = document.createElement("a");
+          chip.className = "ns-lang-chip";
+          chip.href = "?lang=" + code;
+          chip.dataset.langCode = code;
+
+          var flagSpan = document.createElement("span");
+          flagSpan.className = "ns-lang-chip__flag";
+          flagSpan.setAttribute("aria-hidden", "true");
+          flagSpan.textContent = LANGS[code].flag;
+
+          var nameSpan = document.createElement("span");
+          nameSpan.textContent = LANGS[code].label;
+
+          chip.appendChild(flagSpan);
+          chip.appendChild(nameSpan);
+          if (code === lang) chip.setAttribute("aria-current", "page");
+          switcher.appendChild(chip);
+        });
+      }
+    })();
+  </script>
+  <script type="module" src="../app.js"></script>
+  <script src="../assets/ui.js" defer></script>
+</body>
+
+</html>

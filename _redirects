@@ -1,0 +1,26 @@
+# Eski mashq sahifalari -> yagona mashq.html
+/kurslar/english_mashq.html    /kurslar/mashq.html?lang=english   301
+/kurslar/korean_mashq.html     /kurslar/mashq.html?lang=korean    301
+/kurslar/german_mashq.html     /kurslar/mashq.html?lang=german    301
+/kurslar/russian_mashq.html    /kurslar/mashq.html?lang=russian   301
+
+# Kurs sahifalari -> yagona JS-sahifalar
+/kurslar/ing.html             /kurslar/kurs.html?lang=english    301
+/kurslar/kor.html             /kurslar/kurs.html?lang=korean     301
+/kurslar/nem.html             /kurslar/kurs.html?lang=german     301
+/kurslar/rus.html             /kurslar/kurs.html?lang=russian    301
+
+/kurslar/ingiliz_tili.html    /kurslar/darslar.html?lang=english 301
+/kurslar/korean.html          /kurslar/darslar.html?lang=korean  301
+/kurslar/nemis_tili.html      /kurslar/darslar.html?lang=german  301
+/kurslar/rus_tili.html        /kurslar/darslar.html?lang=russian 301
+
+/kurslar/ing-dictionary.html  /kurslar/lugat.html?lang=english   301
+/kurslar/kor-dictionary.html  /kurslar/lugat.html?lang=korean    301
+/kurslar/nem-dictionary.html  /kurslar/lugat.html?lang=german    301
+/kurslar/rus-dictionary.html  /kurslar/lugat.html?lang=russian   301
+
+/kurslar/test-ing-test.html   /kurslar/test.html?lang=english    301
+/kurslar/test-kr-test.html    /kurslar/test.html?lang=korean     301
+/kurslar/test-de-test.html    /kurslar/test.html?lang=german     301
+/kurslar/test-ru-test.html    /kurslar/test.html?lang=russian    301

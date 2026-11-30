@@ -21,13 +21,13 @@ body[data-page="certificate"] {
 
 /* Pastki navigatsiya kontentni to'sib qo'ymasligi uchun joy */
 @media (max-width: 767px) {
-  body[data-page="home"],
-  body[data-page="profile"],
-  body[data-page="certificate"] {
+  body.ns-has-nav:not([data-page="chat"]) {
+    padding-bottom: 96px;
     padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 96px);
   }
 
   body[data-page="chat"] main {
+    padding-bottom: 92px;
     padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 92px);
   }
 }
@@ -73,6 +73,7 @@ body[data-page="certificate"] {
 .ns-bottom-nav {
   position: fixed;
   left: 50%;
+  bottom: 10px;
   bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
   transform: translateX(-50%);
   z-index: 45;
@@ -83,11 +84,11 @@ body[data-page="certificate"] {
   gap: 2px;
   padding: 7px;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.62);
-  -webkit-backdrop-filter: blur(24px) saturate(190%);
-  backdrop-filter: blur(24px) saturate(190%);
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  box-shadow: 0 14px 38px rgba(15, 23, 42, 0.18), 0 2px 6px rgba(15, 23, 42, 0.06);
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 14px 38px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -194,5 +195,246 @@ body[data-page="certificate"] {
   .ns-bottom-nav__item svg {
     width: 18px;
     height: 18px;
+  }
+}
+/* ---------- 7. Sahifalar orasidagi o'tish animatsiyasi ---------- */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: ns-vt-out 0.18s ease both;
+}
+
+::view-transition-new(root) {
+  animation: ns-vt-in 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* MUHIM: body uchun faqat opacity animatsiyasi.
+   body'ga transform berilsa, `position: fixed` elementlar (pastki nav)
+   body'ga bog'lanib qoladi va sahifa oxiriga tushib ketadi. */
+@keyframes ns-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ns-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Snapshot (view-transition) uchun transform xavfsiz */
+@keyframes ns-vt-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ns-vt-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(-6px); }
+}
+
+html.ns-page-in body {
+  animation: ns-fade-in 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+html.ns-page-out body {
+  animation: ns-fade-out 0.17s ease both;
+}
+
+/* ---------- 8. Kirish (auth) paytida yuklanish ---------- */
+@keyframes ns-spin {
+  to { transform: rotate(360deg); }
+}
+
+button.is-loading {
+  position: relative;
+  color: transparent !important;
+  pointer-events: none;
+}
+
+button.is-loading::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-top-color: #ffffff;
+  animation: ns-spin 0.7s linear infinite;
+}
+
+#nsTopLoader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  background-image: linear-gradient(90deg, transparent, #2563eb, #60a5fa, transparent);
+  background-size: 45% 100%;
+  background-repeat: no-repeat;
+  animation: ns-bar 1.1s linear infinite;
+}
+
+#nsTopLoader.is-on {
+  opacity: 1;
+}
+
+@keyframes ns-bar {
+  from { background-position: -45% 0; }
+  to { background-position: 145% 0; }
+}
+
+/* ---------- 9. Kurs sahifasida mashq turini tanlash ---------- */
+[data-picker] > a {
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+[data-picker] > a.is-selected {
+  border-color: #2563eb !important;
+  box-shadow: 0 18px 40px rgba(37, 99, 235, 0.22);
+  transform: translateY(-3px);
+}
+
+[data-picker] > a.is-selected::after {
+  content: "✓";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+  animation: ns-pop 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@keyframes ns-pop {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.ns-picker-cta {
+  position: fixed;
+  left: 50%;
+  bottom: 88px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 88px);
+  transform: translate(-50%, 16px);
+  z-index: 44;
+  width: calc(100% - 24px);
+  max-width: 420px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ns-picker-cta.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+.ns-picker-cta__btn {
+  width: 100%;
+  border: 0;
+  border-radius: 9999px;
+  padding: 15px 20px;
+  background: linear-gradient(135deg, #3b82f6, #2563eb 60%, #1d4ed8);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 16px 36px rgba(37, 99, 235, 0.4);
+  transition: transform 0.14s ease;
+}
+
+.ns-picker-cta__btn:active {
+  transform: scale(0.98);
+}
+
+@media (min-width: 768px) {
+  .ns-picker-cta {
+    bottom: 26px;
+  }
+}
+
+
+/* ---------- 10. Mobil: sahifa header'lari siqilib ketmasin ---------- */
+@media (max-width: 639px) {
+  /* Birlashtirilgan kurs sahifalarida logotip joy egallaydi — mobil'da yashirinadi */
+  body[data-page="quiz"] header img,
+  body[data-page="course"] header img,
+  body[data-page="dictionary"] header img {
+    display: none;
+  }
+
+  body[data-page="quiz"] header a,
+  body[data-page="course"] header a,
+  body[data-page="dictionary"] header a {
+    white-space: nowrap;
+  }
+
+  body[data-page="quiz"] header a#langBackLink span,
+  body[data-page="course"] header a#langBackLink span,
+  body[data-page="dictionary"] header a#langBackLink span {
+    max-width: 5.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* Birlashtirilgan kurs sahifalarida oxirgi karta nav ostida qolmasin */
+@media (max-width: 767px) {
+  body[data-page="quiz"],
+  body[data-page="course"],
+  body[data-page="dictionary"] {
+    padding-bottom: 112px;
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 112px);
+  }
+}
+
+/* 400px dan tor ekranlarda header yana siqilmasin: "Bosh sahifaga" faqat ikonka */
+@media (max-width: 400px) {
+  body[data-page="quiz"] header a[href="../index.html"] span,
+  body[data-page="course"] header a[href="../index.html"] span,
+  body[data-page="dictionary"] header a[href="../index.html"] span {
+    display: none;
+  }
+}
+
+/* ---------- 11. Mobil klaviatura ochilganda nav yashiriladi ---------- */
+.ns-bottom-nav {
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.18s ease;
+}
+
+body.ns-kb-open .ns-bottom-nav {
+  transform: translate(-50%, calc(100% + 28px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Chat sahifasida input nav ustida bemalol turishi uchun joy */
+@media (max-width: 767px) {
+  body[data-page="chat"] main {
+    padding-bottom: 108px;
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 108px);
   }
 }

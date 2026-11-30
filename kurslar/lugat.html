@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Lug'at - NextStep</title>
+  <meta name="description" content="O'zbekcha–chet tili interaktiv lug'at: qidiruv, ovozli talaffuz va alifbo tartibida saralash.">
+  <link rel="canonical" href="https://nextstep-uz.netlify.app/kurslar/lugat.html">
+  <link rel="stylesheet" href="../assets/tailwind.css">
+  <link rel="stylesheet" href="../assets/mobile-ui.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    /* Custom Scrollbar for Lessons List */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 8px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 8px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Subtle Glass Effect */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#2563eb">
+</head>
+
+<!-- Bitta lug'at sahifasi, to'rt til: ?lang=english|korean|german|russian (standart — english).
+     Til atributi ataylab yozilmagan: tilni pastdagi skript ?lang= dan o'qib body'ga qo'yadi.
+     Shu sabab app.js dagi initDictionaryPage(lang) to'g'ri tilni oladi. -->
+<body data-page="dictionary" class="bg-slate-50 text-slate-800 min-h-screen font-sans flex flex-col">
+
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200/80 shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+
+      <!-- Logo & Back Button -->
+      <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+        <a href="../index.html" class="inline-flex items-center gap-2 text-slate-600 hover:text-brand-600 font-medium text-sm bg-slate-100 hover:bg-brand-50 px-3 py-2 rounded-xl transition-all duration-200 group shrink-0">
+          <i class="fa-solid fa-arrow-left transition-transform group-hover:-translate-x-1"></i>
+          <span class="hidden sm:inline">Bosh sahifaga</span>
+        </a>
+        <a id="langBackLink" href="./kurs.html?lang=english" class="inline-flex items-center gap-2 text-slate-600 hover:text-brand-600 font-medium text-sm bg-slate-100 hover:bg-brand-50 px-3 py-2 rounded-xl transition-all duration-200 group min-w-0">
+          <i class="fa-solid fa-arrow-left transition-transform group-hover:-translate-x-1"></i>
+          <span id="langBackLabel" class="truncate">Kurs sahifasiga</span>
+        </a>
+        <div class="h-5 w-px bg-slate-200 hidden sm:block"></div>
+        <div class="flex items-center gap-2">
+          <img src="../LOGO.png" alt="NextStep" class="w-9 h-9 rounded-xl object-cover shadow-md shadow-brand-500/20">
+          <span class="font-bold text-xl tracking-tight text-slate-900 hidden sm:inline">Next<span class="text-brand-600">Step</span></span>
+        </div>
+      </div>
+
+      <!-- Course Info Header Badge -->
+      <div class="hidden md:flex items-center gap-2 bg-brand-50 border border-brand-100 text-brand-700 px-4 py-1.5 rounded-full text-xs font-semibold">
+        <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
+        <span id="headerBadge">Lug'at</span>
+      </div>
+
+      <!-- Right Controls: Profile -->
+      <a href="../profil.html" class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-medium text-sm px-4 py-2 rounded-xl transition-all duration-200 shadow-md shadow-brand-500/20 hover:shadow-lg hover:shadow-brand-500/30 shrink-0">
+        <i class="fa-regular fa-user"></i>
+        <span class="hidden sm:inline">Profil</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-4 py-8 flex-grow w-full">
+    <!-- Sahifa sarlavhasi (tilga qarab skript to'ldiradi) -->
+    <div class="mb-6 px-2">
+      <h1 id="pageTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Lug'at</h1>
+      <p id="pageSubtitle" class="text-sm text-slate-500 mt-1">
+        Interaktiv lug'at: qidiruv, ovozli talaffuz va alifbo tartibida saralash.
+      </p>
+    </div>
+
+    <!-- Controls Section -->
+    <div
+      class="bg-white p-6 rounded-2xl border border-blue-100 shadow-sm mb-8 space-y-4 md:space-y-0 md:flex md:items-center md:justify-between md:space-x-4">
+
+      <!-- Search Box with Voice -->
+      <div class="relative flex-grow">
+        <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+        <input type="text" id="searchInput" placeholder="So'z axtaring (O'zbekcha yoki ...)"
+          class="w-full pl-11 pr-12 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-500 text-slate-800 transition">
+        <button id="voiceBtn" title="Ovozli qidiruv" aria-label="Ovozli qidiruv"
+          class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-slate-400 hover:text-blue-600 transition">
+          <i class="fas fa-microphone"></i>
+        </button>
+      </div>
+
+      <!-- Sort Options -->
+      <div class="flex items-center space-x-3">
+        <span class="text-sm font-semibold text-slate-500 whitespace-nowrap"><i class="fas fa-sort mr-1"></i>
+          Tartib:</span>
+        <select id="sortSelect" aria-label="Saralash tartibi"
+          class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-700 font-medium focus:outline-none focus:border-blue-500">
+          <option value="az">A - Z (O'zbekcha)</option>
+          <option value="za">Z - A (O'zbekcha)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Stats & Counter -->
+    <div class="flex justify-between items-center mb-4 px-2">
+      <p id="wordCount" class="text-sm text-slate-500 font-medium">Jami so'zlar: 0</p>
+    </div>
+
+    <!-- Word List Grid -->
+    <div id="wordList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <noscript>
+        <p class="col-span-full text-center py-10 text-slate-500">
+          Lug'atni ko'rish uchun brauzerda JavaScript yoqilgan bo'lishi kerak.
+        </p>
+      </noscript>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-200/80 bg-white py-4 text-center text-xs text-slate-400 mt-6">
+    <p id="footerNote">NextStep &amp; Lug'at © 2026</p>
+  </footer>
+
+  <!-- Til parametri (?lang=english|korean|german|russian) — app.js dan OLDIN ishlaydi -->
+  <script>
+    (function () {
+      var LANGS = {
+        english: { name: "Ingliz tili", adj: "Inglizcha", flag: "🇬🇧", page: "kurs.html?lang=english" },
+        korean: { name: "Koreys tili", adj: "Koreyscha", flag: "🇰🇷", page: "kurs.html?lang=korean" },
+        german: { name: "Nemis tili", adj: "Nemischa", flag: "🇩🇪", page: "kurs.html?lang=german" },
+        russian: { name: "Rus tili", adj: "Ruscha", flag: "🇷🇺", page: "kurs.html?lang=russian" }
+      };
+
+      var requested = (new URLSearchParams(location.search).get("lang") || "english").toLowerCase();
+      var lang = Object.prototype.hasOwnProperty.call(LANGS, requested) ? requested : "english";
+      var cfg = LANGS[lang];
+
+      // app.js dagi boot() shu qiymatni o'qiydi: body.dataset.lang
+      document.body.dataset.lang = lang;
+      document.title = cfg.name + " Lug'ati - NextStep";
+
+      var desc = document.querySelector('meta[name="description"]');
+      if (desc) {
+        desc.setAttribute("content",
+          cfg.adj + "–o'zbekcha interaktiv lug'at: qidiruv, ovozli talaffuz va alifbo tartibida saralash.");
+      }
+
+      function setText(id, value) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = value;
+      }
+
+      // Header: til nomi va "orqaga" havolasi
+      setText("langBackLabel", cfg.name + " sahifasiga");
+      setText("headerBadge", cfg.flag + " " + cfg.name + " lug'ati");
+      var back = document.getElementById("langBackLink");
+      if (back) {
+        back.href = "./" + cfg.page;
+        back.setAttribute("aria-label", cfg.name + " sahifasiga qaytish");
+      }
+
+      // Sarlavha, izoh va qidiruv maydoni
+      setText("pageTitle", cfg.name + " lug'ati");
+      setText("pageSubtitle",
+        "O'zbekcha–" + cfg.adj.toLowerCase() + " lug'at: qidiruv, ovozli talaffuz va alifbo tartibida saralash.");
+      var search = document.getElementById("searchInput");
+      if (search) search.placeholder = "So'z axtaring (O'zbekcha yoki " + cfg.adj + ")...";
+      setText("footerNote", "NextStep & " + cfg.flag + " " + cfg.name + " lug'ati © 2026");
+    })();
+  </script>
+  <script type="module" src="../app.js"></script>
+  <script src="../assets/ui.js" defer></script>
+</body>
+
+</html>

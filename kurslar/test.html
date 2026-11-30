@@ -3,11 +3,12 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>NextStep - Ingliz tili daraja testi</title>
   <meta name="description" content="Ingliz tili daraja testi A1–C1: 150 savol, tasodifiy 10 savollik test va xatolar tahlili.">
-  <link rel="canonical" href="https://nextstep-uz.netlify.app/kurslar/test-ing-test.html">
+  <link rel="canonical" href="https://nextstep-uz.netlify.app/kurslar/test.html">
   <link rel="stylesheet" href="../assets/tailwind.css">
+  <link rel="stylesheet" href="../assets/mobile-ui.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
@@ -41,24 +42,25 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <meta name="theme-color" content="#2563eb"></head>
+  <meta name="theme-color" content="#2563eb">
+</head>
 
-<body data-page="quiz" data-subject="english" class="bg-slate-50 min-h-screen text-slate-800 flex flex-col justify-between">
+<body data-page="quiz" class="bg-slate-50 min-h-screen text-slate-800 flex flex-col justify-between">
   <header
     class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200/80 shadow-sm transition-all duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
 
-      <!-- Logo & Back Button -->
+      <!-- Logo & Back Buttons -->
       <div class="flex items-center gap-4">
         <a href="../index.html"
           class="inline-flex items-center gap-2 text-slate-600 hover:text-brand-600 font-medium text-sm bg-slate-100 hover:bg-brand-50 px-3 py-2 rounded-xl transition-all duration-200 group">
           <i class="fa-solid fa-arrow-left transition-transform group-hover:-translate-x-1"></i>
           <span>Bosh sahifaga</span>
         </a>
-        <a href="./ing.html"
+        <a id="langBackLink" href="./kurs.html?lang=english"
           class="inline-flex items-center gap-2 text-slate-600 hover:text-brand-600 font-medium text-sm bg-slate-100 hover:bg-brand-50 px-3 py-2 rounded-xl transition-all duration-200 group">
           <i class="fa-solid fa-arrow-left transition-transform group-hover:-translate-x-1"></i>
-          <span>ingiliz tili sahifaga</span>
+          <span id="langBackLabel">Ingliz tili</span>
         </a>
         <div class="h-5 w-px bg-slate-200 hidden sm:block"></div>
         <div class="flex items-center gap-2">
@@ -69,10 +71,10 @@
       </div>
 
       <!-- Course Info Header Badge -->
-      <div
+      <div id="headerBadge"
         class="hidden md:flex items-center gap-2 bg-brand-50 border border-brand-100 text-brand-700 px-4 py-1.5 rounded-full text-xs font-semibold">
         <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
-        Ingliz Tili testi
+        <span id="headerBadgeText">Ingliz tili testi</span>
       </div>
 
       <!-- Right Controls: Profile -->
@@ -87,6 +89,11 @@
 
   <!-- Main Content -->
   <main class="max-w-4xl mx-auto w-full px-4 py-8 flex-1">
+
+    <!-- Page Title -->
+    <h1 id="quiz-title" class="text-2xl md:text-3xl font-extrabold text-slate-900 text-center mb-6">
+      Ingliz tili daraja testi
+    </h1>
 
     <!-- Level Selector -->
     <div class="mb-8 bg-white p-2 rounded-2xl border border-slate-100 shadow-sm flex flex-wrap gap-2 justify-center">
@@ -114,12 +121,12 @@
       <div class="mb-6">
         <div class="flex justify-between items-center mb-2 text-sm font-medium text-slate-500">
           <span>Savol <strong id="current-q-num" class="text-blue-600">1</strong> / <span
-              id="total-q-num">20</span></span>
+              id="total-q-num">10</span></span>
           <span id="level-badge"
             class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-bold">A1</span>
         </div>
         <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
-          <div id="progress-bar" class="bg-blue-600 h-full w-[5%] transition-all duration-300"></div>
+          <div id="progress-bar" class="bg-blue-600 h-full w-[10%] transition-all duration-300"></div>
         </div>
       </div>
 
@@ -150,11 +157,12 @@
         class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
         ✓</div>
       <h2 class="text-2xl font-bold text-slate-900 mb-2">Test Yakunlandi!</h2>
-      <p class="text-slate-500 mb-6">Sizning natijangiz quyidagicha:</p>
+      <p id="result-lead" class="text-slate-500 mb-6">Sizning ingliz tili bo'yicha natijangiz:</p>
 
       <div class="bg-slate-50 rounded-2xl p-6 max-w-sm mx-auto mb-6 border border-slate-100">
         <span class="text-sm font-semibold text-slate-500 block mb-1">To'g'ri javoblar</span>
-        <div class="text-4xl font-extrabold text-blue-600"><span id="score-text">0</span> / <span id="total-score-text">10</span></div>
+        <div class="text-4xl font-extrabold text-blue-600"><span id="score-text">0</span> / <span
+            id="total-score-text">10</span></div>
       </div>
 
       <button onclick="restartQuiz()"
@@ -169,7 +177,45 @@
   <footer class="text-center py-6 text-slate-400 text-xs border-t border-slate-100 bg-white">
     © NextStep Ta'lim Platformasi. Barcha huquqlar himoyalangan.
   </footer>
-<script type="module" src="../app.js"></script>
+  <!-- Til parametri (?lang=english|korean|german|russian) — app.js dan OLDIN ishlaydi.
+       app.js `document.body.dataset.subject` ni o'qib initQuizPage(subject) ni chaqiradi;
+       savollar manzili app.js dagi URLS.tests[subject] dan olinadi. -->
+  <script>
+    (function () {
+      var LANGS = {
+        english: { name: "Ingliz tili", page: "kurs.html?lang=english", title: "Ingliz tili daraja testi", result: "Sizning ingliz tili bo'yicha natijangiz:" },
+        korean: { name: "Koreys tili", page: "kurs.html?lang=korean", title: "Koreys tili daraja testi", result: "Sizning koreys tili bo'yicha natijangiz:" },
+        german: { name: "Nemis tili", page: "kurs.html?lang=german", title: "Nemis tili daraja testi", result: "Sizning nemis tili bo'yicha natijangiz:" },
+        russian: { name: "Rus tili", page: "kurs.html?lang=russian", title: "Rus tili daraja testi", result: "Sizning rus tili bo'yicha natijangiz:" }
+      };
+      var key = (new URLSearchParams(location.search).get("lang") || "english").toLowerCase();
+      var lang = LANGS[key] ? key : "english";
+      var cfg = LANGS[lang];
+
+      // app.js shu atribut orqali sahifa tilini aniqlaydi
+      document.body.dataset.subject = lang;
+
+      document.title = "NextStep - " + cfg.title;
+      var desc = document.querySelector('meta[name="description"]');
+      if (desc) desc.setAttribute("content", cfg.title + " A1–C1: 150 savol, tasodifiy 10 savollik test va xatolar tahlili.");
+
+      var back = document.getElementById("langBackLink");
+      if (back) {
+        back.href = "./" + cfg.page;
+        back.setAttribute("aria-label", cfg.name + " sahifasiga qaytish");
+      }
+      var backLabel = document.getElementById("langBackLabel");
+      if (backLabel) backLabel.textContent = cfg.name;
+      var badge = document.querySelector("#headerBadge #headerBadgeText");
+      if (badge) badge.textContent = cfg.name + " testi";
+      var heading = document.getElementById("quiz-title");
+      if (heading) heading.textContent = cfg.title;
+      var lead = document.getElementById("result-lead");
+      if (lead) lead.textContent = cfg.result;
+    })();
+  </script>
+  <script type="module" src="../app.js"></script>
+  <script src="../assets/ui.js" defer></script>
 </body>
 
 </html>

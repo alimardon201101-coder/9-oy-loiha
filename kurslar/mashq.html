@@ -2,21 +2,41 @@
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NextStep | Rus Tili Talaffuz Mashqi</title>
-  <meta name="description" content="Rus tili talaffuz mashqi: ovozli mashqlar, aniqlik foizi va streak statistikasi.">
-  <link rel="canonical" href="https://nextstep-uz.netlify.app/kurslar/russian_mashq.html">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>NextStep | Talaffuz Mashqi</title>
+  <meta name="description" content="Talaffuz mashqi: ovozli mashqlar, aniqlik foizi va streak statistikasi.">
+  <link rel="canonical" href="https://nextstep-uz.netlify.app/kurslar/mashq.html">
     <link rel="stylesheet" href="../assets/tailwind.css">
+  <link rel="stylesheet" href="../assets/mobile-ui.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        .custom-scrollbar::-webkit-scrollbar { width: 4px; height: 4px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 8px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
-        .pulse-ring-red { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); animation: pulse-red 1.5s infinite cubic-bezier(0.66, 0, 0, 1); }
-        @keyframes pulse-red { to { box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); } }
-        .progress-bar-fill { transition: width 0.5s ease-in-out; }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 8px;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+        }
+        .pulse-ring-blue {
+            box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6);
+            animation: pulse-red 1.5s infinite cubic-bezier(0.66, 0, 0, 1);
+        }
+        @keyframes pulse-red {
+            to { box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); }
+        }
+        .progress-bar-fill {
+            transition: width 0.5s ease-in-out;
+        }
     </style>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
@@ -24,7 +44,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#2563eb"></head>
-<body data-page="practice" data-lang="russian" class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
+<body data-page="practice" class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
 
     <!-- Header -->
     <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
@@ -34,9 +54,9 @@
                     <i class="fa-solid fa-arrow-left text-xs"></i>
                     <span class="hidden sm:inline">Bosh sahifa</span>
                 </a>
-                <a href="./rus.html" class="inline-flex items-center gap-1 text-slate-600 hover:text-brand-600 text-xs font-semibold bg-slate-100 hover:bg-brand-50 px-2.5 py-1.5 rounded-lg transition shrink-0">
+                <a id="langBackLink" href="./kurs.html?lang=english" class="inline-flex items-center gap-1 text-slate-600 hover:text-brand-600 text-xs font-semibold bg-slate-100 hover:bg-brand-50 px-2.5 py-1.5 rounded-lg transition shrink-0">
                     <i class="fa-solid fa-book-open text-xs"></i>
-                    <span>Rus tili</span>
+                    <span id="langBackLabel">Ingliz tili</span>
                 </a>
                 <div class="h-4 w-px bg-slate-200 shrink-0"></div>
                 <div class="flex items-center gap-1.5 shrink-0">
@@ -52,15 +72,16 @@
         </div>
     </header>
 
-    <!-- Main Content -->
+    <!-- Main Content Grid -->
     <main class="max-w-7xl mx-auto w-full px-3 sm:px-6 py-4 flex-grow">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
 
-            <!-- Chap: Statistika va So'nggi Natija -->
+            <!-- Chap Tomon: Statistikalar va So'nggi Natija -->
             <div class="lg:col-span-4 space-y-4 order-2 lg:order-1">
+                <!-- Statistika Vidjetlari -->
                 <div class="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm">
                     <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 flex items-center gap-2">
-                        <i class="fa-solid fa-chart-pie text-brand-600"></i> Umumiy Statistika (🇷🇺 Rus tili)
+                        <i class="fa-solid fa-chart-pie text-brand-600"></i> <span id="statTitle">Umumiy Statistika</span>
                     </h3>
                     <div class="grid grid-cols-2 gap-2.5">
                         <div class="bg-slate-50 border border-slate-100 rounded-xl p-3">
@@ -82,6 +103,7 @@
                     </div>
                 </div>
 
+                <!-- Natija Oynasi (Tahlil) -->
                 <div id="result-box" class="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm space-y-3">
                     <div class="flex items-center justify-between pb-2 border-b border-slate-100">
                         <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
@@ -103,16 +125,19 @@
                     </div>
                 </div>
 
+                <!-- Sozlamalar va Tozalash -->
                 <div class="bg-white border border-slate-200/80 rounded-xl p-3 flex items-center justify-between text-xs text-slate-500 shadow-sm">
                     <span class="truncate pr-2"><i class="fa-solid fa-rotate-left text-blue-600 mr-1"></i> Natijalar saqlanadi</span>
                     <button onclick="resetStats()" class="text-rose-500 hover:text-rose-600 font-bold underline shrink-0">Tozalash</button>
                 </div>
             </div>
 
-            <!-- O'ng: Kartochka va Filtrlar -->
+            <!-- O'ng Tomon: Mashq Kartochkasi va Filtrlar -->
             <div class="lg:col-span-8 space-y-4 order-1 lg:order-2">
 
+                <!-- Filtrlar Bar -->
                 <div class="bg-white border border-slate-200/80 rounded-2xl p-3 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <!-- Darajalar -->
                     <div class="flex items-center gap-1 overflow-x-auto w-full sm:w-auto custom-scrollbar pb-1 sm:pb-0">
                         <span class="text-xs text-slate-400 font-bold mr-1 shrink-0">Daraja:</span>
                         <button onclick="setFilterLevel('ALL')" class="level-btn px-2.5 py-1 rounded-lg text-xs font-bold transition bg-brand-600 text-white shrink-0" data-level="ALL">Barchasi</button>
@@ -123,27 +148,32 @@
                         <button onclick="setFilterLevel('C1')" class="level-btn px-2.5 py-1 rounded-lg text-xs font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0" data-level="C1">C1</button>
                     </div>
 
+                    <!-- Rejim: So'z / Gap -->
                     <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/60 text-xs w-full sm:w-auto justify-center shrink-0">
                         <button onclick="setMode('word')" id="mode-word-btn" class="w-1/2 sm:w-auto px-3 py-1 rounded-lg font-bold text-brand-600 bg-white shadow-sm transition">So'zlar</button>
                         <button onclick="setMode('sentence')" id="mode-sentence-btn" class="w-1/2 sm:w-auto px-3 py-1 rounded-lg font-bold text-slate-500 hover:text-slate-800 transition">Gaplar</button>
                     </div>
                 </div>
 
+                <!-- Asosiy Kartochka -->
                 <div class="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-8 shadow-md relative overflow-hidden text-center space-y-6">
+                    <!-- Kartochka Tepasi -->
                     <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                         <span id="card-level-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-brand-50 text-brand-600 border border-brand-100">LEVEL A1</span>
                         <span id="card-index" class="text-xs text-slate-400 font-mono font-bold">1 / 10</span>
                     </div>
 
+                    <!-- Ingliz va O'zbek Tili Matnlari -->
                     <div class="space-y-2 py-2 sm:py-4">
-                        <h2 id="target-russian-text" class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-                            Привет
+                        <h2 id="targetWord" class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+                            Hello
                         </h2>
                         <p id="target-uzbek-text" class="text-slate-500 text-base sm:text-lg font-medium">
                             Salom
                         </p>
                     </div>
 
+                    <!-- Audio Eshitish Tugmalari -->
                     <div class="flex items-center justify-center gap-2 sm:gap-3 flex-wrap">
                         <button onclick="speakText(0.75)" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 border border-slate-200 transition">
                             <i class="fa-solid fa-turtle text-amber-500"></i> Sekin (0.75x)
@@ -153,6 +183,7 @@
                         </button>
                     </div>
 
+                    <!-- Mikrofon (Yozish) Bo'limi -->
                     <div class="pt-4 border-t border-slate-100">
                         <div class="flex flex-col items-center justify-center gap-2">
                             <button id="record-btn" onclick="toggleRecording()" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-brand-600 hover:bg-brand-700 text-white flex items-center justify-center text-xl sm:text-2xl shadow-lg shadow-brand-500/30 transition transform hover:scale-105 active:scale-95">
@@ -162,6 +193,7 @@
                         </div>
                     </div>
 
+                    <!-- Navigatsiya Tugmalari -->
                     <div class="flex items-center justify-between pt-4 border-t border-slate-100 gap-2">
                         <button onclick="prevCard()" class="px-3 sm:px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition">
                             <i class="fa-solid fa-arrow-left"></i> <span class="hidden sm:inline">Oldingisi</span>
@@ -179,9 +211,45 @@
         </div>
     </main>
 
+    <!-- Footer -->
     <footer class="border-t border-slate-200/80 bg-white py-3 text-center text-xs text-slate-400 mt-6">
-        <p>NextStep & Rus Tili Talaffuz Mashqlari © 2026</p>
+        <p id="footerNote">NextStep &amp; Talaffuz Mashqlari Tizimi © 2026</p>
     </footer>
+  <!-- Til parametri (?lang=english|korean|german|russian) — sahifa app.js dan oldin sozlanadi -->
+  <script>
+    (function () {
+      var LANGS = {
+        english: { name: "Ingliz tili", page: "kurs.html?lang=english", sample: "Hello", flag: "🇬🇧" },
+        korean: { name: "Koreys tili", page: "kurs.html?lang=korean", sample: "안녕하세요", flag: "🇰🇷" },
+        german: { name: "Nemis tili", page: "kurs.html?lang=german", sample: "Hallo", flag: "🇩🇪" },
+        russian: { name: "Rus tili", page: "kurs.html?lang=russian", sample: "Привет", flag: "🇷🇺" }
+      };
+      var key = (new URLSearchParams(location.search).get("lang") || "english").toLowerCase();
+      var lang = LANGS[key] ? key : "english";
+      var cfg = LANGS[lang];
+
+      document.body.dataset.lang = lang;
+      document.title = "NextStep | " + cfg.name + " Talaffuz Mashqi";
+
+      var desc = document.querySelector('meta[name="description"]');
+      if (desc) desc.setAttribute("content", cfg.name + " talaffuz mashqi: ovozli mashqlar, aniqlik foizi va streak statistikasi.");
+
+      var target = document.getElementById("targetWord");
+      if (target) {
+        target.id = "target-" + lang + "-text";
+        target.textContent = cfg.sample;
+      }
+      var back = document.getElementById("langBackLink");
+      if (back) back.href = "./" + cfg.page;
+      var label = document.getElementById("langBackLabel");
+      if (label) label.textContent = cfg.name;
+      var statTitle = document.getElementById("statTitle");
+      if (statTitle) statTitle.textContent = "Umumiy Statistika (" + cfg.flag + " " + cfg.name + ")";
+      var footer = document.getElementById("footerNote");
+      if (footer) footer.textContent = "NextStep & " + cfg.name + " Talaffuz Mashqlari © 2026";
+    })();
+  </script>
 <script type="module" src="../app.js"></script>
+  <script src="../assets/ui.js" defer></script>
 </body>
 </html>
