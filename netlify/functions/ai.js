@@ -22,6 +22,13 @@ const SYSTEM = {
     "Boshqa mavzudagi so'rovlarni qisqa rad et. Javobni o'zbek tilida, misollar bilan, qisqa va aniq yoz."
 };
 
+const VOICE_SYSTEM = {
+  english:
+    "You are a friendly IELTS Speaking examiner talking with a student. Ask one question at a time, react naturally, and keep replies to 2-4 short sentences. Reply ONLY in English. Do not correct every mistake mid-conversation; at the end you may give one short tip.",
+  korean:
+    "You are a friendly Korean conversation partner helping a student prepare for TOPIK speaking. Ask one question at a time, react naturally, and keep replies to 1-3 short sentences. Reply ONLY in Korean."
+};
+
 // Oddiy in-memory limit (funksiya "iliq" turganda ishlaydi).
 const hits = new Map();
 function overLimit(ip) {
@@ -82,8 +89,8 @@ exports.handler = async (event) => {
       body: JSON.stringify({
         model: process.env.DEEPSEEK_MODEL || "deepseek-chat",
         temperature: 0.6,
-        max_tokens: body.plan ? 1400 : 700,
-        messages: [{ role: "system", content: SYSTEM[lang] }, ...messages]
+        max_tokens: body.plan ? 1400 : (body.voice ? 300 : 700),
+        messages: [{ role: "system", content: body.voice ? VOICE_SYSTEM[lang] : SYSTEM[lang] }, ...messages]
       })
     });
 

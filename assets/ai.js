@@ -277,11 +277,13 @@
             <button class="nsAiBtn" type="submit" id="nsAiGo">Reja tuzish</button>
             <div class="nsAiOut" id="nsAiOut"></div>
           </form>
+          <button type="button" id="nsAiVoiceBtn" class="nsAiBtn" style="margin-top:8px">🎙 Ovozli suhbat (IELTS / TOPIK)</button>
         </div>`;
       doc.body.appendChild(m);
       m.addEventListener("click", (e) => { if (e.target === m) closeApp(); });
       m.querySelector(".nsAiClose").addEventListener("click", closeApp);
       doc.getElementById("nsAiQuiz").addEventListener("submit", submitQuiz);
+      doc.getElementById("nsAiVoiceBtn").addEventListener("click", openVoice);
     }
     m.style.display = "flex";
     doc.addEventListener("keydown", escApp);
@@ -346,6 +348,202 @@
   function storedEmail() {
     try { return String((JSON.parse(localStorage.getItem("user_profile") || "{}").email) || "").toLowerCase(); }
     catch (_) { return ""; }
+  }
+
+  /* ================= Ovozli suhbat (admin) ================= */
+  let VOICE_ON = false;
+  let VOICE_REC = null;
+  let VOICE_HIST = [];
+  let VOICE_LANG = "english";
+  let VOICE_BUSY = false;
+
+  function voiceStyles() {
+    appStyles();
+    if (doc.getElementById("nsAiVoiceStyle")) return;
+    const s = doc.createElement("style");
+    s.id = "nsAiVoiceStyle";
+    s.textContent = `
+.nsVoiceBox{width:100%;max-width:560px;max-height:92vh;display:flex;flex-direction:column;background:#fff;border-radius:28px 28px 0 0;overflow:hidden;box-shadow:0 -20px 50px rgba(15,23,42,.3)}
+@media(min-width:640px){.nsVoiceBox{border-radius:28px}}
+.nsVoiceHead{padding:18px 18px 10px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.nsVoiceLog{flex:1;min-height:160px;max-height:46vh;overflow-y:auto;padding:10px 16px;display:flex;flex-direction:column;gap:8px;background:#f8fafc}
+.nsVoiceMsg{padding:10px 13px;border-radius:16px;font-size:13px;line-height:1.5;max-width:88%}
+.nsVoiceMsg.me{align-self:flex-end;background:#2563eb;color:#fff;border-bottom-right-radius:6px}
+.nsVoiceMsg.ai{align-self:flex-start;background:#fff;border:1px solid #e2e8f0;color:#0f172a;border-bottom-left-radius:6px}
+.nsVoiceFoot{padding:14px 16px calc(env(safe-area-inset-bottom,0px) + 18px);display:flex;flex-direction:column;align-items:center;gap:8px;border-top:1px solid #f1f5f9}
+.nsVoiceMic{width:68px;height:68px;border-radius:9999px;border:0;background:#2563eb;color:#fff;font-size:24px;box-shadow:0 12px 28px rgba(37,99,235,.4);cursor:pointer}
+.nsVoiceMic.on{background:#e11d48;animation:nsPulse 1.2s ease-in-out infinite}
+@keyframes nsPulse{50%{transform:scale(1.06)}}
+.nsVoiceState{font-size:12px;font-weight:700;color:#64748b;text-align:center}
+`;
+    doc.head.appendChild(s);
+  }
+
+  function addVoiceMsg(text, who) {
+    const log = doc.getElementById("nsVoiceLog");
+    if (!log) return;
+    const d = doc.createElement("div");
+    d.className = "nsVoiceMsg " + (who === "me" ? "me" : "ai");
+    d.textContent = text;
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function setVoiceState(t) {
+    const el = doc.getElementById("nsVoiceState");
+    if (el) el.textContent = t;
+  }
+
+  function speak(text, lang, done) {
+    if (!window.speechSynthesis) { done && done(); return; }
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang === "english" ? "en-US" : "ko-KR";
+      u.rate = 0.95;
+      u.onend = function () { done && done(); };
+      u.onerror = function () { done && done(); };
+      window.speechSynthesis.speak(u);
+    } catch (_) { done && done(); }
+  }
+
+  function startVoiceRec() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      setVoiceState("Brauzer ovozni taniy olmaydi. Chrome yoki Edge'da oching.");
+      return;
+    }
+    if (VOICE_BUSY) return;
+    if (VOICE_REC) { try { VOICE_REC.abort(); } catch (_) {} }
+    const rec = new SR();
+    rec.lang = VOICE_LANG === "english" ? "en-US" : "ko-KR";
+    rec.interimResults = false;
+    rec.continuous = false;
+    VOICE_REC = rec;
+    setVoiceState("Gapiring... (tinglayapman)");
+    rec.onresult = function (e) {
+      const text = (e.results && e.results[0] && e.results[0][0] && e.results[0][0].transcript || "").trim();
+      if (text) handleVoiceText(text);
+    };
+    rec.onerror = function (e) {
+      if (e && e.error === "not-allowed") {
+        VOICE_ON = false;
+        setVoiceState("Mikrofon ruxsati berilmadi.");
+        const m = doc.getElementById("nsVoiceMic"); if (m) m.classList.remove("on");
+      } else if (VOICE_ON) {
+        setVoiceState("Eshitilmadi — yana gapiring");
+      }
+    };
+    rec.onend = function () {
+      if (VOICE_ON && !VOICE_BUSY) window.setTimeout(startVoiceRec, 400);
+    };
+    try { rec.start(); } catch (_) {}
+  }
+
+  async function handleVoiceText(text) {
+    if (VOICE_BUSY) return;
+    VOICE_BUSY = true;
+    addVoiceMsg(text, "me");
+    VOICE_HIST.push({ role: "user", content: text });
+    if (VOICE_HIST.length > 16) VOICE_HIST = VOICE_HIST.slice(-16);
+    setVoiceState("AI javob tayyorlayapti...");
+    try {
+      const r = await fetch("/.netlify/functions/ai", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ lang: VOICE_LANG, voice: true, messages: VOICE_HIST })
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || ("HTTP " + r.status));
+      const reply = String(d.reply || "").trim();
+      VOICE_HIST.push({ role: "assistant", content: reply });
+      addVoiceMsg(reply, "ai");
+      setVoiceState("AI gapiryapti...");
+      speak(reply, VOICE_LANG, function () {
+        VOICE_BUSY = false;
+        if (VOICE_ON) { setVoiceState("Gapiring... (tinglayapman)"); startVoiceRec(); }
+      });
+    } catch (err) {
+      VOICE_BUSY = false;
+      addVoiceMsg("Xatolik: " + (err && err.message ? err.message : "qayta urinib ko'ring"), "ai");
+      setVoiceState("Xatolik — " + (err && err.message ? err.message : ""));
+      if (VOICE_ON) window.setTimeout(startVoiceRec, 800);
+    }
+  }
+
+  function stopVoice() {
+    VOICE_ON = false;
+    if (VOICE_REC) { try { VOICE_REC.abort(); } catch (_) {} }
+    if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (_) {} }
+    const m = doc.getElementById("nsVoiceMic");
+    if (m) m.classList.remove("on");
+    setVoiceState("To'xtatildi");
+  }
+
+  function openVoice() {
+    voiceStyles();
+    closeApp();
+    let m = doc.getElementById("nsAiVoiceModal");
+    if (!m) {
+      m = doc.createElement("div");
+      m.id = "nsAiVoiceModal";
+      m.style.cssText = "position:fixed;inset:0;z-index:101;display:none;align-items:flex-end;justify-content:center;background:rgba(15,23,42,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:0";
+      m.innerHTML = `
+        <div class="nsVoiceBox" role="dialog" aria-modal="true" aria-label="Ovozli suhbat">
+          <div class="nsVoiceHead">
+            <div>
+              <h3 class="nsAiTitle">Ovozli suhbat</h3>
+              <span class="nsAiBadge">IELTS Speaking · TOPIK · ADMIN DEMO</span>
+            </div>
+            <button type="button" class="nsAiClose" aria-label="Yopish">✕</button>
+          </div>
+          <div style="padding:0 18px 10px;display:flex;gap:8px;align-items:center">
+            <select id="nsVoiceLang" class="nsAiQ" style="padding:8px 10px;border:1px solid #e2e8f0;border-radius:10px;font:700 12px inherit;flex:1">
+              <option value="english">English — IELTS Speaking</option>
+              <option value="korean">한국어 — TOPIK</option>
+            </select>
+            <button type="button" id="nsVoiceReset" class="nsAiClose" style="width:auto;padding:0 12px;flex:0 0 auto;font-size:11px;font-weight:800">Boshidan</button>
+          </div>
+          <div class="nsVoiceLog" id="nsVoiceLog"></div>
+          <div class="nsVoiceFoot">
+            <button type="button" id="nsVoiceMic" class="nsVoiceMic" aria-label="Mikrofon">🎙</button>
+            <div class="nsVoiceState" id="nsVoiceState">Mikrofon tugmasini bosing — AI bilan jonli suhbat boshlanadi</div>
+          </div>
+        </div>`;
+      doc.body.appendChild(m);
+      m.addEventListener("click", (e) => { if (e.target === m) { stopVoice(); m.style.display = "none"; } });
+      m.querySelector(".nsAiClose").addEventListener("click", function () { stopVoice(); m.style.display = "none"; });
+      doc.getElementById("nsVoiceMic").addEventListener("click", function () {
+        const mic = this;
+        if (VOICE_ON) { stopVoice(); return; }
+        VOICE_ON = true;
+        VOICE_BUSY = false;
+        mic.classList.add("on");
+        if (!VOICE_HIST.length) {
+          const greet = VOICE_LANG === "english"
+            ? "Hello! Let's start. Tell me a little about yourself."
+            : "안녕하세요! 자기소개를 해 주세요.";
+          addVoiceMsg(greet, "ai");
+          setVoiceState("AI gapiryapti...");
+          speak(greet, VOICE_LANG, function () {
+            if (VOICE_ON) { setVoiceState("Gapiring... (tinglayapman)"); startVoiceRec(); }
+          });
+        } else {
+          startVoiceRec();
+        }
+      });
+      doc.getElementById("nsVoiceLang").addEventListener("change", function () {
+        VOICE_LANG = this.value;
+        stopVoice();
+      });
+      doc.getElementById("nsVoiceReset").addEventListener("click", function () {
+        stopVoice();
+        VOICE_HIST = [];
+        const log = doc.getElementById("nsVoiceLog"); if (log) log.innerHTML = "";
+      });
+    }
+    m.style.display = "flex";
+    VOICE_LANG = doc.getElementById("nsVoiceLang").value || "english";
   }
   function mountFab() {
     if (doc.getElementById("nsAiFab")) return;
