@@ -343,6 +343,10 @@
     });
   }
 
+  function storedEmail() {
+    try { return String((JSON.parse(localStorage.getItem("user_profile") || "{}").email) || "").toLowerCase(); }
+    catch (_) { return ""; }
+  }
   function mountFab() {
     if (doc.getElementById("nsAiFab")) return;
     injectStyle();
@@ -350,8 +354,23 @@
     b.id = "nsAiFab";
     b.type = "button";
     b.setAttribute("aria-label", "NextStep AI");
-    b.innerHTML = svgSpark() + '<span id="nsAiFabLabel">Tez kunda</span>';
-    b.addEventListener("click", function () { if (ADMIN_OK) openApp(); else openModal(); });
+    const adm = storedEmail() === ADMIN;
+    b.innerHTML = svgSpark() + '<span id="nsAiFabLabel">' + (adm ? "AI" : "Tez kunda") + '</span>';
+    b.addEventListener("click", async function () {
+      let ok = storedEmail() === ADMIN || ADMIN_OK;
+      if (!ok) {
+        try {
+          const a = await import(FB + "firebase-auth.js");
+          const app = a.getApps()[0];
+          const u = app ? a.getAuth(app).currentUser : null;
+          ok = !!u && (u.email || "").toLowerCase() === ADMIN;
+        } catch (_) {}
+      }
+      ADMIN_OK = ok;
+      const label = doc.getElementById("nsAiFabLabel");
+      if (label) label.textContent = ok ? "AI" : "Tez kunda";
+      if (ok) openApp(); else openModal();
+    });
     initAuthGate();
     doc.body.appendChild(b);
   }
