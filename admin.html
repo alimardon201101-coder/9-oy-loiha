@@ -87,6 +87,20 @@
   </main>
 
   <script type="module" src="./app.js"></script>
+  <!-- AI navbat (birinchi 500) -->
+  <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 pb-8">
+    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+      <div class="p-4 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-wand-magic-sparkles text-brand-600"></i>
+          <h3 class="font-bold text-slate-800 text-sm">AI navbat (birinchi 500)</h3>
+        </div>
+        <span id="aiWaitlistCount" class="text-xs font-bold text-brand-600">0 / 500</span>
+      </div>
+      <div id="aiWaitlistContainer" class="p-2"></div>
+    </div>
+  </section>
+  <script src="./assets/ai.js" defer></script>
 </body>
 
 </html>

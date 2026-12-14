@@ -285,3 +285,105 @@ kunlik maqsad (1/3/5/10 mashg'ulot), qo'shilgan sana. Saqlash `localStorage` + F
 - Bulutda `activity` va `about` maydonlari birlashtirilib saqlanadi (kun bo'yicha maksimum).
 
 > Eslatma: seriya va kunlik maqsad **bugundan** hisoblanadi — eski harakatlar sanasi saqlanmagan.
+
+
+---
+
+# 2026-11-30 — Mobil interfeys (iOS glass), sahifalarni birlashtirish va nav tuzatishlari
+
+Commit: `7655b66` — "filar qisqardi nowbar xatoliklar tuzatildi"
+(31 fayl, +1101 / −2621 satr)
+
+## 1. Yangi umumiy fayllar
+
+| Fayl | Vazifasi |
+|---|---|
+| `assets/ui.js` | Pastki navni yasash, sahifa o'tish animatsiyasi, auth loader, kurs kartalarini tanlash, klaviatura himoyasi |
+| `assets/mobile-ui.css` | iOS uslubidagi glass, nav, animatsiya, spinner, mobil tuzatishlar |
+
+Endi HTML ichida takroriy nav/markup yo'q — hammasi bitta joydan boshqariladi.
+
+## 2. Sahifalar birlashtirildi: 25 → 10 HTML fayl
+
+`kurslar/` papkasi: **20 fayl (175 KB) → 5 fayl (64 KB)** — 63% kamaydi.
+
+| Guruh | Avval (4 fayl) | Endi (1 fayl) | URL |
+|---|---|---|---|
+| Kurs tanlash | `ing/kor/nem/rus.html` | `kurs.html` | `kurs.html?lang=english\|korean\|german\|russian` |
+| Video darslar | `ingiliz_tili/korean/nemis_tili/rus_tili` | `darslar.html` | `darslar.html?lang=…` |
+| Lug'at | `*-dictionary.html` | `lugat.html` | `lugat.html?lang=…` |
+| Daraja testi | `test-*-test.html` | `test.html` | `test.html?lang=…` |
+| Talaffuz mashqi | `*_mashq.html` | `mashq.html` | `mashq.html?lang=…` |
+
+Har bir sahifada: inline `<script>` `?lang` ni o'qib `data-lang` / `data-course` / `data-subject`
+ni **app.js dan oldin** qo'yadi; noto'g'ri yoki bo'sh qiymatda `english` ishlatiladi.
+
+Bog'liq o'zgarishlar:
+- `index.html` va `profil.html` dagi 9 ta kurs havolasi yangi manzillarga o'tkazildi.
+- `app.js`: `COURSE_PAGES` yangi URL'larga, `detectPage()` `darslar.html` / `test.html` ni taniydi.
+- `sitemap.xml`: 16 eski yozuv → 4 yangi (jami 7 URL).
+- `_redirects` (yangi fayl): 20 ta 301 qoida — eski URL'lar yangisiga o'tadi (Netlify).
+
+## 3. Pastki navigatsiya (mobile nav)
+
+- Barcha sahifalarda `assets/ui.js` yasaydi; faol bo'lim gradient bilan belgilanadi.
+- Faqat `<768px` da ko'rinadi, desktopdagi menyu o'zgarmagan.
+- Glass: **88% oq + blur 30px** (avval 62% edi — ostidagi kontent ko'rinib "ustma-ust"
+  bo'lib ko'rinardi).
+- `env(safe-area-inset-bottom)` + eski brauzerlar uchun oddiy `bottom` fallback.
+- Input/textarea fokusda (telefon klaviaturasi ochilganda) nav pastga sirg'alib **yashiriladi**;
+  `visualViewport` kichrayishi ham kuzatiladi.
+- Mobil header'lar: `<640px` da logo yashiriladi, `<400px` da "Bosh sahifaga" faqat ikonka —
+  header elementlari bir-birining ustiga tushmaydi.
+
+## 4. Sahifa o'tish animatsiyasi
+
+- `View Transitions API` bor brauzerlarda CSS cross-fade (`@view-transition`).
+- Boshqalarda `assets/ui.js` 170 ms chiqish / 260 ms kirish animatsiyasi.
+- Muhim: animatsiya **faqat `opacity`** bilan — `body` ga `transform` berilsa, `position: fixed`
+  elementlar (nav) bodyga bog'lanib qolardi.
+- `prefers-reduced-motion` hurmat qilinadi.
+
+## 5. Kirish (auth) yuklanishi
+
+- `setAuthLoading()` endi `ns:auth-loading` event yuboradi.
+- Tugmada spinner (`button.is-loading`) + sahifa tepasida yupqa progress bar (`#nsTopLoader`).
+- Email/parol va Google bilan kirishda ishlaydi.
+
+## 6. Kurs kartalarini interaktiv tanlash
+
+- `kor/ing/nem/rus.html` da karta bosilsa tanlanadi (✓ belgisi, ko'tarilish effekti),
+  pastda "Boshlash · <bo'lim>" tugmasi chiqadi.
+- `kurs.html` da til almashtirgich (`?lang=`) ham shu mexanizm asosida.
+
+## 7. Chat sahifasi tuzatishlari
+
+- Sarlavha, xabarlar oynasi va input paneli glass; input va tugma to'liq yumaloq (pill).
+- Input va nav orasida **108px** joy — nav inputni to'smaydi.
+- Modal yopish bug'i tuzatildi (inline `display: flex` klassni bekor qilardi), backdrop va
+  `Escape` bilan yopish qo'shildi.
+- Bo'sh holat markazlashtirildi; input 16px (iOS fokus-zoom'ining oldini oladi).
+- `max-h-[calc(...)]` kabi ortiqcha balandlik cheklovlari olib tashlandi.
+
+## 8. Tekshiruv
+
+- Headless Chrome'da 360px va 390px mobil o'lchamda render qilindi (nav, chat, test, lug'at, index).
+- Barcha ichki havolalar tekshirildi — buzilgan havola yo'q.
+- `app.js` va `assets/ui.js` — `node --check` OK; CSS qavslar balansi OK.
+
+## Eslatma
+
+- Eski havolalar (`/kurslar/ing.html`, `*-dictionary.html`, `test-*-test.html` va h.k.)
+  Netlify'da 301 bilan yangi sahifalarga o'tadi; lokal ochilganda 404 bo'ladi — bu normal.
+- CSS/JS o'zgarganidan keyin brauzerda **Ctrl+F5** qiling (kesh).
+
+
+---
+
+# 2026-12-01 — Nav: scroll-spy
+
+- `index.html` da sahifa pastga surilganda **"Kurslar" bo'limi (#kurslar) ekranga kirsa**,
+  pastki navdagi "Kurslar" item ko'k (faol) bo'ladi; yuqoridagi hero'da yana "Bosh sahifa" faol.
+- `assets/ui.js`: nav item'lariga `data-nav-key` qo'shildi va `setupScrollSpy()` yozildi
+  (`requestAnimationFrame` + scroll/resize, IntersectionObserver'siz — yengil).
+- Boshqa sahifalarga ta'sir yo'q (faqat `#kurslar` bo'limi bor sahifada ishlaydi).

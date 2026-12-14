@@ -50,7 +50,7 @@
     nav.innerHTML = NAV_ITEMS.map((item) => {
       const isActive = item.key === active;
       return (
-        `<a href="${base}${item.href}" class="ns-bottom-nav__item${isActive ? " is-active" : ""}"` +
+        `<a href="${base}${item.href}" data-nav-key="${item.key}" class="ns-bottom-nav__item${isActive ? " is-active" : ""}"` +
         (isActive ? ' aria-current="page"' : "") +
         `><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"` +
         ` stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[item.key]}</svg>` +
@@ -184,6 +184,51 @@
       });
     }
   }
+
+  /* ------- 6. Scroll-spy: index'da "Kurslar" bo'limiga yetganda nav item yonadi ------- */
+  function setupScrollSpy() {
+    const nav = doc.querySelector(".ns-bottom-nav");
+    const section = doc.getElementById("kurslar");
+    if (!nav || !section) return;
+
+    const items = {};
+    nav.querySelectorAll("[data-nav-key]").forEach((el) => { items[el.dataset.navKey] = el; });
+    if (!items.home || !items.kurslar) return;
+
+    let frame = 0;
+
+    function setActive(key) {
+      Object.keys(items).forEach((k) => {
+        const el = items[k];
+        const on = k === key;
+        el.classList.toggle("is-active", on);
+        if (on) el.setAttribute("aria-current", "page");
+        else el.removeAttribute("aria-current");
+      });
+    }
+
+    function apply() {
+      const rect = section.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      // Bo'lim ekranga kirganda "Kurslar", yuqoridagi hero'da "Bosh sahifa" faol
+      const visible = rect.top <= vh * 0.55 && rect.bottom >= vh * 0.25;
+      const key = visible ? "kurslar" : "home";
+      const current = nav.querySelector(".ns-bottom-nav__item.is-active");
+      if (current && current.dataset.navKey === key) return;
+      setActive(key);
+    }
+
+    function onScroll() {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => { frame = 0; apply(); });
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("load", apply);
+    apply();
+  }
+
   /* ------------------------------- Ishga tushirish ------------------------ */
   function boot() {
     mountNav();
@@ -191,6 +236,13 @@
     setupAuthLoader();
     setupPicker();
     setupKeyboardGuard();
+    setupScrollSpy();
+
+    // AI (demo) tugmasi — barcha sahifalarda
+    const ai = doc.createElement("script");
+    ai.src = base + "assets/ai.js";
+    ai.defer = true;
+    doc.head.appendChild(ai);
   }
 
   if (doc.readyState === "loading") {

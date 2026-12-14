@@ -42,6 +42,12 @@ service cloud.firestore {
       allow delete: if isOwner(uid);
     }
 
+    // AI navbat: har kim yozishi mumkin, o'qish faqat admin.
+    match /ai_waitlist/{docId} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
     // Boshqa barcha yo'llar yopiq.
     match /{document=**} {
       allow read, write: if false;
