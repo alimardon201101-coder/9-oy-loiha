@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>IELTS AI Studio | NextStep</title>
+  <title>NextStep AI Ustoz — Ingliz & Koreys tili</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="stylesheet" href="./assets/tailwind.css" />
   <link rel="stylesheet" href="./assets/mobile-ui.css" />
@@ -22,22 +22,7 @@
 </head>
 <body class="font-sans bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white">
 
-  <!-- Owner-only gate -->
-  <div id="gate-screen" class="hidden flex-1 flex items-center justify-center p-6">
-    <div class="max-w-md w-full bg-white border border-slate-200 rounded-2xl p-8 text-center shadow-sm">
-      <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl">
-        <i class="fa-solid fa-lock"></i>
-      </div>
-      <h1 class="text-xl font-extrabold text-slate-900 mb-2">Tez kunda</h1>
-      <p class="text-slate-500 text-sm mb-6">IELTS AI Studio bo‘limi hozircha sinov jarayonida.</p>
-      <a href="index.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
-        <i class="fa-solid fa-arrow-left"></i> Bosh sahifaga qaytish
-      </a>
-    </div>
-  </div>
-
-  <!-- Main App -->
-  <div id="app-screen" class="hidden flex-1 flex flex-col">
+  <div id="app-screen" class="flex-1 flex flex-col">
     <!-- Header -->
     <header class="sticky top-0 z-40 ns-glass-bar border-b border-slate-200/80 bg-white/90 backdrop-blur">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
@@ -45,16 +30,18 @@
           <img src="LOGO.png" alt="NextStep" class="w-9 h-9 rounded-xl object-cover shrink-0 shadow-md shadow-blue-600/15" />
           <span class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight truncate">
             Next<span class="text-blue-600">Step</span>
-            <span class="ml-1.5 text-xs font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">IELTS AI</span>
+            <span class="ml-1.5 text-xs font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">AI Ustoz</span>
           </span>
         </a>
         <div class="flex items-center gap-2">
+          <!-- Language Switcher -->
+          <div class="flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+            <button id="lang-en" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-blue-700 shadow-sm transition">🇬🇧 Ingliz</button>
+            <button id="lang-ko" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">🇰🇷 Koreys</button>
+          </div>
           <button id="btn-tts-toggle" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
             <i class="fa-solid fa-volume-high mr-1 text-blue-600"></i> Ovoz: Yoqiq
           </button>
-          <a href="index.html" class="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 text-xs font-semibold transition">
-            Chiqish
-          </a>
         </div>
       </div>
     </header>
@@ -63,13 +50,13 @@
     <nav class="bg-white border-b border-slate-200">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 flex gap-1 overflow-x-auto py-2">
         <button data-tab="speaking" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-blue-600 text-white whitespace-nowrap transition">
-          <i class="fa-solid fa-microphone mr-1.5"></i> Jonli Suhbat
+          <i class="fa-solid fa-chalkboard-user mr-1.5"></i> Jonli Ustoz
         </button>
         <button data-tab="writing" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">
           <i class="fa-solid fa-pen-nib mr-1.5"></i> Writing Tekshiruvi
         </button>
         <button data-tab="practice" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">
-          <i class="fa-solid fa-book-open mr-1.5"></i> Reading & Listening
+          <i class="fa-solid fa-headphones mr-1.5"></i> Listening & Reading
         </button>
         <button data-tab="plan" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">
           <i class="fa-solid fa-calendar-check mr-1.5"></i> O‘quv Reja
@@ -78,36 +65,59 @@
     </nav>
 
     <!-- Content -->
-    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6">
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-4">
 
-      <!-- TAB 1: SPEAKING -->
+      <!-- Memory / Progress Banner -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+          <div>
+            <div class="text-sm font-bold text-slate-900">
+              <span id="mem-day-label">1-kun darsi</span> • <span id="mem-level-label" class="text-blue-600">0 dan (Boshlang‘ich)</span>
+            </div>
+            <p id="mem-summary" class="text-xs text-slate-500 line-clamp-1">Oldingi dars xotirasi: hali dars o‘tilmagan — birinchi darsni boshlang!</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-next-day" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+            Keyingi kun (+1) <i class="fa-solid fa-forward-step ml-1"></i>
+          </button>
+          <button id="btn-reset-mem" type="button" class="px-2.5 py-1.5 rounded-xl text-slate-400 hover:text-red-600 text-xs transition" title="Xotirani tozalash">
+            <i class="fa-solid fa-rotate-left"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: SPEAKING / TUTOR -->
       <section id="tab-speaking" class="tab-panel space-y-4">
         <div id="sp-start-card" class="bg-white border border-slate-200 rounded-2xl p-8 text-center shadow-sm">
           <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-3xl">
             <i class="fa-solid fa-headset"></i>
           </div>
-          <h2 class="text-xl font-extrabold text-slate-900 mb-2">IELTS Speaking — Jonli Suhbat</h2>
+          <h2 id="sp-title" class="text-xl font-extrabold text-slate-900 mb-2">To‘laqonli AI Ustoz (Ingliz tili / IELTS)</h2>
           <p class="text-slate-500 text-sm max-w-md mx-auto mb-6">
-            AI imtihonchi siz bilan Part 1, Part 2 va Part 3 bo‘yicha ingliz tilida jonli suhbat olib boradi. Yakunda Band Score va xatolar tahlilini olasiz.
+            AI ustoz sizning darajangiz va tuzgan rejangizga qarab mavzuma-mavzu dars o‘tadi, oldingi darsni eslab qoladi va xatolaringizni o‘zbek tilida tushuntiradi.
           </p>
           <button id="btn-sp-start" type="button" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-600/20 transition">
-            Suhbatni boshlash
+            Bugungi darsni boshlash
           </button>
         </div>
 
         <div id="sp-active" class="hidden bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden flex flex-col" style="min-height: 460px;">
           <div class="px-5 py-3 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-600 uppercase tracking-wider">Jonli Imtihon Jarayoni</span>
+            <span class="text-xs font-bold text-slate-600 uppercase tracking-wider">Jonli Dars Jarayoni</span>
             <button id="btn-sp-finish" type="button" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
-              Tugatish va Baholash
+              Darsni yakunlash va Saqlash
             </button>
           </div>
           <div id="sp-chat-box" class="flex-1 p-5 space-y-3 overflow-y-auto max-h-[380px]"></div>
           <div id="sp-eval-box" class="hidden m-5 p-5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2">
             <div class="flex items-center justify-between">
-              <h3 class="text-sm font-extrabold text-emerald-800">📊 IELTS Speaking Natijangiz</h3>
+              <h3 class="text-sm font-extrabold text-emerald-800">📊 Dars xulosasi va Baho (Xotiraga saqlandi)</h3>
               <button id="btn-sp-restart" type="button" class="px-3 py-1 rounded-lg bg-white border border-emerald-300 text-emerald-700 text-xs font-semibold hover:bg-emerald-100">
-                Yangi suhbat
+                Davom etish
               </button>
             </div>
             <div id="sp-eval-content" class="text-sm text-slate-700 whitespace-pre-wrap leading-relaxed"></div>
@@ -117,7 +127,7 @@
               <button id="btn-mic" type="button" class="w-11 h-11 shrink-0 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center text-lg transition" title="Gapirish uchun bosing">
                 <i class="fa-solid fa-microphone"></i>
               </button>
-              <input id="sp-input" type="text" placeholder="Mikrofon ishlamasa, inglizcha yozib yuboring..." class="flex-1 bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-blue-500" />
+              <input id="sp-input" type="text" placeholder="O'zbekcha yoki o'rganayotgan tilingizda yozing..." class="flex-1 bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-blue-500" />
               <button id="btn-sp-send" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold transition">
                 Yuborish
               </button>
@@ -132,17 +142,19 @@
         <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="text-lg font-extrabold text-slate-900">✍️ IELTS Writing Tekshiruvi</h2>
-              <p class="text-xs text-slate-500">Inshoingizni kiriting — Band Score va 4 ta mezon bo‘yicha batafsil tahlil oling.</p>
+              <h2 class="text-lg font-extrabold text-slate-900">✍️ Writing Tekshiruvi</h2>
+              <p class="text-xs text-slate-500">Boshlang‘ich gaplar yoki IELTS / TOPIK inshoingizni kiriting — ustoz tekshirib beradi.</p>
             </div>
-            <select id="wr-task" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-700">
-              <option value="Task 2 (Essay)">Task 2 (Essay)</option>
-              <option value="Task 1 (Academic/General)">Task 1 (Academic / General)</option>
-            </select>
+            <div class="flex items-center gap-2">
+              <select id="wr-task" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-700"></select>
+              <button id="btn-wr-topic" type="button" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                Mavzu ber
+              </button>
+            </div>
           </div>
-          <input id="wr-topic" type="text" placeholder="Mavzu (ixtiyoriy): masalan, Some people think technology makes life easier..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500" />
+          <input id="wr-topic" type="text" placeholder="Mavzu (ixtiyoriy): masalan, Introduce yourself / Mening kun tartibim..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500" />
           <div>
-            <textarea id="wr-essay" rows="8" placeholder="Inshoingizni shu yerga yozing (ingliz tilida)..." class="w-full bg-slate-50 border border-slate-300 rounded-xl p-4 text-sm focus:outline-none focus:border-blue-500"></textarea>
+            <textarea id="wr-essay" rows="7" placeholder="Matningizni shu yerga yozing..." class="w-full bg-slate-50 border border-slate-300 rounded-xl p-4 text-sm focus:outline-none focus:border-blue-500"></textarea>
             <div class="flex items-center justify-between mt-2">
               <span id="wr-words" class="text-xs text-slate-500">So‘zlar soni: 0</span>
               <button id="btn-wr-check" type="button" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
@@ -154,26 +166,43 @@
         </div>
       </section>
 
-      <!-- TAB 3: READING & LISTENING -->
+      <!-- TAB 3: LISTENING & READING -->
       <section id="tab-practice" class="tab-panel hidden space-y-4">
         <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="text-lg font-extrabold text-slate-900">📖 Reading & Listening Mashqi</h2>
-              <p class="text-xs text-slate-500">AI siz uchun IELTS darajasidagi matn va savollar tuzib beradi.</p>
+              <h2 class="text-lg font-extrabold text-slate-900">🎧 Listening & Reading Mashqi</h2>
+              <p class="text-xs text-slate-500">Listeningda avval audioni tinglang, so‘ng savollarga javob bering.</p>
             </div>
             <div class="flex gap-2">
-              <button id="btn-gen-reading" type="button" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
-                Yangi Reading
+              <button id="btn-gen-listening" type="button" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
+                <i class="fa-solid fa-headphones mr-1"></i> Yangi Listening
               </button>
-              <button id="btn-gen-listening" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
-                Yangi Listening
+              <button id="btn-gen-reading" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+                <i class="fa-solid fa-book-open mr-1"></i> Yangi Reading
               </button>
             </div>
           </div>
+
+          <!-- Audio Player for Listening -->
+          <div id="pr-audio-bar" class="hidden p-4 rounded-xl bg-blue-50 border border-blue-200 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <button id="btn-pr-play" type="button" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">
+                <i class="fa-solid fa-play mr-1"></i> Audioni tinglash
+              </button>
+              <button id="btn-pr-stop" type="button" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-100">
+                To‘xtatish
+              </button>
+            </div>
+            <button id="btn-pr-toggle-script" type="button" class="text-xs font-semibold text-blue-700 hover:underline">
+              Matnni ko‘rsatish
+            </button>
+          </div>
+          <div id="pr-script-box" class="hidden p-4 rounded-xl bg-slate-100 border border-slate-200 text-sm text-slate-700 whitespace-pre-wrap leading-relaxed"></div>
+
           <div id="pr-content" class="hidden p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 whitespace-pre-wrap leading-relaxed"></div>
           <div id="pr-answer-box" class="hidden flex gap-2">
-            <input id="pr-answers" type="text" placeholder="Javoblaringizni yozing (masalan: 1. True, 2. B, 3. energy)" class="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500" />
+            <input id="pr-answers" type="text" placeholder="Javoblaringizni yozing (masalan: 1. True, 2. B, 3. coffee)" class="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500" />
             <button id="btn-pr-check" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">
               Tekshirish
             </button>
@@ -186,40 +215,30 @@
       <section id="tab-plan" class="tab-panel hidden space-y-4">
         <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
           <div>
-            <h2 class="text-lg font-extrabold text-slate-900">📅 Shaxsiy IELTS O‘quv Reja</h2>
-            <p class="text-xs text-slate-500">Hozirgi darajangiz va maqsadingizga mos 7 kunlik reja tuzing.</p>
+            <h2 class="text-lg font-extrabold text-slate-900">📅 Shaxsiy O‘quv Reja (0 dan boshlab!)</h2>
+            <p class="text-xs text-slate-500">Tuzilgan reja avtomatik saqlanadi va AI ustoz har kuni shu reja bo‘yicha mavzuma-mavzu dars o‘tadi.</p>
           </div>
           <div class="grid sm:grid-cols-3 gap-3">
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Hozirgi daraja</label>
-              <select id="pl-current" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm">
-                <option value="5.0">Band 5.0 (B1)</option>
-                <option value="5.5">Band 5.5</option>
-                <option value="6.0" selected>Band 6.0 (B2)</option>
-                <option value="6.5">Band 6.5</option>
-                <option value="7.0">Band 7.0 (C1)</option>
-              </select>
+              <select id="pl-current" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm"></select>
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Maqsad (Target)</label>
-              <select id="pl-target" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm">
-                <option value="6.5">Band 6.5</option>
-                <option value="7.0" selected>Band 7.0</option>
-                <option value="7.5">Band 7.5</option>
-                <option value="8.0">Band 8.0+</option>
-              </select>
+              <select id="pl-target" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm"></select>
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Kunlik vaqt</label>
               <select id="pl-hours" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm">
-                <option value="1 soat">1 soat</option>
-                <option value="2 soat" selected>2 soat</option>
+                <option value="30 daqiqa">30 daqiqa</option>
+                <option value="1 soat" selected>1 soat</option>
+                <option value="2 soat">2 soat</option>
                 <option value="3+ soat">3+ soat</option>
               </select>
             </div>
           </div>
           <button id="btn-pl-gen" type="button" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
-            Reja tuzish
+            Reja tuzish va Saqlash
           </button>
           <div id="pl-result" class="hidden p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 whitespace-pre-wrap leading-relaxed"></div>
         </div>
@@ -230,9 +249,117 @@
 
   <script>
     (function () {
-      document.getElementById("app-screen").classList.remove("hidden");
+      let currentLang = localStorage.getItem("ns_tutor_lang") || "english";
+      let ttsEnabled = true;
 
-      // Tab switching
+      const CONFIG = {
+        english: {
+          title: "To‘laqonli AI Ustoz (Ingliz tili / IELTS)",
+          speechLang: "en-US",
+          levels: ["0 dan (A0 - Boshlang'ich)", "A1 (Elementary)", "A2 (Pre-Intermediate)", "B1 (Band 5.0)", "B2 (Band 6.0)", "C1 (Band 7.0+)"],
+          targets: ["A2 (kundalik muloqot)", "B1 (Band 5.5)", "B2 (Band 6.5)", "Band 7.0", "Band 7.5+"],
+          wrTasks: ["Boshlang'ich (Oddiy gaplar / Matn)", "IELTS Task 2 (Essay)", "IELTS Task 1 (Academic/General)"],
+          sampleTopic: "Write 5 simple sentences about your daily routine and hobbies."
+        },
+        korean: {
+          title: "To‘laqonli AI Ustoz (Koreys tili / TOPIK)",
+          speechLang: "ko-KR",
+          levels: ["0 dan (Hangul - Boshlang'ich)", "TOPIK I (1-2 daraja)", "TOPIK II (3-4 daraja)", "TOPIK II (5-6 daraja)"],
+          targets: ["Oddiy muloqot (A1)", "TOPIK I (2-daraja)", "TOPIK II (3-4 daraja)", "TOPIK II (5-6 daraja)"],
+          wrTasks: ["Boshlang'ich (Oddiy koreyscha gaplar)", "TOPIK II 쓰기 (51-54 topshiriq)"],
+          sampleTopic: "자기소개와 하루 일과에 대해 5문장 써 보세요 (O'zingiz va kun tartibingiz haqida 5 ta gap yozing)."
+        }
+      };
+
+      function getState() {
+        const key = "ns_tutor_state_" + currentLang;
+        try {
+          const parsed = JSON.parse(localStorage.getItem(key) || "null");
+          if (parsed && typeof parsed === "object") return parsed;
+        } catch (_) {}
+        return { day: 1, level: CONFIG[currentLang].levels[0], target: CONFIG[currentLang].targets[1], planText: "", lastSummary: "" };
+      }
+
+      function saveState(st) {
+        localStorage.setItem("ns_tutor_state_" + currentLang, JSON.stringify(st));
+        renderStateUI();
+      }
+
+      function buildStudyContext() {
+        const st = getState();
+        let ctx = `Til: ${currentLang === "korean" ? "Koreys tili" : "Ingliz tili"}\n`;
+        ctx += `Hozirgi kun: ${st.day}-kun\nDaraja: ${st.level}\nMaqsad: ${st.target}\n`;
+        if (st.lastSummary) ctx += `Oldingi dars xulosasi: ${st.lastSummary.slice(0, 500)}\n`;
+        if (st.planText) ctx += `Tuzilgan o'quv reja:\n${st.planText.slice(0, 700)}`;
+        return ctx;
+      }
+
+      function renderStateUI() {
+        const st = getState();
+        document.getElementById("mem-day-label").textContent = `${st.day}-kun darsi`;
+        document.getElementById("mem-level-label").textContent = st.level;
+        document.getElementById("mem-summary").textContent = st.lastSummary
+          ? "Oldingi dars: " + st.lastSummary.replace(/\s+/g, " ").slice(0, 110) + "..."
+          : "Oldingi dars xotirasi: hali dars o‘tilmagan — birinchi darsni boshlang!";
+        const plResult = document.getElementById("pl-result");
+        if (st.planText) {
+          plResult.classList.remove("hidden");
+          plResult.textContent = st.planText;
+        } else {
+          plResult.classList.add("hidden");
+        }
+      }
+
+      function applyLangUI() {
+        const cfg = CONFIG[currentLang];
+        const btnEn = document.getElementById("lang-en");
+        const btnKo = document.getElementById("lang-ko");
+        if (currentLang === "english") {
+          btnEn.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-blue-700 shadow-sm transition";
+          btnKo.className = "px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition";
+        } else {
+          btnKo.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-blue-700 shadow-sm transition";
+          btnEn.className = "px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition";
+        }
+        document.getElementById("sp-title").textContent = cfg.title;
+
+        const plCur = document.getElementById("pl-current");
+        plCur.innerHTML = cfg.levels.map((l) => `<option value="${l}">${l}</option>`).join("");
+        const plTgt = document.getElementById("pl-target");
+        plTgt.innerHTML = cfg.targets.map((t) => `<option value="${t}">${t}</option>`).join("");
+        const wrTask = document.getElementById("wr-task");
+        wrTask.innerHTML = cfg.wrTasks.map((w) => `<option value="${w}">${w}</option>`).join("");
+
+        const st = getState();
+        if (cfg.levels.includes(st.level)) plCur.value = st.level;
+        if (cfg.targets.includes(st.target)) plTgt.value = st.target;
+        if (recognition) recognition.lang = cfg.speechLang;
+        renderStateUI();
+      }
+
+      document.getElementById("lang-en").addEventListener("click", () => {
+        currentLang = "english";
+        localStorage.setItem("ns_tutor_lang", currentLang);
+        applyLangUI();
+      });
+      document.getElementById("lang-ko").addEventListener("click", () => {
+        currentLang = "korean";
+        localStorage.setItem("ns_tutor_lang", currentLang);
+        applyLangUI();
+      });
+
+      document.getElementById("btn-next-day").addEventListener("click", () => {
+        const st = getState();
+        st.day = (st.day || 1) + 1;
+        saveState(st);
+      });
+      document.getElementById("btn-reset-mem").addEventListener("click", () => {
+        if (!confirm("Ushbu til bo'yicha dars xotirasi va rejani tozalaysizmi?")) return;
+        localStorage.removeItem("ns_tutor_state_" + currentLang);
+        renderStateUI();
+      });
+
+      // Tabs
       const tabBtns = document.querySelectorAll(".tab-btn");
       const tabPanels = document.querySelectorAll(".tab-panel");
       tabBtns.forEach((btn) => {
@@ -252,21 +379,37 @@
         const res = await fetch("/.netlify/functions/ai", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ lang: "english", mode, messages })
+          body: JSON.stringify({ lang: currentLang, mode, studyContext: buildStudyContext(), messages })
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data.error || "Server xatosi");
         return data.reply;
       }
 
-      // --- SPEAKING ---
+      // TTS helper
+      function speak(text, forceLang) {
+        if (!ttsEnabled || !("speechSynthesis" in window) || !text) return;
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(text);
+        utt.lang = forceLang || CONFIG[currentLang].speechLang;
+        utt.rate = 0.95;
+        window.speechSynthesis.speak(utt);
+      }
+
+      document.getElementById("btn-tts-toggle").addEventListener("click", () => {
+        ttsEnabled = !ttsEnabled;
+        document.getElementById("btn-tts-toggle").innerHTML = ttsEnabled
+          ? '<i class="fa-solid fa-volume-high mr-1 text-blue-600"></i> Ovoz: Yoqiq'
+          : '<i class="fa-solid fa-volume-xmark mr-1 text-slate-400"></i> Ovoz: O‘chiq';
+        if (!ttsEnabled && "speechSynthesis" in window) window.speechSynthesis.cancel();
+      });
+
+      // --- SPEAKING / TUTOR ---
       let spMessages = [];
-      let ttsEnabled = true;
       let spBusy = false;
       let isRecording = false;
       let recognition = null;
 
-      const btnTts = document.getElementById("btn-tts-toggle");
       const spStartCard = document.getElementById("sp-start-card");
       const spActive = document.getElementById("sp-active");
       const spChatBox = document.getElementById("sp-chat-box");
@@ -277,40 +420,10 @@
       const btnMic = document.getElementById("btn-mic");
       const micStatus = document.getElementById("mic-status");
 
-      btnTts.addEventListener("click", () => {
-        ttsEnabled = !ttsEnabled;
-        btnTts.innerHTML = ttsEnabled
-          ? '<i class="fa-solid fa-volume-high mr-1 text-blue-600"></i> Ovoz: Yoqiq'
-          : '<i class="fa-solid fa-volume-xmark mr-1 text-slate-400"></i> Ovoz: O‘chiq';
-        if (!ttsEnabled && "speechSynthesis" in window) window.speechSynthesis.cancel();
-      });
-
-      function speak(text) {
-        if (!ttsEnabled || !("speechSynthesis" in window) || !text) return;
-        window.speechSynthesis.cancel();
-        const utt = new SpeechSynthesisUtterance(text);
-        utt.lang = "en-US";
-        utt.rate = 0.98;
-        window.speechSynthesis.speak(utt);
-      }
-
-      function appendBubble(role, text) {
-        const wrap = document.createElement("div");
-        wrap.className = role === "user" ? "flex justify-end" : "flex justify-start";
-        const bubble = document.createElement("div");
-        bubble.className = role === "user"
-          ? "max-w-[85%] rounded-2xl rounded-br-sm bg-blue-600 text-white px-4 py-2.5 text-sm leading-relaxed"
-          : "max-w-[85%] rounded-2xl rounded-bl-sm bg-slate-100 border border-slate-200 text-slate-800 px-4 py-2.5 text-sm leading-relaxed";
-        bubble.textContent = text;
-        wrap.appendChild(bubble);
-        spChatBox.appendChild(wrap);
-        spChatBox.scrollTop = spChatBox.scrollHeight;
-      }
-
       const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (Recognition) {
         recognition = new Recognition();
-        recognition.lang = "en-US";
+        recognition.lang = CONFIG[currentLang].speechLang;
         recognition.interimResults = false;
         recognition.onresult = (e) => {
           const t = e.results?.[0]?.[0]?.transcript?.trim();
@@ -330,20 +443,36 @@
         micStatus.textContent = "Gapirish uchun mikrofon tugmasini bosing";
       }
 
+      function appendBubble(role, text) {
+        const wrap = document.createElement("div");
+        wrap.className = role === "user" ? "flex justify-end" : "flex justify-start";
+        const bubble = document.createElement("div");
+        bubble.className = role === "user"
+          ? "max-w-[85%] rounded-2xl rounded-br-sm bg-blue-600 text-white px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap"
+          : "max-w-[85%] rounded-2xl rounded-bl-sm bg-slate-100 border border-slate-200 text-slate-800 px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap";
+        bubble.textContent = text;
+        wrap.appendChild(bubble);
+        spChatBox.appendChild(wrap);
+        spChatBox.scrollTop = spChatBox.scrollHeight;
+      }
+
       async function startSpeaking() {
+        const st = getState();
         spStartCard.classList.add("hidden");
         spActive.classList.remove("hidden");
         spEvalBox.classList.add("hidden");
         spControls.classList.remove("hidden");
         spChatBox.innerHTML = "";
-        spMessages = [{ role: "user", content: "Hello, I am ready for the IELTS Speaking test." }];
+        spMessages = [{
+          role: "user",
+          content: `Salom ustoz! Bugun ${st.day}-kun darsini boshlaymiz. Oldingi darsni eslab, rejaga muvofiq bugungi mavzuni o'ting.`
+        }];
         spBusy = true;
-        micStatus.textContent = "Imtihonchi tayyorlanmoqda...";
+        micStatus.textContent = "Ustoz tayyorlanmoqda...";
         try {
           const reply = await callAI("ielts_speaking", spMessages);
           spMessages.push({ role: "assistant", content: reply });
           appendBubble("assistant", reply);
-          speak(reply);
           micStatus.textContent = "Gapirish uchun mikrofon tugmasini bosing";
         } catch (err) {
           appendBubble("assistant", "Xatolik: " + err.message);
@@ -358,12 +487,11 @@
         spInput.value = "";
         spMessages.push({ role: "user", content: text });
         appendBubble("user", text);
-        micStatus.textContent = "Imtihonchi javob yozmoqda...";
+        micStatus.textContent = "Ustoz javob yozmoqda...";
         try {
           const reply = await callAI("ielts_speaking", spMessages);
           spMessages.push({ role: "assistant", content: reply });
           appendBubble("assistant", reply);
-          speak(reply);
           micStatus.textContent = "Gapirish uchun mikrofon tugmasini bosing";
         } catch (err) {
           appendBubble("assistant", "Xatolik: " + err.message);
@@ -383,7 +511,7 @@
         isRecording = true;
         btnMic.classList.remove("bg-blue-600", "hover:bg-blue-700");
         btnMic.classList.add("bg-red-600", "hover:bg-red-700", "mic-recording");
-        micStatus.textContent = "Eshitilyapti... Inglizcha gapiring";
+        micStatus.textContent = "Eshitilyapti... Gapiring";
         recognition.start();
       });
 
@@ -396,6 +524,10 @@
           spEvalContent.textContent = evalReply;
           spEvalBox.classList.remove("hidden");
           spControls.classList.add("hidden");
+          const st = getState();
+          st.lastSummary = evalReply;
+          st.day = (st.day || 1) + 1;
+          saveState(st);
         } catch (err) {
           alert("Xatolik: " + err.message);
         } finally {
@@ -411,23 +543,29 @@
         const count = wrEssay.value.trim() ? wrEssay.value.trim().split(/\s+/).length : 0;
         wrWords.textContent = "So‘zlar soni: " + count;
       });
+      document.getElementById("btn-wr-topic").addEventListener("click", () => {
+        document.getElementById("wr-topic").value = CONFIG[currentLang].sampleTopic;
+      });
       document.getElementById("btn-wr-check").addEventListener("click", async () => {
         const essay = wrEssay.value.trim();
-        if (essay.length < 20) return alert("Iltimos, kamida bir nechta gap yozing.");
+        if (essay.length < 10) return alert("Iltimos, kamida bir nechta so'z/gap yozing.");
         const task = document.getElementById("wr-task").value;
         const topic = document.getElementById("wr-topic").value.trim();
         wrResult.classList.remove("hidden");
-        wrResult.textContent = "Tekshirilmoqda...";
+        wrResult.textContent = "Ustoz tekshirmoqda...";
         try {
-          const prompt = `Task: ${task}\nTopic: ${topic || "Not specified"}\n\nEssay:\n${essay}`;
+          const prompt = `Task: ${task}\nTopic: ${topic || "Not specified"}\n\nStudent text:\n${essay}`;
           wrResult.textContent = await callAI("ielts_writing", [{ role: "user", content: prompt }]);
         } catch (err) {
           wrResult.textContent = "Xatolik: " + err.message;
         }
       });
 
-      // --- PRACTICE (READING & LISTENING) ---
+      // --- LISTENING & READING ---
       let prHistory = [];
+      let currentAudioScript = "";
+      const prAudioBar = document.getElementById("pr-audio-bar");
+      const prScriptBox = document.getElementById("pr-script-box");
       const prContent = document.getElementById("pr-content");
       const prAnswerBox = document.getElementById("pr-answer-box");
       const prFeedback = document.getElementById("pr-feedback");
@@ -435,22 +573,48 @@
       async function generatePractice(type) {
         prContent.classList.remove("hidden");
         prFeedback.classList.add("hidden");
+        prAudioBar.classList.add("hidden");
+        prScriptBox.classList.add("hidden");
+        currentAudioScript = "";
         prContent.textContent = `${type} tayyorlanmoqda...`;
-        const prompt = type === "Reading"
-          ? "Generate a short IELTS Academic Reading passage (150-200 words) with 3 questions (True/False/Not Given or Multiple Choice). Do not include answers yet."
-          : "Generate a short IELTS Listening dialogue script (150 words) with 3 gap-fill or multiple-choice questions. Do not include answers yet.";
+
+        const st = getState();
+        const prompt = type === "Listening"
+          ? `Student level: ${st.level}. Generate a Listening exercise in ${currentLang === "korean" ? "Korean" : "English"} using [AUDIO_SCRIPT] and [QUESTIONS] format.`
+          : `Student level: ${st.level}. Generate a Reading passage in ${currentLang === "korean" ? "Korean" : "English"} with 3 comprehension questions (no answers yet).`;
         prHistory = [{ role: "user", content: prompt }];
         try {
           const reply = await callAI("ielts_practice", prHistory);
           prHistory.push({ role: "assistant", content: reply });
-          prContent.textContent = reply;
+          if (type === "Listening" && reply.includes("[AUDIO_SCRIPT]")) {
+            const parts = reply.split("[QUESTIONS]");
+            currentAudioScript = parts[0].replace("[AUDIO_SCRIPT]", "").trim();
+            const questions = (parts[1] || "").trim();
+            prScriptBox.textContent = currentAudioScript;
+            prContent.textContent = questions || reply;
+            prAudioBar.classList.remove("hidden");
+          } else {
+            prContent.textContent = reply;
+          }
           prAnswerBox.classList.remove("hidden");
         } catch (err) {
           prContent.textContent = "Xatolik: " + err.message;
         }
       }
-      document.getElementById("btn-gen-reading").addEventListener("click", () => generatePractice("Reading"));
+
       document.getElementById("btn-gen-listening").addEventListener("click", () => generatePractice("Listening"));
+      document.getElementById("btn-gen-reading").addEventListener("click", () => generatePractice("Reading"));
+      document.getElementById("btn-pr-play").addEventListener("click", () => {
+        if (!currentAudioScript) return;
+        speak(currentAudioScript, CONFIG[currentLang].speechLang);
+      });
+      document.getElementById("btn-pr-stop").addEventListener("click", () => {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      });
+      document.getElementById("btn-pr-toggle-script").addEventListener("click", (e) => {
+        const hidden = prScriptBox.classList.toggle("hidden");
+        e.target.textContent = hidden ? "Matnni ko‘rsatish" : "Matnni yashirish";
+      });
       document.getElementById("btn-pr-check").addEventListener("click", async () => {
         const ans = document.getElementById("pr-answers").value.trim();
         if (!ans) return;
@@ -458,28 +622,36 @@
         prFeedback.textContent = "Javoblar tekshirilmoqda...";
         prHistory.push({ role: "user", content: "My answers: " + ans + ". Please check them and explain in Uzbek." });
         try {
-          const reply = await callAI("ielts_practice", prHistory);
-          prFeedback.textContent = reply;
+          prFeedback.textContent = await callAI("ielts_practice", prHistory);
         } catch (err) {
           prFeedback.textContent = "Xatolik: " + err.message;
         }
       });
 
       // --- STUDY PLAN ---
-      const plResult = document.getElementById("pl-result");
       document.getElementById("btn-pl-gen").addEventListener("click", async () => {
         const cur = document.getElementById("pl-current").value;
         const tgt = document.getElementById("pl-target").value;
         const hrs = document.getElementById("pl-hours").value;
+        const plResult = document.getElementById("pl-result");
         plResult.classList.remove("hidden");
         plResult.textContent = "Shaxsiy reja tuzilmoqda...";
         try {
-          const prompt = `Current IELTS level: ${cur}, Target Band: ${tgt}, Daily study time: ${hrs}. Create a 7-day study plan.`;
-          plResult.textContent = await callAI("ielts_plan", [{ role: "user", content: prompt }]);
+          const prompt = `Language: ${currentLang}, Current level: ${cur}, Target: ${tgt}, Daily time: ${hrs}. Create a 7-day topic-by-topic study plan in Uzbek.`;
+          const planReply = await callAI("ielts_plan", [{ role: "user", content: prompt }]);
+          plResult.textContent = planReply;
+          const st = getState();
+          st.level = cur;
+          st.target = tgt;
+          st.planText = planReply;
+          st.day = 1;
+          saveState(st);
         } catch (err) {
           plResult.textContent = "Xatolik: " + err.message;
         }
       });
+
+      applyLangUI();
     })();
   </script>
 </body>

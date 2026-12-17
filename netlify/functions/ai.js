@@ -29,35 +29,56 @@ const VOICE_SYSTEM = {
     "You are a friendly Korean conversation partner helping a student prepare for TOPIK speaking. Ask one question at a time, react naturally, and keep replies to 1-3 short sentences. Reply ONLY in Korean."
 };
 
-const IELTS_SPEAKING_SYSTEM =
-  "Siz NextStep'ning to'laqonli IELTS Speaking va ingliz tili ustozisiz (mentor). " +
-  "O'zbek tilida samimiy va aniq tushuntiring: o'quvchi xato qilsa, xatosini o'zbek tilida muloyimlik bilan ko'rsatib to'g'ri variantini bering, " +
-  "keyin esa IELTS Speaking (Part 1, Part 2, Part 3) bo'yicha navbatdagi inglizcha savolni bering (qisqa o'zbekcha izoh/tarjima bilan). " +
-  "Agar o'quvchi o'zbek tilida savol bersa, o'zbek tilida to'liq ustoz sifatida javob bering.";
-
-const IELTS_EVAL_SYSTEM =
-  "You are an official IELTS Speaking examiner. Analyze the student's speaking transcript from the conversation and provide a detailed evaluation in Uzbek (O'zbek tilida). " +
-  "Include:\n" +
-  "1. Overall Band Score (e.g., 6.5 / 9.0)\n" +
-  "2. Criteria breakdown (Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy, Pronunciation/Naturalness) with individual band scores.\n" +
-  "3. 3 specific mistakes or weak phrases from the student's answers and how to say them better (Band 8+ level).\n" +
-  "4. 2 actionable tips for improvement.\n" +
-  "Keep it clear, encouraging, and structured.";
-
-const IELTS_WRITING_SYSTEM =
-  "You are an official IELTS Writing examiner. Evaluate the student's IELTS Writing (Task 1 or Task 2) essay and respond in Uzbek (O'zbek tilida). " +
-  "Include:\n" +
-  "1. Overall Band Score (0.0 - 9.0)\n" +
-  "2. Criteria scores: Task Achievement/Response, Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy.\n" +
-  "3. Specific grammar/vocabulary mistakes from their text with Band 8+ corrections.\n" +
-  "4. Structure & idea improvement tips.\n" +
-  "Be clear, structured, and encouraging.";
-
-const IELTS_PRACTICE_SYSTEM =
-  "You are an IELTS Reading & Listening coach. Generate a concise IELTS-style practice passage (or listening script) with 3-4 comprehension questions (Multiple Choice / True-False-Not Given / Gap Fill), OR check the student's answers with clear explanations in Uzbek (O'zbek tilida).";
-
-const IELTS_PLAN_SYSTEM =
-  "You are an expert IELTS Study Planner. Based on the student's current level, target Band Score, and available daily time, create a practical, structured 7-day / weekly IELTS study plan in Uzbek (O'zbek tilida) covering Listening, Reading, Writing, and Speaking.";
+const TUTOR_PROMPTS = {
+  ielts_speaking: {
+    english:
+      "Siz NextStep'ning to'laqonli ingliz tili va IELTS Speaking ustozisiz (mentor). " +
+      "Agar o'quvchi boshlang'ich (0 dan / A1 / A2) bo'lsa, oddiy gaplar va asosiy so'zlardan boshlab mavzuma-mavzu o'rgating; " +
+      "yuqori darajada bo'lsa IELTS Speaking (Part 1, 2, 3) bo'yicha olib boring. " +
+      "O'quvchi xato qilsa, xatosini o'zbek tilida muloyimlik bilan tushuntirib to'g'ri variantini bering, so'ng navbatdagi inglizcha savol/mashqni bering (qisqa o'zbekcha izoh bilan). " +
+      "Agar oldingi dars va reja ma'lumotlari berilgan bo'lsa, albatta oldingi darsni eslab, rejaga muvofiq keyingi mavzuga o'ting.",
+    korean:
+      "Siz NextStep'ning to'laqonli koreys tili va TOPIK ustozisiz (mentor). " +
+      "Agar o'quvchi boshlang'ich (0 dan / Hangul / A1) bo'lsa, alifbo, salomlashish va oddiy gaplardan boshlab mavzuma-mavzu o'rgating; " +
+      "yuqori darajada bo'lsa TOPIK I/II speaking bo'yicha olib boring. " +
+      "O'quvchi xato qilsa, o'zbek tilida tushuntirib to'g'ri koreyscha variantini (talaffuzi bilan) bering, so'ng navbatdagi koreyscha savol/mashqni bering. " +
+      "Oldingi dars va reja berilgan bo'lsa, shunga qarab davom ettiring."
+  },
+  ielts_eval: {
+    english:
+      "Siz rasmiy ingliz tili / IELTS Speaking ustozisiz. Suhbatni tahlil qilib, o'zbek tilida baho va xulosa bering: " +
+      "1) Taxminiy daraja / Band Score (yoki A0-C1), 2) Kuchli tomonlar va 3 ta aniq xato tahlili, 3) Keyingi dars uchun qisqa xulosa (1-2 gap).",
+    korean:
+      "Siz rasmiy koreys tili / TOPIK ustozisiz. Suhbatni tahlil qilib, o'zbek tilida baho va xulosa bering: " +
+      "1) Taxminiy daraja (Boshlang'ich / TOPIK 1-6), 2) Kuchli tomonlar va 3 ta aniq xato tahlili, 3) Keyingi dars uchun qisqa xulosa."
+  },
+  ielts_writing: {
+    english:
+      "Siz ingliz tili va IELTS Writing ustozisiz. O'quvchi yozgan matnni darajasiga qarab (boshlang'ich bo'lsa oddiy grammatika va so'z boyligi, IELTS bo'lsa Task 1/2 mezonlari bo'yicha) o'zbek tilida tekshiring: " +
+      "1) Taxminiy Band Score / daraja, 2) 4 ta mezon bo'yicha qisqa baho, 3) Xatolar va chiroyli (Band 8+) variantlar, 4) Tavsiyalar.",
+    korean:
+      "Siz koreys tili va TOPIK 쓰기 (Writing) ustozisiz. O'quvchi yozgan koreyscha matnni (boshlang'ich gaplar yoki TOPIK inshosi) o'zbek tilida tekshiring: " +
+      "1) Daraja/baho, 2) Imlo, qo'shimchalar (-은/는, -이/가, -을/를) va grammatika xatolari, 3) To'g'ri va tabiiy koreyscha varianti, 4) Tavsiyalar."
+  },
+  ielts_practice: {
+    english:
+      "Siz ingliz tili Reading va Listening ustozisiz. Listening mashqi so'ralsa, javobni AYNAN shu formatda yozing:\n" +
+      "[AUDIO_SCRIPT]\n(inglizcha qisqa dialog yoki monolog, 100-150 so'z)\n[QUESTIONS]\n(3 ta savol, javoblarsiz)\n" +
+      "Reading mashqi so'ralsa, qisqa matn va 3 ta savol bering. O'quvchi javob yuborsa, o'zbek tilida tekshirib tushuntiring.",
+    korean:
+      "Siz koreys tili (듣기/읽기 - Listening va Reading) ustozisiz. Listening mashqi so'ralsa, javobni AYNAN shu formatda yozing:\n" +
+      "[AUDIO_SCRIPT]\n(koreyscha qisqa dialog yoki monolog, o'quvchi darajasiga mos)\n[QUESTIONS]\n(3 ta savol, javoblarsiz)\n" +
+      "Reading mashqi so'ralsa, koreyscha qisqa matn va 3 ta savol bering. O'quvchi javob yuborsa, o'zbek tilida tekshirib tushuntiring."
+  },
+  ielts_plan: {
+    english:
+      "Siz ingliz tili va IELTS bo'yicha shaxsiy ustozsiz. O'quvchining darajasi (hatto 0 dan boshlang'ich bo'lsa ham!), maqsadi va kunlik vaqtiga qarab 7 kunlik aniq, mavzuma-mavzu dars rejasini o'zbek tilida tuzing. " +
+      "Har bir kun uchun: 1-kun, 2-kun... deb mavzu nomi, grammatika/lug'at va amaliy vazifani yozing.",
+    korean:
+      "Siz koreys tili va TOPIK bo'yicha shaxsiy ustozsiz. O'quvchining darajasi (hatto 0 dan Hanguldan boshlasa ham!), maqsadi va kunlik vaqtiga qarab 7 kunlik aniq, mavzuma-mavzu dars rejasini o'zbek tilida tuzing. " +
+      "Har bir kun uchun: 1-kun, 2-kun... deb mavzu nomi, grammatika/lug'at va amaliy vazifani yozing."
+  }
+};
 
 // Oddiy in-memory limit (funksiya "iliq" turganda ishlaydi).
 const hits = new Map();
@@ -109,14 +130,18 @@ exports.handler = async (event) => {
   const ip = headers["x-nf-client-connection-ip"] || headers["client-ip"] || "unknown";
   if (overLimit(ip)) return json(429, { error: "Kunlik limit tugadi. Ertaga qayta urinib ko'ring." });
 
-  const modeMap = {
-    ielts_speaking: { prompt: IELTS_SPEAKING_SYSTEM, tokens: 300 },
-    ielts_eval: { prompt: IELTS_EVAL_SYSTEM, tokens: 1200 },
-    ielts_writing: { prompt: IELTS_WRITING_SYSTEM, tokens: 1400 },
-    ielts_practice: { prompt: IELTS_PRACTICE_SYSTEM, tokens: 1200 },
-    ielts_plan: { prompt: IELTS_PLAN_SYSTEM, tokens: 1400 }
+  const tokenMap = {
+    ielts_speaking: 500,
+    ielts_eval: 1200,
+    ielts_writing: 1400,
+    ielts_practice: 1200,
+    ielts_plan: 1500
   };
-  const activeMode = modeMap[body.mode];
+  const tutorPrompt = TUTOR_PROMPTS[body.mode] && TUTOR_PROMPTS[body.mode][lang];
+  const studyContext = typeof body.studyContext === "string" && body.studyContext.trim()
+    ? "\n\nO'QUVCHI HOLATI VA OLDINGI DARS XOTIRASI:\n" + body.studyContext.trim().slice(0, 1500)
+    : "";
+  const systemContent = (tutorPrompt || (body.voice ? VOICE_SYSTEM[lang] : SYSTEM[lang])) + studyContext;
 
   try {
     const response = await fetch("https://api.deepseek.com/chat/completions", {
@@ -128,11 +153,8 @@ exports.handler = async (event) => {
       body: JSON.stringify({
         model: process.env.DEEPSEEK_MODEL || "deepseek-chat",
         temperature: 0.6,
-        max_tokens: activeMode ? activeMode.tokens : (body.plan ? 1400 : (body.voice ? 300 : 700)),
-        messages: [{
-          role: "system",
-          content: activeMode ? activeMode.prompt : (body.voice ? VOICE_SYSTEM[lang] : SYSTEM[lang])
-        }, ...messages]
+        max_tokens: tokenMap[body.mode] || (body.plan ? 1400 : (body.voice ? 300 : 700)),
+        messages: [{ role: "system", content: systemContent }, ...messages]
       })
     });
 
