@@ -230,12 +230,6 @@
 
   <script>
     (function () {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("owner") === "1") localStorage.setItem("ns_ielts_owner", "1");
-      if (localStorage.getItem("ns_ielts_owner") !== "1") {
-        document.getElementById("gate-screen").classList.remove("hidden");
-        return;
-      }
       document.getElementById("app-screen").classList.remove("hidden");
 
       // Tab switching
