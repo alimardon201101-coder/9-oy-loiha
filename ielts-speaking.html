@@ -18,6 +18,18 @@
       100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
     }
     .mic-recording { animation: pulse-ring 1.4s infinite; }
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .msg-anim { animation: msgIn 0.24s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    @keyframes typingDot {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+    .typing-dot { display: inline-block; width: 6px; height: 6px; border-radius: 9999px; background: #64748b; animation: typingDot 1.2s infinite ease-in-out; }
+    .typing-dot:nth-child(2) { animation-delay: 0.15s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.3s; }
     .ai-prose h3, .ai-prose h4 { font-weight: 800; color: #0f172a; margin-top: 0.65rem; margin-bottom: 0.25rem; font-size: 0.95rem; }
     .ai-prose p { margin-bottom: 0.4rem; }
     .ai-prose p:last-child { margin-bottom: 0; }
@@ -25,9 +37,14 @@
     .ai-prose li { margin-bottom: 0.2rem; }
     .ai-prose strong { font-weight: 700; color: #0f172a; }
     .ai-prose code { background: #e2e8f0; color: #1e293b; padding: 0.1rem 0.35rem; border-radius: 0.35rem; font-size: 0.82em; }
+    .ai-table-wrap { width: 100%; overflow-x: auto; margin: 0.5rem 0; border-radius: 0.75rem; border: 1px solid #cbd5e1; background: #fff; }
+    .ai-prose table { width: 100%; border-collapse: collapse; font-size: 0.82rem; text-align: left; }
+    .ai-prose th { background: #f1f5f9; color: #0f172a; font-weight: 700; padding: 0.5rem 0.65rem; border-bottom: 1px solid #cbd5e1; white-space: nowrap; }
+    .ai-prose td { padding: 0.45rem 0.65rem; border-bottom: 1px solid #e2e8f0; color: #334155; }
+    .ai-prose tr:last-child td { border-bottom: 0; }
   </style>
 </head>
-<body class="font-sans bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white">
+<body class="font-sans bg-slate-50 text-slate-800 min-h-[100dvh] overflow-x-hidden flex flex-col antialiased selection:bg-blue-600 selection:text-white">
 
   <div id="app-screen" class="flex-1 flex flex-col">
     <!-- Header -->
@@ -46,8 +63,8 @@
             <button id="lang-en" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-blue-700 shadow-sm transition">🇬🇧 Ingliz</button>
             <button id="lang-ko" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">🇰🇷 Koreys</button>
           </div>
-          <button id="btn-tts-toggle" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
-            <i class="fa-solid fa-volume-high mr-1 text-blue-600"></i> Ovoz: Yoqiq
+          <button id="btn-tts-toggle" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition shrink-0">
+            <i class="fa-solid fa-volume-high sm:mr-1 text-blue-600"></i><span class="hidden sm:inline"> Ovoz: Yoqiq</span>
           </button>
         </div>
       </div>
@@ -113,14 +130,14 @@
           </button>
         </div>
 
-        <div id="sp-active" class="hidden bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden flex flex-col" style="min-height: 460px;">
-          <div class="px-5 py-3 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+        <div id="sp-active" class="hidden bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden flex flex-col">
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
             <span class="text-xs font-bold text-slate-600 uppercase tracking-wider">Jonli Dars Jarayoni</span>
-            <button id="btn-sp-finish" type="button" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
-              Darsni yakunlash va Saqlash
+            <button id="btn-sp-finish" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition shrink-0">
+              Darsni yakunlash
             </button>
           </div>
-          <div id="sp-chat-box" class="flex-1 p-5 space-y-3 overflow-y-auto max-h-[380px]"></div>
+          <div id="sp-chat-box" class="flex-1 p-3.5 sm:p-5 space-y-3 overflow-y-auto max-h-[54dvh] sm:max-h-[420px] min-h-[260px]"></div>
           <div id="sp-eval-box" class="hidden m-5 p-5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2">
             <div class="flex items-center justify-between">
               <h3 class="text-sm font-extrabold text-emerald-800">📊 Dars xulosasi va Baho (Xotiraga saqlandi)</h3>
@@ -128,7 +145,7 @@
                 Davom etish
               </button>
             </div>
-            <div id="sp-eval-content" class="text-sm text-slate-700 whitespace-pre-wrap leading-relaxed"></div>
+            <div id="sp-eval-content" class="text-sm text-slate-700 leading-relaxed"></div>
           </div>
           <div id="sp-controls" class="p-4 border-t border-slate-200 bg-slate-50 space-y-2">
             <div class="flex items-center gap-2.5">
@@ -170,7 +187,7 @@
               </button>
             </div>
           </div>
-          <div id="wr-result" class="hidden p-5 rounded-xl bg-blue-50/70 border border-blue-200 text-sm text-slate-800 whitespace-pre-wrap leading-relaxed"></div>
+          <div id="wr-result" class="hidden p-5 rounded-xl bg-blue-50/70 border border-blue-200 text-sm text-slate-800 leading-relaxed"></div>
         </div>
       </section>
 
@@ -215,14 +232,14 @@
           </div>
           <div id="pr-script-box" class="hidden p-4 rounded-xl bg-slate-100 border border-slate-200 text-sm text-slate-700 whitespace-pre-wrap leading-relaxed"></div>
 
-          <div id="pr-content" class="hidden p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 whitespace-pre-wrap leading-relaxed"></div>
-          <div id="pr-answer-box" class="hidden flex gap-2">
+          <div id="pr-content" class="hidden p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 leading-relaxed"></div>
+          <div id="pr-answer-box" class="hidden flex flex-col sm:flex-row gap-2">
             <input id="pr-answers" type="text" placeholder="Javoblaringizni yozing (masalan: 1. True, 2. B, 3. coffee)" class="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500" />
-            <button id="btn-pr-check" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">
+            <button id="btn-pr-check" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition shrink-0">
               Tekshirish
             </button>
           </div>
-          <div id="pr-feedback" class="hidden p-5 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-slate-800 whitespace-pre-wrap leading-relaxed"></div>
+          <div id="pr-feedback" class="hidden p-5 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-slate-800 leading-relaxed"></div>
         </div>
       </section>
 
@@ -255,7 +272,10 @@
           <button id="btn-pl-gen" type="button" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
             Reja tuzish va Saqlash
           </button>
-          <div id="pl-result" class="hidden p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 whitespace-pre-wrap leading-relaxed"></div>
+          <div id="pl-result" class="hidden p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 leading-relaxed"></div>
+          <button id="btn-pl-start-chat" type="button" class="hidden px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">
+            <i class="fa-solid fa-play mr-1.5"></i> Shu reja bo‘yicha darsni boshlash
+          </button>
         </div>
       </section>
 
@@ -352,7 +372,13 @@
                   localStorage.setItem("ns_tutor_state_" + lk, JSON.stringify(tutor[lk]));
                 }
               });
-              applyLangUI();
+              document.getElementById("btn-pl-start-chat").addEventListener("click", () => {
+        const spTabBtn = document.querySelector('.tab-btn[data-tab="speaking"]');
+        if (spTabBtn) spTabBtn.click();
+        startSpeaking();
+      });
+
+      applyLangUI();
       restoreChatUI();
       initFirebaseSync();
               restoreChatUI();
@@ -370,8 +396,8 @@
         const st = getState();
         let ctx = `Til: ${currentLang === "korean" ? "Koreys tili" : "Ingliz tili"}\n`;
         ctx += `Hozirgi kun: ${st.day}-kun\nDaraja: ${st.level}\nMaqsad: ${st.target}\n`;
-        if (st.lastSummary) ctx += `Oldingi dars xulosasi: ${st.lastSummary.slice(0, 500)}\n`;
-        if (st.planText) ctx += `Tuzilgan o'quv reja:\n${st.planText.slice(0, 700)}`;
+        if (st.lastSummary) ctx += `Oldingi dars xulosasi: ${st.lastSummary.slice(0, 400)}\n`;
+        if (st.planText) ctx += `Tuzilgan o'quv reja (SHU REJAGA QARAB MAVZU O'TING):\n${st.planText.slice(0, 1400)}`;
         return ctx;
       }
 
@@ -381,13 +407,16 @@
         document.getElementById("mem-level-label").textContent = st.level;
         document.getElementById("mem-summary").textContent = st.lastSummary
           ? "Oldingi dars: " + st.lastSummary.replace(/\s+/g, " ").slice(0, 110) + "..."
-          : "Oldingi dars xotirasi: hali dars o‘tilmagan — birinchi darsni boshlang!";
+          : (st.planText ? "O'quv reja saqlangan — darsni boshlashingiz mumkin!" : "Oldingi dars xotirasi: hali dars o‘tilmagan — birinchi darsni boshlang!");
         const plResult = document.getElementById("pl-result");
+        const btnPlChat = document.getElementById("btn-pl-start-chat");
         if (st.planText) {
           plResult.classList.remove("hidden");
           setFormatted(plResult, st.planText);
+          if (btnPlChat) btnPlChat.classList.remove("hidden");
         } else {
           plResult.classList.add("hidden");
+          if (btnPlChat) btnPlChat.classList.add("hidden");
         }
       }
 
@@ -421,7 +450,13 @@
       document.getElementById("lang-en").addEventListener("click", () => {
         currentLang = "english";
         localStorage.setItem("ns_tutor_lang", currentLang);
-        applyLangUI();
+        document.getElementById("btn-pl-start-chat").addEventListener("click", () => {
+        const spTabBtn = document.querySelector('.tab-btn[data-tab="speaking"]');
+        if (spTabBtn) spTabBtn.click();
+        startSpeaking();
+      });
+
+      applyLangUI();
       restoreChatUI();
       initFirebaseSync();
         restoreChatUI();
@@ -429,7 +464,13 @@
       document.getElementById("lang-ko").addEventListener("click", () => {
         currentLang = "korean";
         localStorage.setItem("ns_tutor_lang", currentLang);
-        applyLangUI();
+        document.getElementById("btn-pl-start-chat").addEventListener("click", () => {
+        const spTabBtn = document.querySelector('.tab-btn[data-tab="speaking"]');
+        if (spTabBtn) spTabBtn.click();
+        startSpeaking();
+      });
+
+      applyLangUI();
       restoreChatUI();
       initFirebaseSync();
         restoreChatUI();
@@ -474,7 +515,7 @@
         return data.reply;
       }
 
-      // Safe markdown-to-HTML formatter for AI replies
+      // Safe markdown-to-HTML formatter (including GFM tables) for AI replies
       function renderFormatted(text) {
         const esc = String(text || "")
           .replace(/&/g, "&amp;")
@@ -487,11 +528,29 @@
           .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
           .replace(/\*(.+?)\*/g, "<em>$1</em>")
           .replace(/`([^`]+)`/g, "<code>$1</code>");
+        const isTableLine = (l) => /^\|.*\|$/.test(l.trim());
+        const isSepLine = (l) => /^\|[\s:-]+\|/.test(l.trim()) && l.replace(/[|\s:-]/g, "") === "";
+        const splitCells = (l) => l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => inlineFmt(c.trim()));
 
-        for (const raw of lines) {
-          const line = raw.trim();
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i].trim();
           if (!line) {
             if (inList) { html += "</ul>"; inList = false; }
+            continue;
+          }
+          // GFM Table block
+          if (isTableLine(line) && i + 1 < lines.length && isSepLine(lines[i + 1])) {
+            if (inList) { html += "</ul>"; inList = false; }
+            const headers = splitCells(line);
+            html += '<div class="ai-table-wrap"><table><thead><tr>' + headers.map((h) => `<th>${h}</th>`).join("") + "</tr></thead><tbody>";
+            i += 2;
+            while (i < lines.length && isTableLine(lines[i])) {
+              const cells = splitCells(lines[i]);
+              html += "<tr>" + cells.map((c) => `<td>${c}</td>`).join("") + "</tr>";
+              i++;
+            }
+            i--;
+            html += "</tbody></table></div>";
             continue;
           }
           if (/^#{1,4}\s+/.test(line)) {
@@ -553,34 +612,72 @@
       if (Recognition) {
         recognition = new Recognition();
         recognition.lang = CONFIG[currentLang].speechLang;
-        recognition.interimResults = false;
-        recognition.onresult = (e) => {
-          const t = e.results?.[0]?.[0]?.transcript?.trim();
-          if (t) sendSpeakingMsg(t);
+        recognition.interimResults = true;
+        recognition.maxAlternatives = 1;
+        let finalSpeech = "";
+        recognition.onstart = () => {
+          finalSpeech = "";
+          micStatus.textContent = "🎙️ Eshitilyapti... Gapiring";
         };
-        recognition.onerror = () => stopRecUI();
-        recognition.onend = () => stopRecUI();
+        recognition.onresult = (e) => {
+          let interim = "";
+          for (let i = e.resultIndex; i < e.results.length; i++) {
+            const tr = e.results[i][0].transcript;
+            if (e.results[i].isFinal) finalSpeech += tr + " ";
+            else interim += tr;
+          }
+          spInput.value = (finalSpeech + interim).trim();
+        };
+        recognition.onerror = (e) => {
+          const map = {
+            "not-allowed": "Mikrofonga ruxsat berilmagan — brauzer sozlamasidan ruxsat bering.",
+            "no-speech": "Ovoz eshitilmadi, qayta gapirib ko'ring.",
+            "audio-capture": "Mikrofon topilmadi.",
+            "network": "Ovoz tanish uchun internet aloqasi kerak."
+          };
+          stopRecUI(map[e.error] || ("Mikrofon xatosi: " + (e.error || "noma'lum")));
+        };
+        recognition.onend = () => {
+          const textToSend = spInput.value.trim();
+          stopRecUI();
+          if (textToSend && !spBusy) sendSpeakingMsg(textToSend);
+        };
       } else {
-        btnMic.disabled = true;
-        btnMic.classList.add("opacity-40");
+        btnMic.title = "Brauzer mikrofonni qo'llab-quvvatlamaydi";
+        btnMic.classList.add("opacity-50");
+        micStatus.textContent = "Bu brauzerda ovozli kiritish ishlamaydi — matn yozib yuboring (Chrome tavsiya etiladi).";
       }
 
-      function stopRecUI() {
+      function stopRecUI(customMsg) {
         isRecording = false;
         btnMic.classList.remove("bg-red-600", "hover:bg-red-700", "mic-recording");
         btnMic.classList.add("bg-blue-600", "hover:bg-blue-700");
-        micStatus.textContent = "Gapirish uchun mikrofon tugmasini bosing";
+        micStatus.textContent = customMsg || "Gapirish uchun mikrofon tugmasini bosing";
+      }
+
+      function showTyping() {
+        hideTyping();
+        const wrap = document.createElement("div");
+        wrap.id = "sp-typing";
+        wrap.className = "flex justify-start msg-anim";
+        wrap.innerHTML = '<div class="rounded-2xl rounded-bl-sm bg-slate-100 border border-slate-200 px-4 py-3 flex items-center gap-1.5"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>';
+        spChatBox.appendChild(wrap);
+        spChatBox.scrollTop = spChatBox.scrollHeight;
+      }
+      function hideTyping() {
+        const el = document.getElementById("sp-typing");
+        if (el) el.remove();
       }
 
       function appendBubble(role, text) {
         const wrap = document.createElement("div");
-        wrap.className = role === "user" ? "flex justify-end" : "flex justify-start";
+        wrap.className = (role === "user" ? "flex justify-end" : "flex justify-start") + " msg-anim";
         const bubble = document.createElement("div");
         if (role === "user") {
-          bubble.className = "max-w-[85%] rounded-2xl rounded-br-sm bg-blue-600 text-white px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap";
+          bubble.className = "max-w-[85%] rounded-2xl rounded-br-sm bg-blue-600 text-white px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap shadow-sm";
           bubble.textContent = text;
         } else {
-          bubble.className = "max-w-[88%] rounded-2xl rounded-bl-sm bg-slate-100 border border-slate-200 text-slate-800 px-4 py-3 text-sm leading-relaxed ai-prose";
+          bubble.className = "max-w-[92%] sm:max-w-[88%] rounded-2xl rounded-bl-sm bg-slate-100 border border-slate-200 text-slate-800 px-4 py-3 text-sm leading-relaxed ai-prose shadow-sm";
           bubble.innerHTML = renderFormatted(text);
         }
         wrap.appendChild(bubble);
@@ -629,13 +726,16 @@
         }];
         spBusy = true;
         micStatus.textContent = "Ustoz tayyorlanmoqda...";
+        showTyping();
         try {
           const reply = await callAI("ielts_speaking", spMessages);
+          hideTyping();
           spMessages.push({ role: "assistant", content: reply });
           appendBubble("assistant", reply);
           persistMessages();
           micStatus.textContent = "Gapirish uchun mikrofon tugmasini bosing";
         } catch (err) {
+          hideTyping();
           appendBubble("assistant", "Xatolik: " + err.message);
         } finally {
           spBusy = false;
@@ -650,13 +750,16 @@
         appendBubble("user", text);
         persistMessages();
         micStatus.textContent = "Ustoz javob yozmoqda...";
+        showTyping();
         try {
           const reply = await callAI("ielts_speaking", spMessages);
+          hideTyping();
           spMessages.push({ role: "assistant", content: reply });
           appendBubble("assistant", reply);
           persistMessages();
           micStatus.textContent = "Gapirish uchun mikrofon tugmasini bosing";
         } catch (err) {
+          hideTyping();
           appendBubble("assistant", "Xatolik: " + err.message);
         } finally {
           spBusy = false;
@@ -668,14 +771,27 @@
       document.getElementById("btn-sp-send").addEventListener("click", () => sendSpeakingMsg(spInput.value.trim()));
       spInput.addEventListener("keydown", (e) => { if (e.key === "Enter") sendSpeakingMsg(spInput.value.trim()); });
       btnMic.addEventListener("click", () => {
-        if (!recognition || spBusy) return;
-        if (isRecording) { recognition.stop(); stopRecUI(); return; }
+        if (spBusy) return;
+        if (!recognition) {
+          micStatus.textContent = "Bu brauzerda mikrofon qo'llab-quvvatlanmaydi (Chrome'dan foydalaning).";
+          return;
+        }
+        if (isRecording) {
+          try { recognition.stop(); } catch (_) {}
+          stopRecUI();
+          return;
+        }
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-        isRecording = true;
-        btnMic.classList.remove("bg-blue-600", "hover:bg-blue-700");
-        btnMic.classList.add("bg-red-600", "hover:bg-red-700", "mic-recording");
-        micStatus.textContent = "Eshitilyapti... Gapiring";
-        recognition.start();
+        recognition.lang = CONFIG[currentLang].speechLang;
+        try {
+          recognition.start();
+          isRecording = true;
+          btnMic.classList.remove("bg-blue-600", "hover:bg-blue-700");
+          btnMic.classList.add("bg-red-600", "hover:bg-red-700", "mic-recording");
+          micStatus.textContent = "🎙️ Eshitilyapti... Gapiring";
+        } catch (err) {
+          stopRecUI("Mikrofonni ishga tushirishda xatolik: qayta urinib ko'ring.");
+        }
       });
 
       document.getElementById("btn-sp-finish").addEventListener("click", async () => {
@@ -834,6 +950,12 @@
         } catch (err) {
           plResult.textContent = "Xatolik: " + err.message;
         }
+      });
+
+      document.getElementById("btn-pl-start-chat").addEventListener("click", () => {
+        const spTabBtn = document.querySelector('.tab-btn[data-tab="speaking"]');
+        if (spTabBtn) spTabBtn.click();
+        startSpeaking();
       });
 
       applyLangUI();
