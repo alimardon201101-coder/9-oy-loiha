@@ -17,6 +17,8 @@
     appId: "1:495834942368:web:e664520653a3f132be32c5"
   };
   const ADMIN = "alimardon201101@gmail.com";
+  const AI_USERS = new Set([ADMIN, "gulhayox92@gmail.com"]);
+  const canUseAi = (email) => AI_USERS.has((email || "").toLowerCase());
 
   async function fb() {
     const a = await import(FB + "firebase-app.js");
@@ -336,7 +338,7 @@
     import(FB + "firebase-auth.js").then(function (a) {
       if (!a.getApps().length) throw new Error("app yo'q");
       a.onAuthStateChanged(a.getAuth(a.getApps()[0]), function (user) {
-        ADMIN_OK = !!user && (user.email || "").toLowerCase() === ADMIN;
+        ADMIN_OK = !!user && canUseAi(user.email);
         const label = doc.getElementById("nsAiFabLabel");
         if (label) label.textContent = ADMIN_OK ? "AI" : "Tez kunda";
       });
@@ -552,16 +554,16 @@
     b.id = "nsAiFab";
     b.type = "button";
     b.setAttribute("aria-label", "NextStep AI");
-    const adm = storedEmail() === ADMIN;
+    const adm = canUseAi(storedEmail());
     b.innerHTML = svgSpark() + '<span id="nsAiFabLabel">' + (adm ? "AI" : "Tez kunda") + '</span>';
     b.addEventListener("click", async function () {
-      let ok = storedEmail() === ADMIN || ADMIN_OK;
+      let ok = canUseAi(storedEmail()) || ADMIN_OK;
       if (!ok) {
         try {
           const a = await import(FB + "firebase-auth.js");
           const app = a.getApps()[0];
           const u = app ? a.getAuth(app).currentUser : null;
-          ok = !!u && (u.email || "").toLowerCase() === ADMIN;
+          ok = !!u && canUseAi(u.email);
         } catch (_) {}
       }
       ADMIN_OK = ok;

@@ -81,8 +81,9 @@
             <i class="fa-solid fa-brain"></i>
           </div>
           <div>
-            <div class="text-sm font-bold text-slate-900">
+            <div class="text-sm font-bold text-slate-900 flex flex-wrap items-center gap-2">
               <span id="mem-day-label">1-kun darsi</span> • <span id="mem-level-label" class="text-blue-600">0 dan (Boshlang‘ich)</span>
+              <span id="cloud-status" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">⏳ Tekshirilmoqda...</span>
             </div>
             <p id="mem-summary" class="text-xs text-slate-500 line-clamp-1">Oldingi dars xotirasi: hali dars o‘tilmagan — birinchi darsni boshlang!</p>
           </div>
@@ -291,12 +292,78 @@
           const parsed = JSON.parse(localStorage.getItem(key) || "null");
           if (parsed && typeof parsed === "object") return parsed;
         } catch (_) {}
-        return { day: 1, level: CONFIG[currentLang].levels[0], target: CONFIG[currentLang].targets[1], planText: "", lastSummary: "" };
+        return { day: 1, level: CONFIG[currentLang].levels[0], target: CONFIG[currentLang].targets[1], planText: "", lastSummary: "", messages: [] };
+      }
+
+      let fbCtx = null;
+      let fbUid = null;
+
+      async function syncToCloud(langKey, st) {
+        if (!fbCtx || !fbUid) return;
+        const cs = document.getElementById("cloud-status");
+        try {
+          const ref = fbCtx.f.doc(fbCtx.db, "users", fbUid);
+          await fbCtx.f.setDoc(ref, { ai_tutor: { [langKey]: st } }, { merge: true });
+          if (cs) cs.textContent = "☁️ Firebase'ga saqlandi";
+        } catch (_) {
+          if (cs) cs.textContent = "⚠️ Lokal saqlandi";
+        }
       }
 
       function saveState(st) {
         localStorage.setItem("ns_tutor_state_" + currentLang, JSON.stringify(st));
         renderStateUI();
+        syncToCloud(currentLang, st);
+      }
+
+      async function initFirebaseSync() {
+        const cs = document.getElementById("cloud-status");
+        const FB = "https://www.gstatic.com/firebasejs/10.8.0/";
+        const CFG = {
+          apiKey: "AIzaSyDwb4toeX4PoN9ohgALvxh2y-QV-brQTcY",
+          authDomain: "nextstep-c412a.firebaseapp.com",
+          projectId: "nextstep-c412a",
+          storageBucket: "nextstep-c412a.firebasestorage.app",
+          messagingSenderId: "495834942368",
+          appId: "1:495834942368:web:e664520653a3f132be32c5"
+        };
+        try {
+          const [a, authMod, f] = await Promise.all([
+            import(FB + "firebase-app.js"),
+            import(FB + "firebase-auth.js"),
+            import(FB + "firebase-firestore.js")
+          ]);
+          const app = a.getApps().length ? a.getApps()[0] : a.initializeApp(CFG);
+          const auth = authMod.getAuth(app);
+          fbCtx = { db: f.getFirestore(app), f };
+          authMod.onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+              fbUid = null;
+              if (cs) cs.textContent = "💾 Lokal xotira (kiring)";
+              return;
+            }
+            fbUid = user.uid;
+            if (cs) cs.textContent = "☁️ Yuklanmoqda...";
+            try {
+              const snap = await f.getDoc(f.doc(fbCtx.db, "users", fbUid));
+              const tutor = snap.exists() ? (snap.data().ai_tutor || {}) : {};
+              ["english", "korean"].forEach((lk) => {
+                if (tutor[lk] && typeof tutor[lk] === "object") {
+                  localStorage.setItem("ns_tutor_state_" + lk, JSON.stringify(tutor[lk]));
+                }
+              });
+              applyLangUI();
+      restoreChatUI();
+      initFirebaseSync();
+              restoreChatUI();
+              if (cs) cs.textContent = "☁️ Firebase ulangan";
+            } catch (_) {
+              if (cs) cs.textContent = "⚠️ Lokal xotira";
+            }
+          });
+        } catch (_) {
+          if (cs) cs.textContent = "💾 Lokal xotira";
+        }
       }
 
       function buildStudyContext() {
@@ -355,11 +422,17 @@
         currentLang = "english";
         localStorage.setItem("ns_tutor_lang", currentLang);
         applyLangUI();
+      restoreChatUI();
+      initFirebaseSync();
+        restoreChatUI();
       });
       document.getElementById("lang-ko").addEventListener("click", () => {
         currentLang = "korean";
         localStorage.setItem("ns_tutor_lang", currentLang);
         applyLangUI();
+      restoreChatUI();
+      initFirebaseSync();
+        restoreChatUI();
       });
 
       document.getElementById("btn-next-day").addEventListener("click", () => {
@@ -369,8 +442,9 @@
       });
       document.getElementById("btn-reset-mem").addEventListener("click", () => {
         if (!confirm("Ushbu til bo'yicha dars xotirasi va rejani tozalaysizmi?")) return;
-        localStorage.removeItem("ns_tutor_state_" + currentLang);
-        renderStateUI();
+        const empty = { day: 1, level: CONFIG[currentLang].levels[0], target: CONFIG[currentLang].targets[1], planText: "", lastSummary: "", messages: [] };
+        saveState(empty);
+        restoreChatUI();
       });
 
       // Tabs
@@ -514,6 +588,34 @@
         spChatBox.scrollTop = spChatBox.scrollHeight;
       }
 
+      function persistMessages() {
+        const st = getState();
+        st.messages = spMessages.slice(-40);
+        saveState(st);
+      }
+
+      function restoreChatUI() {
+        const st = getState();
+        const saved = Array.isArray(st.messages) ? st.messages : [];
+        if (saved.length > 0) {
+          spMessages = saved.slice();
+          spStartCard.classList.add("hidden");
+          spActive.classList.remove("hidden");
+          spEvalBox.classList.add("hidden");
+          spControls.classList.remove("hidden");
+          spChatBox.innerHTML = "";
+          spMessages.forEach((m, idx) => {
+            if (idx === 0 && m.role === "user" && m.content.startsWith("Salom ustoz!")) return;
+            appendBubble(m.role, m.content);
+          });
+        } else {
+          spMessages = [];
+          spStartCard.classList.remove("hidden");
+          spActive.classList.add("hidden");
+          spChatBox.innerHTML = "";
+        }
+      }
+
       async function startSpeaking() {
         const st = getState();
         spStartCard.classList.add("hidden");
@@ -531,6 +633,7 @@
           const reply = await callAI("ielts_speaking", spMessages);
           spMessages.push({ role: "assistant", content: reply });
           appendBubble("assistant", reply);
+          persistMessages();
           micStatus.textContent = "Gapirish uchun mikrofon tugmasini bosing";
         } catch (err) {
           appendBubble("assistant", "Xatolik: " + err.message);
@@ -545,11 +648,13 @@
         spInput.value = "";
         spMessages.push({ role: "user", content: text });
         appendBubble("user", text);
+        persistMessages();
         micStatus.textContent = "Ustoz javob yozmoqda...";
         try {
           const reply = await callAI("ielts_speaking", spMessages);
           spMessages.push({ role: "assistant", content: reply });
           appendBubble("assistant", reply);
+          persistMessages();
           micStatus.textContent = "Gapirish uchun mikrofon tugmasini bosing";
         } catch (err) {
           appendBubble("assistant", "Xatolik: " + err.message);
@@ -585,6 +690,7 @@
           const st = getState();
           st.lastSummary = evalReply;
           st.day = (st.day || 1) + 1;
+          st.messages = [];
           saveState(st);
         } catch (err) {
           alert("Xatolik: " + err.message);
@@ -731,6 +837,8 @@
       });
 
       applyLangUI();
+      restoreChatUI();
+      initFirebaseSync();
     })();
   </script>
 </body>
