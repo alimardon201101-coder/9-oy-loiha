@@ -18,6 +18,13 @@
       100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
     }
     .mic-recording { animation: pulse-ring 1.4s infinite; }
+    .ai-prose h3, .ai-prose h4 { font-weight: 800; color: #0f172a; margin-top: 0.65rem; margin-bottom: 0.25rem; font-size: 0.95rem; }
+    .ai-prose p { margin-bottom: 0.4rem; }
+    .ai-prose p:last-child { margin-bottom: 0; }
+    .ai-prose ul { list-style: disc; padding-left: 1.25rem; margin: 0.35rem 0; }
+    .ai-prose li { margin-bottom: 0.2rem; }
+    .ai-prose strong { font-weight: 700; color: #0f172a; }
+    .ai-prose code { background: #e2e8f0; color: #1e293b; padding: 0.1rem 0.35rem; border-radius: 0.35rem; font-size: 0.82em; }
   </style>
 </head>
 <body class="font-sans bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white">
@@ -185,18 +192,25 @@
           </div>
 
           <!-- Audio Player for Listening -->
-          <div id="pr-audio-bar" class="hidden p-4 rounded-xl bg-blue-50 border border-blue-200 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <button id="btn-pr-play" type="button" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">
-                <i class="fa-solid fa-play mr-1"></i> Audioni tinglash
-              </button>
-              <button id="btn-pr-stop" type="button" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-100">
-                To‘xtatish
+          <div id="pr-audio-bar" class="hidden p-4 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <button id="btn-pr-play" type="button" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-2">
+                  <i class="fa-solid fa-play"></i> <span>Audioni tinglash</span>
+                </button>
+                <button id="btn-pr-stop" type="button" class="px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-100">
+                  <i class="fa-solid fa-stop mr-1"></i> To‘xtatish
+                </button>
+                <select id="pr-speed" class="bg-white border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-700">
+                  <option value="0.85">0.85x (Sekin)</option>
+                  <option value="1" selected>1.0x (Normal)</option>
+                </select>
+              </div>
+              <button id="btn-pr-toggle-script" type="button" class="text-xs font-semibold text-blue-700 hover:underline">
+                Transkriptni ko‘rsatish
               </button>
             </div>
-            <button id="btn-pr-toggle-script" type="button" class="text-xs font-semibold text-blue-700 hover:underline">
-              Matnni ko‘rsatish
-            </button>
+            <p id="pr-audio-status" class="text-xs text-blue-800 font-medium">🎧 Avval audioni tinglang, so‘ng pastdagi savollarga javob bering (matn yashirilgan).</p>
           </div>
           <div id="pr-script-box" class="hidden p-4 rounded-xl bg-slate-100 border border-slate-200 text-sm text-slate-700 whitespace-pre-wrap leading-relaxed"></div>
 
@@ -304,7 +318,7 @@
         const plResult = document.getElementById("pl-result");
         if (st.planText) {
           plResult.classList.remove("hidden");
-          plResult.textContent = st.planText;
+          setFormatted(plResult, st.planText);
         } else {
           plResult.classList.add("hidden");
         }
@@ -386,13 +400,54 @@
         return data.reply;
       }
 
+      // Safe markdown-to-HTML formatter for AI replies
+      function renderFormatted(text) {
+        const esc = String(text || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+        const lines = esc.split(/\r?\n/);
+        let html = "";
+        let inList = false;
+        const inlineFmt = (s) => s
+          .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+          .replace(/\*(.+?)\*/g, "<em>$1</em>")
+          .replace(/`([^`]+)`/g, "<code>$1</code>");
+
+        for (const raw of lines) {
+          const line = raw.trim();
+          if (!line) {
+            if (inList) { html += "</ul>"; inList = false; }
+            continue;
+          }
+          if (/^#{1,4}\s+/.test(line)) {
+            if (inList) { html += "</ul>"; inList = false; }
+            html += "<h4>" + inlineFmt(line.replace(/^#{1,4}\s+/, "")) + "</h4>";
+          } else if (/^[-*•]\s+/.test(line)) {
+            if (!inList) { html += "<ul>"; inList = true; }
+            html += "<li>" + inlineFmt(line.replace(/^[-*•]\s+/, "")) + "</li>";
+          } else {
+            if (inList) { html += "</ul>"; inList = false; }
+            html += "<p>" + inlineFmt(line) + "</p>";
+          }
+        }
+        if (inList) html += "</ul>";
+        return html || "<p></p>";
+      }
+
+      function setFormatted(el, text) {
+        el.classList.add("ai-prose");
+        el.innerHTML = renderFormatted(text);
+      }
+
       // TTS helper
-      function speak(text, forceLang) {
-        if (!ttsEnabled || !("speechSynthesis" in window) || !text) return;
+      function speak(text, forceLang, rate, onEnd) {
+        if (!("speechSynthesis" in window) || !text) return;
         window.speechSynthesis.cancel();
         const utt = new SpeechSynthesisUtterance(text);
         utt.lang = forceLang || CONFIG[currentLang].speechLang;
-        utt.rate = 0.95;
+        utt.rate = rate || 0.95;
+        if (onEnd) utt.onend = onEnd;
         window.speechSynthesis.speak(utt);
       }
 
@@ -447,10 +502,13 @@
         const wrap = document.createElement("div");
         wrap.className = role === "user" ? "flex justify-end" : "flex justify-start";
         const bubble = document.createElement("div");
-        bubble.className = role === "user"
-          ? "max-w-[85%] rounded-2xl rounded-br-sm bg-blue-600 text-white px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap"
-          : "max-w-[85%] rounded-2xl rounded-bl-sm bg-slate-100 border border-slate-200 text-slate-800 px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap";
-        bubble.textContent = text;
+        if (role === "user") {
+          bubble.className = "max-w-[85%] rounded-2xl rounded-br-sm bg-blue-600 text-white px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap";
+          bubble.textContent = text;
+        } else {
+          bubble.className = "max-w-[88%] rounded-2xl rounded-bl-sm bg-slate-100 border border-slate-200 text-slate-800 px-4 py-3 text-sm leading-relaxed ai-prose";
+          bubble.innerHTML = renderFormatted(text);
+        }
         wrap.appendChild(bubble);
         spChatBox.appendChild(wrap);
         spChatBox.scrollTop = spChatBox.scrollHeight;
@@ -521,7 +579,7 @@
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
         try {
           const evalReply = await callAI("ielts_eval", spMessages);
-          spEvalContent.textContent = evalReply;
+          setFormatted(spEvalContent, evalReply);
           spEvalBox.classList.remove("hidden");
           spControls.classList.add("hidden");
           const st = getState();
@@ -555,7 +613,7 @@
         wrResult.textContent = "Ustoz tekshirmoqda...";
         try {
           const prompt = `Task: ${task}\nTopic: ${topic || "Not specified"}\n\nStudent text:\n${essay}`;
-          wrResult.textContent = await callAI("ielts_writing", [{ role: "user", content: prompt }]);
+          setFormatted(wrResult, await callAI("ielts_writing", [{ role: "user", content: prompt }]));
         } catch (err) {
           wrResult.textContent = "Xatolik: " + err.message;
         }
@@ -565,36 +623,52 @@
       let prHistory = [];
       let currentAudioScript = "";
       const prAudioBar = document.getElementById("pr-audio-bar");
+      const prAudioStatus = document.getElementById("pr-audio-status");
       const prScriptBox = document.getElementById("pr-script-box");
       const prContent = document.getElementById("pr-content");
       const prAnswerBox = document.getElementById("pr-answer-box");
       const prFeedback = document.getElementById("pr-feedback");
 
       async function generatePractice(type) {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
         prContent.classList.remove("hidden");
         prFeedback.classList.add("hidden");
         prAudioBar.classList.add("hidden");
         prScriptBox.classList.add("hidden");
+        document.getElementById("btn-pr-toggle-script").textContent = "Transkriptni ko‘rsatish";
         currentAudioScript = "";
         prContent.textContent = `${type} tayyorlanmoqda...`;
 
         const st = getState();
         const prompt = type === "Listening"
-          ? `Student level: ${st.level}. Generate a Listening exercise in ${currentLang === "korean" ? "Korean" : "English"} using [AUDIO_SCRIPT] and [QUESTIONS] format.`
+          ? `Student level: ${st.level}. Generate a Listening exercise in ${currentLang === "korean" ? "Korean" : "English"} using STRICTLY ===AUDIO=== and ===QUESTIONS=== sections. Do NOT put the audio script inside ===QUESTIONS===.`
           : `Student level: ${st.level}. Generate a Reading passage in ${currentLang === "korean" ? "Korean" : "English"} with 3 comprehension questions (no answers yet).`;
         prHistory = [{ role: "user", content: prompt }];
         try {
           const reply = await callAI("ielts_practice", prHistory);
           prHistory.push({ role: "assistant", content: reply });
-          if (type === "Listening" && reply.includes("[AUDIO_SCRIPT]")) {
-            const parts = reply.split("[QUESTIONS]");
-            currentAudioScript = parts[0].replace("[AUDIO_SCRIPT]", "").trim();
-            const questions = (parts[1] || "").trim();
+          if (type === "Listening") {
+            let script = "";
+            let questions = "";
+            if (reply.includes("===QUESTIONS===")) {
+              const parts = reply.split("===QUESTIONS===");
+              script = parts[0].replace("===AUDIO===", "").trim();
+              questions = (parts[1] || "").trim();
+            } else if (reply.includes("[QUESTIONS]")) {
+              const parts = reply.split("[QUESTIONS]");
+              script = parts[0].replace("[AUDIO_SCRIPT]", "").trim();
+              questions = (parts[1] || "").trim();
+            } else {
+              script = reply;
+              questions = "Yuqoridagi audioni diqqat bilan tinglang va eshitganlaringizni qisqacha yozing.";
+            }
+            currentAudioScript = script;
             prScriptBox.textContent = currentAudioScript;
-            prContent.textContent = questions || reply;
+            setFormatted(prContent, "### 📝 Savollar\n" + questions);
             prAudioBar.classList.remove("hidden");
+            prAudioStatus.textContent = "🎧 Avval audioni tinglang, so‘ng pastdagi savollarga javob bering (matn yashirilgan).";
           } else {
-            prContent.textContent = reply;
+            setFormatted(prContent, reply);
           }
           prAnswerBox.classList.remove("hidden");
         } catch (err) {
@@ -606,14 +680,19 @@
       document.getElementById("btn-gen-reading").addEventListener("click", () => generatePractice("Reading"));
       document.getElementById("btn-pr-play").addEventListener("click", () => {
         if (!currentAudioScript) return;
-        speak(currentAudioScript, CONFIG[currentLang].speechLang);
+        const rate = parseFloat(document.getElementById("pr-speed").value || "1");
+        prAudioStatus.textContent = "🔊 Audio o‘qilmoqda... Diqqat bilan tinglang!";
+        speak(currentAudioScript, CONFIG[currentLang].speechLang, rate, () => {
+          prAudioStatus.textContent = "✅ Audio tugadi. Endi savollarga javob bering (yoki qayta tinglang).";
+        });
       });
       document.getElementById("btn-pr-stop").addEventListener("click", () => {
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        prAudioStatus.textContent = "⏹️ Audio to‘xtatildi.";
       });
       document.getElementById("btn-pr-toggle-script").addEventListener("click", (e) => {
         const hidden = prScriptBox.classList.toggle("hidden");
-        e.target.textContent = hidden ? "Matnni ko‘rsatish" : "Matnni yashirish";
+        e.target.textContent = hidden ? "Transkriptni ko‘rsatish" : "Transkriptni yashirish";
       });
       document.getElementById("btn-pr-check").addEventListener("click", async () => {
         const ans = document.getElementById("pr-answers").value.trim();
@@ -622,7 +701,7 @@
         prFeedback.textContent = "Javoblar tekshirilmoqda...";
         prHistory.push({ role: "user", content: "My answers: " + ans + ". Please check them and explain in Uzbek." });
         try {
-          prFeedback.textContent = await callAI("ielts_practice", prHistory);
+          setFormatted(prFeedback, await callAI("ielts_practice", prHistory));
         } catch (err) {
           prFeedback.textContent = "Xatolik: " + err.message;
         }
@@ -639,7 +718,7 @@
         try {
           const prompt = `Language: ${currentLang}, Current level: ${cur}, Target: ${tgt}, Daily time: ${hrs}. Create a 7-day topic-by-topic study plan in Uzbek.`;
           const planReply = await callAI("ielts_plan", [{ role: "user", content: prompt }]);
-          plResult.textContent = planReply;
+          setFormatted(plResult, planReply);
           const st = getState();
           st.level = cur;
           st.target = tgt;

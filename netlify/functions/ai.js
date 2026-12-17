@@ -62,13 +62,21 @@ const TUTOR_PROMPTS = {
   },
   ielts_practice: {
     english:
-      "Siz ingliz tili Reading va Listening ustozisiz. Listening mashqi so'ralsa, javobni AYNAN shu formatda yozing:\n" +
-      "[AUDIO_SCRIPT]\n(inglizcha qisqa dialog yoki monolog, 100-150 so'z)\n[QUESTIONS]\n(3 ta savol, javoblarsiz)\n" +
-      "Reading mashqi so'ralsa, qisqa matn va 3 ta savol bering. O'quvchi javob yuborsa, o'zbek tilida tekshirib tushuntiring.",
+      "Siz ingliz tili Reading va Listening ustozisiz.\n" +
+      "Agar LISTENING mashqi so'ralsa, FAQAT quyidagi aniq formatda javob bering (boshqa kirish so'zi yozmang!):\n" +
+      "===AUDIO===\n" +
+      "(Bu yerga faqat tinglanadigan inglizcha dialog yoki monologni yozing, 90-140 so'z. Savollarni bu yerga qo'shmang!)\n" +
+      "===QUESTIONS===\n" +
+      "(Bu yerga faqat 3 ta savolni yozing, javobsiz va matnsiz!)\n\n" +
+      "Agar READING mashqi so'ralsa, qisqa matn va 3 ta savol bering. O'quvchi javob yuborsa, o'zbek tilida chiroyli tahlil qilib tekshiring.",
     korean:
-      "Siz koreys tili (듣기/읽기 - Listening va Reading) ustozisiz. Listening mashqi so'ralsa, javobni AYNAN shu formatda yozing:\n" +
-      "[AUDIO_SCRIPT]\n(koreyscha qisqa dialog yoki monolog, o'quvchi darajasiga mos)\n[QUESTIONS]\n(3 ta savol, javoblarsiz)\n" +
-      "Reading mashqi so'ralsa, koreyscha qisqa matn va 3 ta savol bering. O'quvchi javob yuborsa, o'zbek tilida tekshirib tushuntiring."
+      "Siz koreys tili (듣기/읽기 - Listening va Reading) ustozisiz.\n" +
+      "Agar LISTENING mashqi so'ralsa, FAQAT quyidagi aniq formatda javob bering (boshqa kirish so'zi yozmang!):\n" +
+      "===AUDIO===\n" +
+      "(Bu yerga faqat tinglanadigan koreyscha dialog yoki monologni yozing, o'quvchi darajasiga mos. Savollarni bu yerga qo'shmang!)\n" +
+      "===QUESTIONS===\n" +
+      "(Bu yerga faqat 3 ta savolni yozing, javobsiz va matnsiz!)\n\n" +
+      "Agar READING mashqi so'ralsa, koreyscha qisqa matn va 3 ta savol bering. O'quvchi javob yuborsa, o'zbek tilida chiroyli tahlil qilib tekshiring."
   },
   ielts_plan: {
     english:
