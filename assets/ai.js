@@ -567,7 +567,7 @@
       ADMIN_OK = ok;
       const label = doc.getElementById("nsAiFabLabel");
       if (label) label.textContent = ok ? "AI" : "Tez kunda";
-      if (ok) openApp(); else openModal();
+      if (ok) window.location.href = "/ielts-speaking.html"; else openModal();
     });
     initAuthGate();
     doc.body.appendChild(b);
