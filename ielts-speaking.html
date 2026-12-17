@@ -44,7 +44,7 @@
     .ai-prose tr:last-child td { border-bottom: 0; }
   </style>
 </head>
-<body class="font-sans bg-slate-50 text-slate-800 min-h-[100dvh] overflow-x-hidden flex flex-col antialiased selection:bg-blue-600 selection:text-white">
+<body class="font-sans bg-gradient-to-br from-slate-50 via-blue-50/40 to-indigo-50/50 text-slate-800 h-[100dvh] overflow-hidden flex flex-col antialiased selection:bg-blue-600 selection:text-white">
 
   <!-- Firebase Loading Overlay -->
   <div id="fb-loading" class="fixed inset-0 z-50 bg-slate-50/85 backdrop-blur-sm flex flex-col items-center justify-center gap-3 transition-opacity duration-200">
@@ -52,9 +52,9 @@
     <p class="text-sm font-semibold text-slate-700">Dars xotirasi yuklanmoqda...</p>
   </div>
 
-  <div id="app-screen" class="flex-1 flex flex-col">
+  <div id="app-screen" class="flex-1 flex flex-col h-full overflow-hidden">
     <!-- Header -->
-    <header class="sticky top-0 z-40 ns-glass-bar border-b border-slate-200/80 bg-white/90 backdrop-blur">
+    <header class="shrink-0 z-40 border-b border-slate-200/70 bg-white/75 backdrop-blur-xl shadow-sm">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         <a href="index.html" class="flex items-center gap-2.5 group min-w-0">
           <img src="LOGO.png" alt="NextStep" class="w-9 h-9 rounded-xl object-cover shrink-0 shadow-md shadow-blue-600/15" />
@@ -77,7 +77,7 @@
     </header>
 
     <!-- Tabs -->
-    <nav class="bg-white border-b border-slate-200">
+    <nav class="shrink-0 bg-white/70 backdrop-blur-lg border-b border-slate-200/70">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 flex gap-1 overflow-x-auto py-2">
         <button data-tab="speaking" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-blue-600 text-white whitespace-nowrap transition">
           <i class="fa-solid fa-chalkboard-user mr-1.5"></i> Jonli Ustoz
@@ -95,10 +95,10 @@
     </nav>
 
     <!-- Content -->
-    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-4">
+    <main class="flex-1 overflow-y-auto max-w-5xl w-full mx-auto px-3 sm:px-6 py-4 space-y-4">
 
       <!-- Memory / Progress Banner -->
-      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+      <div class="bg-white/80 backdrop-blur-md border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg">
             <i class="fa-solid fa-brain"></i>
@@ -136,14 +136,14 @@
           </button>
         </div>
 
-        <div id="sp-active" class="hidden bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden flex flex-col">
-          <div class="px-4 sm:px-5 py-3 border-b border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+        <div id="sp-active" class="hidden bg-white/85 backdrop-blur-md border border-slate-200/80 rounded-2xl shadow-sm overflow-hidden flex flex-col h-[calc(100dvh-230px)] min-h-[340px]">
+          <div class="shrink-0 px-4 sm:px-5 py-3 border-b border-slate-200/70 bg-white/60 backdrop-blur flex items-center justify-between gap-2">
             <span class="text-xs font-bold text-slate-600 uppercase tracking-wider">Jonli Dars Jarayoni</span>
             <button id="btn-sp-finish" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition shrink-0">
               Darsni yakunlash
             </button>
           </div>
-          <div id="sp-chat-box" class="flex-1 p-3.5 sm:p-5 space-y-3 overflow-y-auto max-h-[54dvh] sm:max-h-[420px] min-h-[260px]"></div>
+          <div id="sp-chat-box" class="flex-1 p-3.5 sm:p-5 space-y-3 overflow-y-auto"></div>
           <div id="sp-eval-box" class="hidden m-5 p-5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2">
             <div class="flex items-center justify-between">
               <h3 class="text-sm font-extrabold text-emerald-800">📊 Dars xulosasi va Baho (Xotiraga saqlandi)</h3>
@@ -153,7 +153,7 @@
             </div>
             <div id="sp-eval-content" class="text-sm text-slate-700 leading-relaxed"></div>
           </div>
-          <div id="sp-controls" class="p-4 border-t border-slate-200 bg-slate-50 space-y-2">
+          <div id="sp-controls" class="shrink-0 p-3 sm:p-4 border-t border-slate-200/70 bg-white/75 backdrop-blur-lg space-y-2">
             <div class="flex items-center gap-2.5">
               <button id="btn-mic" type="button" class="w-11 h-11 shrink-0 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center text-lg transition" title="Gapirish uchun bosing">
                 <i class="fa-solid fa-microphone"></i>
