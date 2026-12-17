@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="uz" class="scroll-smooth">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -8,113 +9,300 @@
   <link rel="stylesheet" href="./assets/tailwind.css" />
   <link rel="stylesheet" href="./assets/mobile-ui.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <meta name="theme-color" content="#2563eb" />
   <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
     @keyframes pulse-ring {
-      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
-      70% { transform: scale(1); box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
-      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55);
+      }
+
+      70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 14px rgba(239, 68, 68, 0);
+      }
+
+      100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+      }
     }
-    .mic-recording { animation: pulse-ring 1.4s infinite; }
+
+    .mic-recording {
+      animation: pulse-ring 1.4s infinite;
+    }
+
     @keyframes msgIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.985);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
-    .msg-anim { animation: msgIn 0.24s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+    .msg-anim {
+      animation: msgIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
     @keyframes typingDot {
-      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
-      40% { transform: scale(1); opacity: 1; }
+
+      0%,
+      80%,
+      100% {
+        transform: scale(0.6);
+        opacity: 0.4;
+      }
+
+      40% {
+        transform: scale(1);
+        opacity: 1;
+      }
     }
-    .typing-dot { display: inline-block; width: 6px; height: 6px; border-radius: 9999px; background: #64748b; animation: typingDot 1.2s infinite ease-in-out; }
-    .typing-dot:nth-child(2) { animation-delay: 0.15s; }
-    .typing-dot:nth-child(3) { animation-delay: 0.3s; }
-    .ai-prose h3, .ai-prose h4 { font-weight: 800; color: #0f172a; margin-top: 0.65rem; margin-bottom: 0.25rem; font-size: 0.95rem; }
-    .ai-prose p { margin-bottom: 0.4rem; }
-    .ai-prose p:last-child { margin-bottom: 0; }
-    .ai-prose ul { list-style: disc; padding-left: 1.25rem; margin: 0.35rem 0; }
-    .ai-prose li { margin-bottom: 0.2rem; }
-    .ai-prose strong { font-weight: 700; color: #0f172a; }
-    .ai-prose code { background: #e2e8f0; color: #1e293b; padding: 0.1rem 0.35rem; border-radius: 0.35rem; font-size: 0.82em; }
-    .ai-table-wrap { width: 100%; overflow-x: auto; margin: 0.5rem 0; border-radius: 0.75rem; border: 1px solid #cbd5e1; background: #fff; }
-    .ai-prose table { width: 100%; border-collapse: collapse; font-size: 0.82rem; text-align: left; }
-    .ai-prose th { background: #f1f5f9; color: #0f172a; font-weight: 700; padding: 0.5rem 0.65rem; border-bottom: 1px solid #cbd5e1; white-space: nowrap; }
-    .ai-prose td { padding: 0.45rem 0.65rem; border-bottom: 1px solid #e2e8f0; color: #334155; }
-    .ai-prose tr:last-child td { border-bottom: 0; }
+
+    .typing-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #64748b;
+      animation: typingDot 1.2s infinite ease-in-out;
+    }
+
+    .typing-dot:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+
+    .typing-dot:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    /* Custom subtle scrollbar */
+    #sp-chat-box::-webkit-scrollbar,
+    .tab-panel::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    #sp-chat-box::-webkit-scrollbar-thumb,
+    .tab-panel::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+
+    #sp-chat-box::-webkit-scrollbar-track,
+    .tab-panel::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    /* AI Markdown prose */
+    .ai-prose h3,
+    .ai-prose h4 {
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 0.7rem;
+      margin-bottom: 0.3rem;
+      font-size: 0.94rem;
+    }
+
+    .ai-prose h4:first-child {
+      margin-top: 0;
+    }
+
+    .ai-prose p {
+      margin-bottom: 0.45rem;
+    }
+
+    .ai-prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .ai-prose ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+      margin: 0.35rem 0;
+    }
+
+    .ai-prose li {
+      margin-bottom: 0.22rem;
+    }
+
+    .ai-prose strong {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .ai-prose code {
+      background: #e2e8f0;
+      color: #1e293b;
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.35rem;
+      font-size: 0.84em;
+    }
+
+    .ai-prose hr {
+      border: 0;
+      border-top: 1px solid #cbd5e1;
+      margin: 0.65rem 0;
+    }
+
+    .ai-prose blockquote {
+      border-left: 3px solid #3b82f6;
+      background: #eff6ff;
+      padding: 0.45rem 0.75rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin: 0.45rem 0;
+      color: #1e3a8a;
+    }
+
+    .ai-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 0.55rem 0;
+      border-radius: 0.75rem;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+    }
+
+    .ai-prose table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      text-align: left;
+    }
+
+    .ai-prose th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+      padding: 0.5rem 0.7rem;
+      border-bottom: 1px solid #cbd5e1;
+      white-space: nowrap;
+    }
+
+    .ai-prose td {
+      padding: 0.45rem 0.7rem;
+      border-bottom: 1px solid #e2e8f0;
+      color: #334155;
+    }
+
+    .ai-prose tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .ai-prose tr:nth-child(even) td {
+      background: #f8fafc;
+    }
   </style>
 </head>
-<body class="font-sans bg-gradient-to-br from-slate-50 via-blue-50/40 to-indigo-50/50 text-slate-800 h-[100dvh] overflow-hidden flex flex-col antialiased selection:bg-blue-600 selection:text-white">
+
+<body
+  class="bg-gradient-to-br from-slate-50 via-blue-50/40 to-indigo-50/50 text-slate-800 h-[100dvh] overflow-hidden flex flex-col antialiased selection:bg-blue-600 selection:text-white">
 
   <!-- Firebase Loading Overlay -->
-  <div id="fb-loading" class="fixed inset-0 z-50 bg-slate-50/85 backdrop-blur-sm flex flex-col items-center justify-center gap-3 transition-opacity duration-200">
+  <div id="fb-loading"
+    class="fixed inset-0 z-50 bg-slate-50/85 backdrop-blur-sm flex flex-col items-center justify-center gap-3 transition-opacity duration-200">
     <div class="w-11 h-11 rounded-full border-4 border-blue-200 border-t-blue-600 animate-spin"></div>
     <p class="text-sm font-semibold text-slate-700">Dars xotirasi yuklanmoqda...</p>
   </div>
 
   <div id="app-screen" class="flex-1 flex flex-col md:flex-row h-full overflow-hidden">
     <!-- Left Sidebar (Desktop) / Top Header (Mobile) -->
-    <aside id="sidebar-chrome" class="shrink-0 z-40 md:w-64 lg:w-72 md:h-full md:flex md:flex-col border-b md:border-b-0 md:border-r border-slate-200/70 bg-white/80 backdrop-blur-xl shadow-sm">
+    <aside id="sidebar-chrome"
+      class="shrink-0 z-40 md:w-64 lg:w-72 md:h-full md:flex md:flex-col border-b md:border-b-0 md:border-r border-slate-200/80 bg-white/85 backdrop-blur-xl shadow-sm">
       <!-- Header -->
-      <header class="px-4 py-3 md:p-4 md:border-b md:border-slate-200/70 flex md:flex-col items-center md:items-stretch justify-between gap-3">
-        <a href="index.html" class="flex items-center gap-2.5 group min-w-0">
-          <img src="LOGO.png" alt="NextStep" class="w-9 h-9 rounded-xl object-cover shrink-0 shadow-md shadow-blue-600/15" />
-          <span class="text-lg font-extrabold text-slate-900 tracking-tight truncate">
+      <header
+        class="px-4 py-3 md:p-4 md:border-b md:border-slate-200/70 flex md:flex-col items-center md:items-stretch justify-between gap-2.5">
+        <a href="index.html" class="flex items-center gap-2.5 group min-w-0 shrink-0">
+          <img src="LOGO.png" alt="NextStep"
+            class="w-9 h-9 rounded-xl object-cover shrink-0 shadow-md shadow-blue-600/15" />
+          <span class="text-lg font-extrabold text-slate-900 tracking-tight whitespace-nowrap">
             Next<span class="text-blue-600">Step</span>
-            <span class="ml-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">AI Ustoz</span>
+            <span
+              class="ml-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 align-middle">AI
+              Ustoz</span>
           </span>
         </a>
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center justify-between gap-2 shrink-0">
           <!-- Language Switcher -->
-          <div class="flex rounded-xl bg-slate-100 p-1 border border-slate-200">
-            <button id="lang-en" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-blue-700 shadow-sm transition">🇬🇧 Ingliz</button>
-            <button id="lang-ko" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">🇰🇷 Koreys</button>
+          <div class="flex items-center rounded-xl bg-slate-100 p-1 border border-slate-200 shrink-0">
+            <button id="lang-en" type="button"
+              class="px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap bg-white text-blue-700 shadow-sm transition">🇬🇧
+              Ingliz</button>
+            <button id="lang-ko" type="button"
+              class="px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap text-slate-600 hover:text-slate-900 transition">🇰🇷
+              Koreys</button>
           </div>
-          <button id="btn-tts-toggle" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition shrink-0">
-            <i class="fa-solid fa-volume-high sm:mr-1 text-blue-600"></i><span class="hidden sm:inline"> Ovoz: Yoqiq</span>
+          <button id="btn-tts-toggle" type="button"
+            class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition shrink-0 whitespace-nowrap"
+            title="Ovozni yoqish/o'chirish">
+            <i class="fa-solid fa-volume-high sm:mr-1 text-blue-600"></i><span class="hidden sm:inline"> Ovoz</span>
           </button>
         </div>
       </header>
 
       <!-- Tabs -->
-      <nav class="px-3 pb-2 md:p-3 flex md:flex-col gap-1 overflow-x-auto md:overflow-visible">
-        <button data-tab="speaking" class="tab-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 text-white whitespace-nowrap text-left transition">
-          <i class="fa-solid fa-chalkboard-user mr-2"></i> Jonli Ustoz
+      <nav class="px-3 pb-2.5 md:p-3 flex md:flex-col gap-1.5 overflow-x-auto md:overflow-visible">
+        <button data-tab="speaking" type="button"
+          class="tab-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 text-white shadow-sm whitespace-nowrap text-left transition flex items-center">
+          <i class="fa-solid fa-chalkboard-user w-5 mr-1.5 text-center"></i> Jonli Ustoz
         </button>
-        <button data-tab="writing" class="tab-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap text-left transition">
-          <i class="fa-solid fa-pen-nib mr-2"></i> Writing Tekshiruvi
+        <button data-tab="writing" type="button"
+          class="tab-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap text-left transition flex items-center">
+          <i class="fa-solid fa-pen-nib w-5 mr-1.5 text-center"></i> Writing Tekshiruvi
         </button>
-        <button data-tab="practice" class="tab-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap text-left transition">
-          <i class="fa-solid fa-headphones mr-2"></i> Listening & Reading
+        <button data-tab="practice" type="button"
+          class="tab-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap text-left transition flex items-center">
+          <i class="fa-solid fa-headphones w-5 mr-1.5 text-center"></i> Listening & Reading
         </button>
-        <button data-tab="plan" class="tab-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap text-left transition">
-          <i class="fa-solid fa-calendar-check mr-2"></i> O‘quv Reja
+        <button data-tab="plan" type="button"
+          class="tab-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap text-left transition flex items-center">
+          <i class="fa-solid fa-calendar-check w-5 mr-1.5 text-center"></i> O‘quv Reja
         </button>
       </nav>
     </aside>
 
     <!-- Content -->
-    <main class="flex-1 flex flex-col h-full overflow-hidden max-w-5xl w-full mx-auto px-3 sm:px-6 py-3 sm:py-5 gap-3">
+    <main class="flex-1 flex flex-col h-full overflow-hidden max-w-5xl w-full mx-auto px-3 sm:px-6 py-3 sm:py-4 gap-3">
 
       <!-- Memory / Progress Banner -->
-      <div class="shrink-0 bg-white/80 backdrop-blur-md border border-slate-200/80 rounded-2xl p-3 sm:p-4 shadow-sm flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg">
+      <div
+        class="shrink-0 bg-white/85 backdrop-blur-md border border-slate-200/80 rounded-2xl p-3 sm:p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 shrink-0 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg">
             <i class="fa-solid fa-brain"></i>
           </div>
-          <div>
-            <div class="text-sm font-bold text-slate-900 flex flex-wrap items-center gap-2">
-              <span id="mem-day-label">1-kun darsi</span> • <span id="mem-level-label" class="text-blue-600">0 dan (Boshlang‘ich)</span>
-              <span id="cloud-status" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">⏳ Tekshirilmoqda...</span>
+          <div class="min-w-0">
+            <div class="text-sm font-bold text-slate-900 flex flex-wrap items-center gap-1.5">
+              <span id="mem-day-label">1-kun darsi</span>
+              <span class="text-slate-300">•</span>
+              <span id="mem-level-label" class="text-blue-600">0 dan (Boshlang‘ich)</span>
+              <span id="cloud-status"
+                class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 whitespace-nowrap">💾
+                Lokal xotira</span>
             </div>
-            <p id="mem-summary" class="text-xs text-slate-500 line-clamp-1">Oldingi dars xotirasi: hali dars o‘tilmagan — birinchi darsni boshlang!</p>
+            <p id="mem-summary" class="text-xs text-slate-500 truncate max-w-xl">Oldingi dars xotirasi: hali dars
+              o‘tilmagan — birinchi darsni boshlang!</p>
           </div>
         </div>
-        <div class="flex items-center gap-2">
-          <button id="btn-next-day" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-next-day" type="button"
+            class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition whitespace-nowrap">
             Keyingi kun (+1) <i class="fa-solid fa-forward-step ml-1"></i>
           </button>
-          <button id="btn-reset-mem" type="button" class="px-2.5 py-1.5 rounded-xl text-slate-400 hover:text-red-600 text-xs transition" title="Xotirani tozalash">
+          <button id="btn-reset-mem" type="button"
+            class="w-8 h-8 flex items-center justify-center rounded-xl text-slate-400 hover:bg-red-50 hover:text-red-600 text-xs transition"
+            title="Xotirani tozalash">
             <i class="fa-solid fa-rotate-left"></i>
           </button>
         </div>
@@ -122,147 +310,197 @@
 
       <!-- TAB 1: SPEAKING / TUTOR -->
       <section id="tab-speaking" class="tab-panel flex-1 min-h-0 flex flex-col">
-        <div id="sp-start-card" class="my-auto bg-white/85 backdrop-blur-md border border-slate-200/80 rounded-2xl p-8 text-center shadow-sm">
-          <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-3xl">
+        <div id="sp-start-card"
+          class="my-auto bg-white/90 backdrop-blur-md border border-slate-200/80 rounded-2xl p-6 sm:p-10 text-center shadow-sm">
+          <div
+            class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-3xl">
             <i class="fa-solid fa-headset"></i>
           </div>
-          <h2 id="sp-title" class="text-xl font-extrabold text-slate-900 mb-2">To‘laqonli AI Ustoz (Ingliz tili / IELTS)</h2>
+          <h2 id="sp-title" class="text-xl font-extrabold text-slate-900 mb-2">To‘laqonli AI Ustoz (Ingliz tili / IELTS)
+          </h2>
           <p class="text-slate-500 text-sm max-w-md mx-auto mb-6">
-            AI ustoz sizning darajangiz va tuzgan rejangizga qarab mavzuma-mavzu dars o‘tadi, oldingi darsni eslab qoladi va xatolaringizni o‘zbek tilida tushuntiradi.
+            AI ustoz sizning darajangiz va tuzgan rejangizga qarab mavzuma-mavzu dars o‘tadi, oldingi darsni eslab
+            qoladi va xatolaringizni o‘zbek tilida tushuntiradi.
           </p>
-          <button id="btn-sp-start" type="button" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-600/20 transition">
+          <button id="btn-sp-start" type="button"
+            class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-600/20 transition">
             Bugungi darsni boshlash
           </button>
         </div>
 
-        <div id="sp-active" class="hidden flex-1 min-h-0 bg-white/85 backdrop-blur-md border border-slate-200/80 rounded-2xl shadow-sm overflow-hidden flex flex-col">
-          <div class="shrink-0 px-4 sm:px-5 py-3 border-b border-slate-200/70 bg-white/60 backdrop-blur flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-slate-600 uppercase tracking-wider">Jonli Dars Jarayoni</span>
-            <button id="btn-sp-finish" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition shrink-0">
-              Darsni yakunlash
+        <div id="sp-active"
+          class="hidden flex-1 min-h-0 bg-white/90 backdrop-blur-md border border-slate-200/80 rounded-2xl shadow-sm overflow-hidden flex flex-col">
+          <div
+            class="shrink-0 px-4 sm:px-5 py-2.5 border-b border-slate-200/70 bg-slate-50/80 backdrop-blur flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-600 uppercase tracking-wider flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              Jonli Dars Jarayoni
+            </span>
+            <button id="btn-sp-finish" type="button"
+              class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition shrink-0 whitespace-nowrap">
+              Darsni yakunlash va Saqlash
             </button>
           </div>
-          <div id="sp-chat-box" class="flex-1 p-3.5 sm:p-5 space-y-3 overflow-y-auto"></div>
-          <div id="sp-eval-box" class="hidden m-5 p-5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2">
-            <div class="flex items-center justify-between">
+
+          <div id="sp-chat-box" class="flex-1 p-3.5 sm:p-5 space-y-3.5 overflow-y-auto bg-white/50"></div>
+
+          <div id="sp-eval-box"
+            class="hidden m-4 p-4 sm:p-5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2 overflow-y-auto max-h-60">
+            <div class="flex items-center justify-between gap-2">
               <h3 class="text-sm font-extrabold text-emerald-800">📊 Dars xulosasi va Baho (Xotiraga saqlandi)</h3>
-              <button id="btn-sp-restart" type="button" class="px-3 py-1 rounded-lg bg-white border border-emerald-300 text-emerald-700 text-xs font-semibold hover:bg-emerald-100">
+              <button id="btn-sp-restart" type="button"
+                class="px-3 py-1 rounded-lg bg-white border border-emerald-300 text-emerald-700 text-xs font-semibold hover:bg-emerald-100 shrink-0">
                 Davom etish
               </button>
             </div>
             <div id="sp-eval-content" class="text-sm text-slate-700 leading-relaxed"></div>
           </div>
-          <div id="sp-controls" class="shrink-0 p-3 sm:p-4 border-t border-slate-200/70 bg-white/75 backdrop-blur-lg space-y-2">
-            <div class="flex items-center gap-2.5">
-              <button id="btn-mic" type="button" class="w-11 h-11 shrink-0 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center text-lg transition" title="Gapirish uchun bosing">
+
+          <div id="sp-controls"
+            class="shrink-0 p-3 sm:p-3.5 border-t border-slate-200/70 bg-white/90 backdrop-blur-lg space-y-1.5">
+            <div class="flex items-center gap-2">
+              <button id="btn-mic" type="button"
+                class="w-11 h-11 shrink-0 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center text-lg shadow-sm transition"
+                title="Gapirish uchun bosing">
                 <i class="fa-solid fa-microphone"></i>
               </button>
-              <input id="sp-input" type="text" placeholder="O'zbekcha yoki o'rganayotgan tilingizda yozing..." class="flex-1 bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-blue-500" />
-              <button id="btn-sp-send" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold transition">
+              <input id="sp-input" type="text" placeholder="O'zbekcha yoki o'rganayotgan tilingizda yozing..."
+                class="flex-1 min-w-0 bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition" />
+              <button id="btn-sp-send" type="button"
+                class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition shrink-0">
                 Yuborish
               </button>
             </div>
-            <p id="mic-status" class="text-xs text-slate-500 text-center">Gapirish uchun mikrofon tugmasini bosing</p>
+            <p id="mic-status" class="text-[11px] text-slate-500 text-center">Gapirish uchun mikrofon tugmasini bosing
+            </p>
           </div>
         </div>
       </section>
 
       <!-- TAB 2: WRITING -->
       <section id="tab-writing" class="tab-panel hidden flex-1 overflow-y-auto space-y-4 pb-4">
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+        <div class="bg-white/90 border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="text-lg font-extrabold text-slate-900">✍️ Writing Tekshiruvi</h2>
-              <p class="text-xs text-slate-500">Boshlang‘ich gaplar yoki IELTS / TOPIK inshoingizni kiriting — ustoz tekshirib beradi.</p>
+              <p class="text-xs text-slate-500">Boshlang‘ich gaplar yoki IELTS / TOPIK inshoingizni kiriting — ustoz
+                tekshirib beradi.</p>
             </div>
             <div class="flex items-center gap-2">
-              <select id="wr-task" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-700"></select>
-              <button id="btn-wr-topic" type="button" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+              <select id="wr-task"
+                class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-slate-700"></select>
+              <button id="btn-wr-topic" type="button"
+                class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition whitespace-nowrap">
                 Mavzu ber
               </button>
             </div>
           </div>
-          <input id="wr-topic" type="text" placeholder="Mavzu (ixtiyoriy): masalan, Introduce yourself / Mening kun tartibim..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500" />
+          <input id="wr-topic" type="text"
+            placeholder="Mavzu (ixtiyoriy): masalan, Introduce yourself / Mening kun tartibim..."
+            class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:bg-white focus:outline-none focus:border-blue-500" />
           <div>
-            <textarea id="wr-essay" rows="7" placeholder="Matningizni shu yerga yozing..." class="w-full bg-slate-50 border border-slate-300 rounded-xl p-4 text-sm focus:outline-none focus:border-blue-500"></textarea>
+            <textarea id="wr-essay" rows="7" placeholder="Matningizni shu yerga yozing..."
+              class="w-full bg-slate-50 border border-slate-300 rounded-xl p-4 text-sm focus:bg-white focus:outline-none focus:border-blue-500"></textarea>
             <div class="flex items-center justify-between mt-2">
               <span id="wr-words" class="text-xs text-slate-500">So‘zlar soni: 0</span>
-              <button id="btn-wr-check" type="button" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
+              <button id="btn-wr-check" type="button"
+                class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
                 Tekshirish va Baholash
               </button>
             </div>
           </div>
-          <div id="wr-result" class="hidden p-5 rounded-xl bg-blue-50/70 border border-blue-200 text-sm text-slate-800 leading-relaxed"></div>
+          <div id="wr-result"
+            class="hidden p-5 rounded-xl bg-blue-50/70 border border-blue-200 text-sm text-slate-800 leading-relaxed">
+          </div>
         </div>
       </section>
 
       <!-- TAB 3: LISTENING & READING -->
       <section id="tab-practice" class="tab-panel hidden flex-1 overflow-y-auto space-y-4 pb-4">
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+        <div class="bg-white/90 border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="text-lg font-extrabold text-slate-900">🎧 Listening & Reading Mashqi</h2>
               <p class="text-xs text-slate-500">Listeningda avval audioni tinglang, so‘ng savollarga javob bering.</p>
             </div>
             <div class="flex gap-2">
-              <button id="btn-gen-listening" type="button" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
+              <button id="btn-gen-listening" type="button"
+                class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
                 <i class="fa-solid fa-headphones mr-1"></i> Yangi Listening
               </button>
-              <button id="btn-gen-reading" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+              <button id="btn-gen-reading" type="button"
+                class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
                 <i class="fa-solid fa-book-open mr-1"></i> Yangi Reading
               </button>
             </div>
           </div>
 
           <!-- Audio Player for Listening -->
-          <div id="pr-audio-bar" class="hidden p-4 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 space-y-3">
+          <div id="pr-audio-bar"
+            class="hidden p-4 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <button id="btn-pr-play" type="button" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-2">
+              <div class="flex items-center gap-2">
+                <button id="btn-pr-play" type="button"
+                  class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-2">
                   <i class="fa-solid fa-play"></i> <span>Audioni tinglash</span>
                 </button>
-                <button id="btn-pr-stop" type="button" class="px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-100">
+                <button id="btn-pr-stop" type="button"
+                  class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-100">
                   <i class="fa-solid fa-stop mr-1"></i> To‘xtatish
                 </button>
-                <select id="pr-speed" class="bg-white border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-700">
+                <select id="pr-speed"
+                  class="bg-white border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-700">
                   <option value="0.85">0.85x (Sekin)</option>
                   <option value="1" selected>1.0x (Normal)</option>
                 </select>
               </div>
-              <button id="btn-pr-toggle-script" type="button" class="text-xs font-semibold text-blue-700 hover:underline">
+              <button id="btn-pr-toggle-script" type="button"
+                class="text-xs font-semibold text-blue-700 hover:underline">
                 Transkriptni ko‘rsatish
               </button>
             </div>
-            <p id="pr-audio-status" class="text-xs text-blue-800 font-medium">🎧 Avval audioni tinglang, so‘ng pastdagi savollarga javob bering (matn yashirilgan).</p>
+            <p id="pr-audio-status" class="text-xs text-blue-800 font-medium">🎧 Avval audioni tinglang, so‘ng pastdagi
+              savollarga javob bering (matn yashirilgan).</p>
           </div>
-          <div id="pr-script-box" class="hidden p-4 rounded-xl bg-slate-100 border border-slate-200 text-sm text-slate-700 whitespace-pre-wrap leading-relaxed"></div>
+          <div id="pr-script-box"
+            class="hidden p-4 rounded-xl bg-slate-100 border border-slate-200 text-sm text-slate-700 whitespace-pre-wrap leading-relaxed">
+          </div>
 
-          <div id="pr-content" class="hidden p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 leading-relaxed"></div>
+          <div id="pr-content"
+            class="hidden p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 leading-relaxed">
+          </div>
           <div id="pr-answer-box" class="hidden flex flex-col sm:flex-row gap-2">
-            <input id="pr-answers" type="text" placeholder="Javoblaringizni yozing (masalan: 1. True, 2. B, 3. coffee)" class="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500" />
-            <button id="btn-pr-check" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition shrink-0">
+            <input id="pr-answers" type="text" placeholder="Javoblaringizni yozing (masalan: 1. True, 2. B, 3. coffee)"
+              class="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:bg-white focus:outline-none focus:border-blue-500" />
+            <button id="btn-pr-check" type="button"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition shrink-0">
               Tekshirish
             </button>
           </div>
-          <div id="pr-feedback" class="hidden p-5 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-slate-800 leading-relaxed"></div>
+          <div id="pr-feedback"
+            class="hidden p-5 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-slate-800 leading-relaxed">
+          </div>
         </div>
       </section>
 
       <!-- TAB 4: STUDY PLAN -->
       <section id="tab-plan" class="tab-panel hidden flex-1 overflow-y-auto space-y-4 pb-4">
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+        <div class="bg-white/90 border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
           <div>
             <h2 class="text-lg font-extrabold text-slate-900">📅 Shaxsiy O‘quv Reja (0 dan boshlab!)</h2>
-            <p class="text-xs text-slate-500">Tuzilgan reja avtomatik saqlanadi va AI ustoz har kuni shu reja bo‘yicha mavzuma-mavzu dars o‘tadi.</p>
+            <p class="text-xs text-slate-500">Tuzilgan reja avtomatik saqlanadi va AI ustoz har kuni shu reja bo‘yicha
+              mavzuma-mavzu dars o‘tadi.</p>
           </div>
           <div class="grid sm:grid-cols-3 gap-3">
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Hozirgi daraja</label>
-              <select id="pl-current" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm"></select>
+              <select id="pl-current"
+                class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm"></select>
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Maqsad (Target)</label>
-              <select id="pl-target" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm"></select>
+              <select id="pl-target"
+                class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm"></select>
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Kunlik vaqt</label>
@@ -274,13 +512,19 @@
               </select>
             </div>
           </div>
-          <button id="btn-pl-gen" type="button" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
-            Reja tuzish va Saqlash
-          </button>
-          <div id="pl-result" class="hidden p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 leading-relaxed"></div>
-          <button id="btn-pl-start-chat" type="button" class="hidden px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">
-            <i class="fa-solid fa-play mr-1.5"></i> Shu reja bo‘yicha darsni boshlash
-          </button>
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-pl-gen" type="button"
+              class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
+              Reja tuzish va Saqlash
+            </button>
+            <button id="btn-pl-start-chat" type="button"
+              class="hidden px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">
+              <i class="fa-solid fa-play mr-1.5"></i> Shu reja bo‘yicha darsni boshlash
+            </button>
+          </div>
+          <div id="pl-result"
+            class="hidden p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 leading-relaxed">
+          </div>
         </div>
       </section>
 
@@ -316,7 +560,7 @@
         try {
           const parsed = JSON.parse(localStorage.getItem(key) || "null");
           if (parsed && typeof parsed === "object") return parsed;
-        } catch (_) {}
+        } catch (_) { }
         return { day: 1, level: CONFIG[currentLang].levels[0], target: CONFIG[currentLang].targets[1], planText: "", lastSummary: "", messages: [] };
       }
 
@@ -349,7 +593,7 @@
       }
 
       async function initFirebaseSync() {
-        setTimeout(hideFbLoading, 4500);
+        setTimeout(hideFbLoading, 3500);
         const cs = document.getElementById("cloud-status");
         const FB = "https://www.gstatic.com/firebasejs/10.8.0/";
         const CFG = {
@@ -372,7 +616,8 @@
           authMod.onAuthStateChanged(auth, async (user) => {
             if (!user) {
               fbUid = null;
-              if (cs) cs.textContent = "💾 Lokal xotira (kiring)";
+              if (cs) cs.textContent = "💾 Lokal xotira";
+              hideFbLoading();
               return;
             }
             fbUid = user.uid;
@@ -433,11 +678,11 @@
         const btnEn = document.getElementById("lang-en");
         const btnKo = document.getElementById("lang-ko");
         if (currentLang === "english") {
-          btnEn.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-blue-700 shadow-sm transition";
-          btnKo.className = "px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition";
+          btnEn.className = "px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap bg-white text-blue-700 shadow-sm transition";
+          btnKo.className = "px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap text-slate-600 hover:text-slate-900 transition";
         } else {
-          btnKo.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-blue-700 shadow-sm transition";
-          btnEn.className = "px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition";
+          btnKo.className = "px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap bg-white text-blue-700 shadow-sm transition";
+          btnEn.className = "px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap text-slate-600 hover:text-slate-900 transition";
         }
         document.getElementById("sp-title").textContent = cfg.title;
 
@@ -455,32 +700,19 @@
         renderStateUI();
       }
 
+      // Clean language switcher handlers (no duplicate listeners)
       document.getElementById("lang-en").addEventListener("click", () => {
+        if (currentLang === "english") return;
         currentLang = "english";
         localStorage.setItem("ns_tutor_lang", currentLang);
-        document.getElementById("btn-pl-start-chat").addEventListener("click", () => {
-        const spTabBtn = document.querySelector('.tab-btn[data-tab="speaking"]');
-        if (spTabBtn) spTabBtn.click();
-        startSpeaking();
-      });
-
-      applyLangUI();
-      restoreChatUI();
-      initFirebaseSync();
+        applyLangUI();
         restoreChatUI();
       });
       document.getElementById("lang-ko").addEventListener("click", () => {
+        if (currentLang === "korean") return;
         currentLang = "korean";
         localStorage.setItem("ns_tutor_lang", currentLang);
-        document.getElementById("btn-pl-start-chat").addEventListener("click", () => {
-        const spTabBtn = document.querySelector('.tab-btn[data-tab="speaking"]');
-        if (spTabBtn) spTabBtn.click();
-        startSpeaking();
-      });
-
-      applyLangUI();
-      restoreChatUI();
-      initFirebaseSync();
+        applyLangUI();
         restoreChatUI();
       });
 
@@ -503,10 +735,10 @@
         btn.addEventListener("click", () => {
           const target = btn.dataset.tab;
           tabBtns.forEach((b) => {
-            b.classList.remove("bg-blue-600", "text-white");
+            b.classList.remove("bg-blue-600", "text-white", "shadow-sm");
             b.classList.add("text-slate-600", "hover:bg-slate-100");
           });
-          btn.classList.add("bg-blue-600", "text-white");
+          btn.classList.add("bg-blue-600", "text-white", "shadow-sm");
           btn.classList.remove("text-slate-600", "hover:bg-slate-100");
           tabPanels.forEach((p) => p.classList.toggle("hidden", p.id !== "tab-" + target));
         });
@@ -523,7 +755,7 @@
         return data.reply;
       }
 
-      // Safe markdown-to-HTML formatter (including GFM tables) for AI replies
+      // Improved safe markdown-to-HTML formatter (GFM tables, blockquotes, hr)
       function renderFormatted(text) {
         const esc = String(text || "")
           .replace(/&/g, "&amp;")
@@ -532,23 +764,29 @@
         const lines = esc.split(/\r?\n/);
         let html = "";
         let inList = false;
+        const closeList = () => { if (inList) { html += "</ul>"; inList = false; } };
         const inlineFmt = (s) => s
           .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
           .replace(/\*(.+?)\*/g, "<em>$1</em>")
           .replace(/`([^`]+)`/g, "<code>$1</code>");
-        const isTableLine = (l) => /^\|.*\|$/.test(l.trim());
-        const isSepLine = (l) => /^\|[\s:-]+\|/.test(l.trim()) && l.replace(/[|\s:-]/g, "") === "";
+        const isTableLine = (l) => /\|/.test(l) && l.trim().startsWith("|") && l.trim().endsWith("|");
+        const isSepLine = (l) => isTableLine(l) && /^[\s|:\-]+$/.test(l.trim()) && /-/.test(l);
         const splitCells = (l) => l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => inlineFmt(c.trim()));
 
         for (let i = 0; i < lines.length; i++) {
           const line = lines[i].trim();
-          if (!line) {
-            if (inList) { html += "</ul>"; inList = false; }
+          if (!line) { closeList(); continue; }
+
+          // Horizontal rule
+          if (/^(-{3,}|\*{3,})$/.test(line)) {
+            closeList();
+            html += "<hr />";
             continue;
           }
+
           // GFM Table block
           if (isTableLine(line) && i + 1 < lines.length && isSepLine(lines[i + 1])) {
-            if (inList) { html += "</ul>"; inList = false; }
+            closeList();
             const headers = splitCells(line);
             html += '<div class="ai-table-wrap"><table><thead><tr>' + headers.map((h) => `<th>${h}</th>`).join("") + "</tr></thead><tbody>";
             i += 2;
@@ -561,18 +799,27 @@
             html += "</tbody></table></div>";
             continue;
           }
+
+          // Blockquote
+          if (/^&gt;\s?/.test(line)) {
+            closeList();
+            html += "<blockquote>" + inlineFmt(line.replace(/^&gt;\s?/, "")) + "</blockquote>";
+            continue;
+          }
+
+          // Headings
           if (/^#{1,4}\s+/.test(line)) {
-            if (inList) { html += "</ul>"; inList = false; }
+            closeList();
             html += "<h4>" + inlineFmt(line.replace(/^#{1,4}\s+/, "")) + "</h4>";
           } else if (/^[-*•]\s+/.test(line)) {
             if (!inList) { html += "<ul>"; inList = true; }
             html += "<li>" + inlineFmt(line.replace(/^[-*•]\s+/, "")) + "</li>";
           } else {
-            if (inList) { html += "</ul>"; inList = false; }
+            closeList();
             html += "<p>" + inlineFmt(line) + "</p>";
           }
         }
-        if (inList) html += "</ul>";
+        closeList();
         return html || "<p></p>";
       }
 
@@ -595,8 +842,8 @@
       document.getElementById("btn-tts-toggle").addEventListener("click", () => {
         ttsEnabled = !ttsEnabled;
         document.getElementById("btn-tts-toggle").innerHTML = ttsEnabled
-          ? '<i class="fa-solid fa-volume-high mr-1 text-blue-600"></i> Ovoz: Yoqiq'
-          : '<i class="fa-solid fa-volume-xmark mr-1 text-slate-400"></i> Ovoz: O‘chiq';
+          ? '<i class="fa-solid fa-volume-high sm:mr-1 text-blue-600"></i><span class="hidden sm:inline"> Ovoz</span>'
+          : '<i class="fa-solid fa-volume-xmark sm:mr-1 text-slate-400"></i><span class="hidden sm:inline"> O‘chiq</span>';
         if (!ttsEnabled && "speechSynthesis" in window) window.speechSynthesis.cancel();
       });
 
@@ -685,7 +932,7 @@
           bubble.className = "max-w-[85%] rounded-2xl rounded-br-sm bg-blue-600 text-white px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap shadow-sm";
           bubble.textContent = text;
         } else {
-          bubble.className = "max-w-[92%] sm:max-w-[88%] rounded-2xl rounded-bl-sm bg-slate-100 border border-slate-200 text-slate-800 px-4 py-3 text-sm leading-relaxed ai-prose shadow-sm";
+          bubble.className = "max-w-[94%] sm:max-w-[86%] rounded-2xl rounded-bl-sm bg-slate-50 border border-slate-200 text-slate-800 px-4 py-3 text-sm leading-relaxed ai-prose shadow-sm";
           bubble.innerHTML = renderFormatted(text);
         }
         wrap.appendChild(bubble);
@@ -792,7 +1039,7 @@
           return;
         }
         if (isRecording) {
-          try { recognition.stop(); } catch (_) {}
+          try { recognition.stop(); } catch (_) { }
           stopRecUI();
           return;
         }
@@ -979,4 +1226,5 @@
     })();
   </script>
 </body>
+
 </html>
