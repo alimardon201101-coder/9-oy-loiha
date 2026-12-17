@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>IELTS AI Studio | NextStep</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="./assets/tailwind.css" />
+  <link rel="stylesheet" href="./assets/mobile-ui.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <meta name="theme-color" content="#2563eb" />
+  <style>
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+      70% { transform: scale(1); box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .mic-recording { animation: pulse-ring 1.4s infinite; }
+  </style>
+</head>
+<body class="font-sans bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- Owner-only gate -->
+  <div id="gate-screen" class="hidden flex-1 flex items-center justify-center p-6">
+    <div class="max-w-md w-full bg-white border border-slate-200 rounded-2xl p-8 text-center shadow-sm">
+      <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl">
+        <i class="fa-solid fa-lock"></i>
+      </div>
+      <h1 class="text-xl font-extrabold text-slate-900 mb-2">Tez kunda</h1>
+      <p class="text-slate-500 text-sm mb-6">IELTS AI Studio bo‘limi hozircha sinov jarayonida.</p>
+      <a href="index.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
+        <i class="fa-solid fa-arrow-left"></i> Bosh sahifaga qaytish
+      </a>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="app-screen" class="hidden flex-1 flex flex-col">
+    <!-- Header -->
+    <header class="sticky top-0 z-40 ns-glass-bar border-b border-slate-200/80 bg-white/90 backdrop-blur">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <a href="index.html" class="flex items-center gap-2.5 group min-w-0">
+          <img src="LOGO.png" alt="NextStep" class="w-9 h-9 rounded-xl object-cover shrink-0 shadow-md shadow-blue-600/15" />
+          <span class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight truncate">
+            Next<span class="text-blue-600">Step</span>
+            <span class="ml-1.5 text-xs font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">IELTS AI</span>
+          </span>
+        </a>
+        <div class="flex items-center gap-2">
+          <button id="btn-tts-toggle" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+            <i class="fa-solid fa-volume-high mr-1 text-blue-600"></i> Ovoz: Yoqiq
+          </button>
+          <a href="index.html" class="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 text-xs font-semibold transition">
+            Chiqish
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="bg-white border-b border-slate-200">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 flex gap-1 overflow-x-auto py-2">
+        <button data-tab="speaking" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-blue-600 text-white whitespace-nowrap transition">
+          <i class="fa-solid fa-microphone mr-1.5"></i> Jonli Suhbat
+        </button>
+        <button data-tab="writing" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">
+          <i class="fa-solid fa-pen-nib mr-1.5"></i> Writing Tekshiruvi
+        </button>
+        <button data-tab="practice" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">
+          <i class="fa-solid fa-book-open mr-1.5"></i> Reading & Listening
+        </button>
+        <button data-tab="plan" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">
+          <i class="fa-solid fa-calendar-check mr-1.5"></i> O‘quv Reja
+        </button>
+      </div>
+    </nav>
+
+    <!-- Content -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6">
+
+      <!-- TAB 1: SPEAKING -->
+      <section id="tab-speaking" class="tab-panel space-y-4">
+        <div id="sp-start-card" class="bg-white border border-slate-200 rounded-2xl p-8 text-center shadow-sm">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-3xl">
+            <i class="fa-solid fa-headset"></i>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900 mb-2">IELTS Speaking — Jonli Suhbat</h2>
+          <p class="text-slate-500 text-sm max-w-md mx-auto mb-6">
+            AI imtihonchi siz bilan Part 1, Part 2 va Part 3 bo‘yicha ingliz tilida jonli suhbat olib boradi. Yakunda Band Score va xatolar tahlilini olasiz.
+          </p>
+          <button id="btn-sp-start" type="button" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-600/20 transition">
+            Suhbatni boshlash
+          </button>
+        </div>
+
+        <div id="sp-active" class="hidden bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden flex flex-col" style="min-height: 460px;">
+          <div class="px-5 py-3 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-600 uppercase tracking-wider">Jonli Imtihon Jarayoni</span>
+            <button id="btn-sp-finish" type="button" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+              Tugatish va Baholash
+            </button>
+          </div>
+          <div id="sp-chat-box" class="flex-1 p-5 space-y-3 overflow-y-auto max-h-[380px]"></div>
+          <div id="sp-eval-box" class="hidden m-5 p-5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-emerald-800">📊 IELTS Speaking Natijangiz</h3>
+              <button id="btn-sp-restart" type="button" class="px-3 py-1 rounded-lg bg-white border border-emerald-300 text-emerald-700 text-xs font-semibold hover:bg-emerald-100">
+                Yangi suhbat
+              </button>
+            </div>
+            <div id="sp-eval-content" class="text-sm text-slate-700 whitespace-pre-wrap leading-relaxed"></div>
+          </div>
+          <div id="sp-controls" class="p-4 border-t border-slate-200 bg-slate-50 space-y-2">
+            <div class="flex items-center gap-2.5">
+              <button id="btn-mic" type="button" class="w-11 h-11 shrink-0 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center text-lg transition" title="Gapirish uchun bosing">
+                <i class="fa-solid fa-microphone"></i>
+              </button>
+              <input id="sp-input" type="text" placeholder="Mikrofon ishlamasa, inglizcha yozib yuboring..." class="flex-1 bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-blue-500" />
+              <button id="btn-sp-send" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold transition">
+                Yuborish
+              </button>
+            </div>
+            <p id="mic-status" class="text-xs text-slate-500 text-center">Gapirish uchun mikrofon tugmasini bosing</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: WRITING -->
+      <section id="tab-writing" class="tab-panel hidden space-y-4">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900">✍️ IELTS Writing Tekshiruvi</h2>
+              <p class="text-xs text-slate-500">Inshoingizni kiriting — Band Score va 4 ta mezon bo‘yicha batafsil tahlil oling.</p>
+            </div>
+            <select id="wr-task" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-700">
+              <option value="Task 2 (Essay)">Task 2 (Essay)</option>
+              <option value="Task 1 (Academic/General)">Task 1 (Academic / General)</option>
+            </select>
+          </div>
+          <input id="wr-topic" type="text" placeholder="Mavzu (ixtiyoriy): masalan, Some people think technology makes life easier..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500" />
+          <div>
+            <textarea id="wr-essay" rows="8" placeholder="Inshoingizni shu yerga yozing (ingliz tilida)..." class="w-full bg-slate-50 border border-slate-300 rounded-xl p-4 text-sm focus:outline-none focus:border-blue-500"></textarea>
+            <div class="flex items-center justify-between mt-2">
+              <span id="wr-words" class="text-xs text-slate-500">So‘zlar soni: 0</span>
+              <button id="btn-wr-check" type="button" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
+                Tekshirish va Baholash
+              </button>
+            </div>
+          </div>
+          <div id="wr-result" class="hidden p-5 rounded-xl bg-blue-50/70 border border-blue-200 text-sm text-slate-800 whitespace-pre-wrap leading-relaxed"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: READING & LISTENING -->
+      <section id="tab-practice" class="tab-panel hidden space-y-4">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900">📖 Reading & Listening Mashqi</h2>
+              <p class="text-xs text-slate-500">AI siz uchun IELTS darajasidagi matn va savollar tuzib beradi.</p>
+            </div>
+            <div class="flex gap-2">
+              <button id="btn-gen-reading" type="button" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
+                Yangi Reading
+              </button>
+              <button id="btn-gen-listening" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+                Yangi Listening
+              </button>
+            </div>
+          </div>
+          <div id="pr-content" class="hidden p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 whitespace-pre-wrap leading-relaxed"></div>
+          <div id="pr-answer-box" class="hidden flex gap-2">
+            <input id="pr-answers" type="text" placeholder="Javoblaringizni yozing (masalan: 1. True, 2. B, 3. energy)" class="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500" />
+            <button id="btn-pr-check" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">
+              Tekshirish
+            </button>
+          </div>
+          <div id="pr-feedback" class="hidden p-5 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-slate-800 whitespace-pre-wrap leading-relaxed"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: STUDY PLAN -->
+      <section id="tab-plan" class="tab-panel hidden space-y-4">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">📅 Shaxsiy IELTS O‘quv Reja</h2>
+            <p class="text-xs text-slate-500">Hozirgi darajangiz va maqsadingizga mos 7 kunlik reja tuzing.</p>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Hozirgi daraja</label>
+              <select id="pl-current" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm">
+                <option value="5.0">Band 5.0 (B1)</option>
+                <option value="5.5">Band 5.5</option>
+                <option value="6.0" selected>Band 6.0 (B2)</option>
+                <option value="6.5">Band 6.5</option>
+                <option value="7.0">Band 7.0 (C1)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Maqsad (Target)</label>
+              <select id="pl-target" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm">
+                <option value="6.5">Band 6.5</option>
+                <option value="7.0" selected>Band 7.0</option>
+                <option value="7.5">Band 7.5</option>
+                <option value="8.0">Band 8.0+</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Kunlik vaqt</label>
+              <select id="pl-hours" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm">
+                <option value="1 soat">1 soat</option>
+                <option value="2 soat" selected>2 soat</option>
+                <option value="3+ soat">3+ soat</option>
+              </select>
+            </div>
+          </div>
+          <button id="btn-pl-gen" type="button" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
+            Reja tuzish
+          </button>
+          <div id="pl-result" class="hidden p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 whitespace-pre-wrap leading-relaxed"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("owner") === "1") localStorage.setItem("ns_ielts_owner", "1");
+      if (localStorage.getItem("ns_ielts_owner") !== "1") {
+        document.getElementById("gate-screen").classList.remove("hidden");
+        return;
+      }
+      document.getElementById("app-screen").classList.remove("hidden");
+
+      // Tab switching
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.tab;
+          tabBtns.forEach((b) => {
+            b.classList.remove("bg-blue-600", "text-white");
+            b.classList.add("text-slate-600", "hover:bg-slate-100");
+          });
+          btn.classList.add("bg-blue-600", "text-white");
+          btn.classList.remove("text-slate-600", "hover:bg-slate-100");
+          tabPanels.forEach((p) => p.classList.toggle("hidden", p.id !== "tab-" + target));
+        });
+      });
+
+      async function callAI(mode, messages) {
+        const res = await fetch("/.netlify/functions/ai", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ lang: "english", mode, messages })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "Server xatosi");
+        return data.reply;
+      }
+
+      // --- SPEAKING ---
+      let spMessages = [];
+      let ttsEnabled = true;
+      let spBusy = false;
+      let isRecording = false;
+      let recognition = null;
+
+      const btnTts = document.getElementById("btn-tts-toggle");
+      const spStartCard = document.getElementById("sp-start-card");
+      const spActive = document.getElementById("sp-active");
+      const spChatBox = document.getElementById("sp-chat-box");
+      const spEvalBox = document.getElementById("sp-eval-box");
+      const spEvalContent = document.getElementById("sp-eval-content");
+      const spControls = document.getElementById("sp-controls");
+      const spInput = document.getElementById("sp-input");
+      const btnMic = document.getElementById("btn-mic");
+      const micStatus = document.getElementById("mic-status");
+
+      btnTts.addEventListener("click", () => {
+        ttsEnabled = !ttsEnabled;
+        btnTts.innerHTML = ttsEnabled
+          ? '<i class="fa-solid fa-volume-high mr-1 text-blue-600"></i> Ovoz: Yoqiq'
+          : '<i class="fa-solid fa-volume-xmark mr-1 text-slate-400"></i> Ovoz: O‘chiq';
+        if (!ttsEnabled && "speechSynthesis" in window) window.speechSynthesis.cancel();
+      });
+
+      function speak(text) {
+        if (!ttsEnabled || !("speechSynthesis" in window) || !text) return;
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(text);
+        utt.lang = "en-US";
+        utt.rate = 0.98;
+        window.speechSynthesis.speak(utt);
+      }
+
+      function appendBubble(role, text) {
+        const wrap = document.createElement("div");
+        wrap.className = role === "user" ? "flex justify-end" : "flex justify-start";
+        const bubble = document.createElement("div");
+        bubble.className = role === "user"
+          ? "max-w-[85%] rounded-2xl rounded-br-sm bg-blue-600 text-white px-4 py-2.5 text-sm leading-relaxed"
+          : "max-w-[85%] rounded-2xl rounded-bl-sm bg-slate-100 border border-slate-200 text-slate-800 px-4 py-2.5 text-sm leading-relaxed";
+        bubble.textContent = text;
+        wrap.appendChild(bubble);
+        spChatBox.appendChild(wrap);
+        spChatBox.scrollTop = spChatBox.scrollHeight;
+      }
+
+      const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (Recognition) {
+        recognition = new Recognition();
+        recognition.lang = "en-US";
+        recognition.interimResults = false;
+        recognition.onresult = (e) => {
+          const t = e.results?.[0]?.[0]?.transcript?.trim();
+          if (t) sendSpeakingMsg(t);
+        };
+        recognition.onerror = () => stopRecUI();
+        recognition.onend = () => stopRecUI();
+      } else {
+        btnMic.disabled = true;
+        btnMic.classList.add("opacity-40");
+      }
+
+      function stopRecUI() {
+        isRecording = false;
+        btnMic.classList.remove("bg-red-600", "hover:bg-red-700", "mic-recording");
+        btnMic.classList.add("bg-blue-600", "hover:bg-blue-700");
+        micStatus.textContent = "Gapirish uchun mikrofon tugmasini bosing";
+      }
+
+      async function startSpeaking() {
+        spStartCard.classList.add("hidden");
+        spActive.classList.remove("hidden");
+        spEvalBox.classList.add("hidden");
+        spControls.classList.remove("hidden");
+        spChatBox.innerHTML = "";
+        spMessages = [{ role: "user", content: "Hello, I am ready for the IELTS Speaking test." }];
+        spBusy = true;
+        micStatus.textContent = "Imtihonchi tayyorlanmoqda...";
+        try {
+          const reply = await callAI("ielts_speaking", spMessages);
+          spMessages.push({ role: "assistant", content: reply });
+          appendBubble("assistant", reply);
+          speak(reply);
+          micStatus.textContent = "Gapirish uchun mikrofon tugmasini bosing";
+        } catch (err) {
+          appendBubble("assistant", "Xatolik: " + err.message);
+        } finally {
+          spBusy = false;
+        }
+      }
+
+      async function sendSpeakingMsg(text) {
+        if (spBusy || !text) return;
+        spBusy = true;
+        spInput.value = "";
+        spMessages.push({ role: "user", content: text });
+        appendBubble("user", text);
+        micStatus.textContent = "Imtihonchi javob yozmoqda...";
+        try {
+          const reply = await callAI("ielts_speaking", spMessages);
+          spMessages.push({ role: "assistant", content: reply });
+          appendBubble("assistant", reply);
+          speak(reply);
+          micStatus.textContent = "Gapirish uchun mikrofon tugmasini bosing";
+        } catch (err) {
+          appendBubble("assistant", "Xatolik: " + err.message);
+        } finally {
+          spBusy = false;
+        }
+      }
+
+      document.getElementById("btn-sp-start").addEventListener("click", startSpeaking);
+      document.getElementById("btn-sp-restart").addEventListener("click", startSpeaking);
+      document.getElementById("btn-sp-send").addEventListener("click", () => sendSpeakingMsg(spInput.value.trim()));
+      spInput.addEventListener("keydown", (e) => { if (e.key === "Enter") sendSpeakingMsg(spInput.value.trim()); });
+      btnMic.addEventListener("click", () => {
+        if (!recognition || spBusy) return;
+        if (isRecording) { recognition.stop(); stopRecUI(); return; }
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        isRecording = true;
+        btnMic.classList.remove("bg-blue-600", "hover:bg-blue-700");
+        btnMic.classList.add("bg-red-600", "hover:bg-red-700", "mic-recording");
+        micStatus.textContent = "Eshitilyapti... Inglizcha gapiring";
+        recognition.start();
+      });
+
+      document.getElementById("btn-sp-finish").addEventListener("click", async () => {
+        if (spBusy || spMessages.length < 2) return;
+        spBusy = true;
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        try {
+          const evalReply = await callAI("ielts_eval", spMessages);
+          spEvalContent.textContent = evalReply;
+          spEvalBox.classList.remove("hidden");
+          spControls.classList.add("hidden");
+        } catch (err) {
+          alert("Xatolik: " + err.message);
+        } finally {
+          spBusy = false;
+        }
+      });
+
+      // --- WRITING ---
+      const wrEssay = document.getElementById("wr-essay");
+      const wrWords = document.getElementById("wr-words");
+      const wrResult = document.getElementById("wr-result");
+      wrEssay.addEventListener("input", () => {
+        const count = wrEssay.value.trim() ? wrEssay.value.trim().split(/\s+/).length : 0;
+        wrWords.textContent = "So‘zlar soni: " + count;
+      });
+      document.getElementById("btn-wr-check").addEventListener("click", async () => {
+        const essay = wrEssay.value.trim();
+        if (essay.length < 20) return alert("Iltimos, kamida bir nechta gap yozing.");
+        const task = document.getElementById("wr-task").value;
+        const topic = document.getElementById("wr-topic").value.trim();
+        wrResult.classList.remove("hidden");
+        wrResult.textContent = "Tekshirilmoqda...";
+        try {
+          const prompt = `Task: ${task}\nTopic: ${topic || "Not specified"}\n\nEssay:\n${essay}`;
+          wrResult.textContent = await callAI("ielts_writing", [{ role: "user", content: prompt }]);
+        } catch (err) {
+          wrResult.textContent = "Xatolik: " + err.message;
+        }
+      });
+
+      // --- PRACTICE (READING & LISTENING) ---
+      let prHistory = [];
+      const prContent = document.getElementById("pr-content");
+      const prAnswerBox = document.getElementById("pr-answer-box");
+      const prFeedback = document.getElementById("pr-feedback");
+
+      async function generatePractice(type) {
+        prContent.classList.remove("hidden");
+        prFeedback.classList.add("hidden");
+        prContent.textContent = `${type} tayyorlanmoqda...`;
+        const prompt = type === "Reading"
+          ? "Generate a short IELTS Academic Reading passage (150-200 words) with 3 questions (True/False/Not Given or Multiple Choice). Do not include answers yet."
+          : "Generate a short IELTS Listening dialogue script (150 words) with 3 gap-fill or multiple-choice questions. Do not include answers yet.";
+        prHistory = [{ role: "user", content: prompt }];
+        try {
+          const reply = await callAI("ielts_practice", prHistory);
+          prHistory.push({ role: "assistant", content: reply });
+          prContent.textContent = reply;
+          prAnswerBox.classList.remove("hidden");
+        } catch (err) {
+          prContent.textContent = "Xatolik: " + err.message;
+        }
+      }
+      document.getElementById("btn-gen-reading").addEventListener("click", () => generatePractice("Reading"));
+      document.getElementById("btn-gen-listening").addEventListener("click", () => generatePractice("Listening"));
+      document.getElementById("btn-pr-check").addEventListener("click", async () => {
+        const ans = document.getElementById("pr-answers").value.trim();
+        if (!ans) return;
+        prFeedback.classList.remove("hidden");
+        prFeedback.textContent = "Javoblar tekshirilmoqda...";
+        prHistory.push({ role: "user", content: "My answers: " + ans + ". Please check them and explain in Uzbek." });
+        try {
+          const reply = await callAI("ielts_practice", prHistory);
+          prFeedback.textContent = reply;
+        } catch (err) {
+          prFeedback.textContent = "Xatolik: " + err.message;
+        }
+      });
+
+      // --- STUDY PLAN ---
+      const plResult = document.getElementById("pl-result");
+      document.getElementById("btn-pl-gen").addEventListener("click", async () => {
+        const cur = document.getElementById("pl-current").value;
+        const tgt = document.getElementById("pl-target").value;
+        const hrs = document.getElementById("pl-hours").value;
+        plResult.classList.remove("hidden");
+        plResult.textContent = "Shaxsiy reja tuzilmoqda...";
+        try {
+          const prompt = `Current IELTS level: ${cur}, Target Band: ${tgt}, Daily study time: ${hrs}. Create a 7-day study plan.`;
+          plResult.textContent = await callAI("ielts_plan", [{ role: "user", content: prompt }]);
+        } catch (err) {
+          plResult.textContent = "Xatolik: " + err.message;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

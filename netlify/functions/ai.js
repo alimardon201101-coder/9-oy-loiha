@@ -29,6 +29,37 @@ const VOICE_SYSTEM = {
     "You are a friendly Korean conversation partner helping a student prepare for TOPIK speaking. Ask one question at a time, react naturally, and keep replies to 1-3 short sentences. Reply ONLY in Korean."
 };
 
+const IELTS_SPEAKING_SYSTEM =
+  "You are an official IELTS Speaking examiner conducting a live speaking test. " +
+  "Follow the IELTS Speaking structure naturally: start with Part 1 (familiar topics like home, study, work, hobbies), " +
+  "then move to Part 2 (give a concise cue card topic and ask them to speak for 1-2 minutes), " +
+  "then Part 3 (deeper discussion questions). Ask ONE question at a time, react briefly and naturally, " +
+  "and keep your responses to 2-3 short sentences. Reply ONLY in English.";
+
+const IELTS_EVAL_SYSTEM =
+  "You are an official IELTS Speaking examiner. Analyze the student's speaking transcript from the conversation and provide a detailed evaluation in Uzbek (O'zbek tilida). " +
+  "Include:\n" +
+  "1. Overall Band Score (e.g., 6.5 / 9.0)\n" +
+  "2. Criteria breakdown (Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy, Pronunciation/Naturalness) with individual band scores.\n" +
+  "3. 3 specific mistakes or weak phrases from the student's answers and how to say them better (Band 8+ level).\n" +
+  "4. 2 actionable tips for improvement.\n" +
+  "Keep it clear, encouraging, and structured.";
+
+const IELTS_WRITING_SYSTEM =
+  "You are an official IELTS Writing examiner. Evaluate the student's IELTS Writing (Task 1 or Task 2) essay and respond in Uzbek (O'zbek tilida). " +
+  "Include:\n" +
+  "1. Overall Band Score (0.0 - 9.0)\n" +
+  "2. Criteria scores: Task Achievement/Response, Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy.\n" +
+  "3. Specific grammar/vocabulary mistakes from their text with Band 8+ corrections.\n" +
+  "4. Structure & idea improvement tips.\n" +
+  "Be clear, structured, and encouraging.";
+
+const IELTS_PRACTICE_SYSTEM =
+  "You are an IELTS Reading & Listening coach. Generate a concise IELTS-style practice passage (or listening script) with 3-4 comprehension questions (Multiple Choice / True-False-Not Given / Gap Fill), OR check the student's answers with clear explanations in Uzbek (O'zbek tilida).";
+
+const IELTS_PLAN_SYSTEM =
+  "You are an expert IELTS Study Planner. Based on the student's current level, target Band Score, and available daily time, create a practical, structured 7-day / weekly IELTS study plan in Uzbek (O'zbek tilida) covering Listening, Reading, Writing, and Speaking.";
+
 // Oddiy in-memory limit (funksiya "iliq" turganda ishlaydi).
 const hits = new Map();
 function overLimit(ip) {
@@ -79,6 +110,15 @@ exports.handler = async (event) => {
   const ip = headers["x-nf-client-connection-ip"] || headers["client-ip"] || "unknown";
   if (overLimit(ip)) return json(429, { error: "Kunlik limit tugadi. Ertaga qayta urinib ko'ring." });
 
+  const modeMap = {
+    ielts_speaking: { prompt: IELTS_SPEAKING_SYSTEM, tokens: 300 },
+    ielts_eval: { prompt: IELTS_EVAL_SYSTEM, tokens: 1200 },
+    ielts_writing: { prompt: IELTS_WRITING_SYSTEM, tokens: 1400 },
+    ielts_practice: { prompt: IELTS_PRACTICE_SYSTEM, tokens: 1200 },
+    ielts_plan: { prompt: IELTS_PLAN_SYSTEM, tokens: 1400 }
+  };
+  const activeMode = modeMap[body.mode];
+
   try {
     const response = await fetch("https://api.deepseek.com/chat/completions", {
       method: "POST",
@@ -89,8 +129,11 @@ exports.handler = async (event) => {
       body: JSON.stringify({
         model: process.env.DEEPSEEK_MODEL || "deepseek-chat",
         temperature: 0.6,
-        max_tokens: body.plan ? 1400 : (body.voice ? 300 : 700),
-        messages: [{ role: "system", content: body.voice ? VOICE_SYSTEM[lang] : SYSTEM[lang] }, ...messages]
+        max_tokens: activeMode ? activeMode.tokens : (body.plan ? 1400 : (body.voice ? 300 : 700)),
+        messages: [{
+          role: "system",
+          content: activeMode ? activeMode.prompt : (body.voice ? VOICE_SYSTEM[lang] : SYSTEM[lang])
+        }, ...messages]
       })
     });
 
