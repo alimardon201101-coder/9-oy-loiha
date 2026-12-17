@@ -52,53 +52,52 @@
     <p class="text-sm font-semibold text-slate-700">Dars xotirasi yuklanmoqda...</p>
   </div>
 
-  <div id="app-screen" class="flex-1 flex flex-col h-full overflow-hidden">
-    <!-- Header -->
-    <header class="shrink-0 z-40 border-b border-slate-200/70 bg-white/75 backdrop-blur-xl shadow-sm">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+  <div id="app-screen" class="flex-1 flex flex-col md:flex-row h-full overflow-hidden">
+    <!-- Left Sidebar (Desktop) / Top Header (Mobile) -->
+    <aside id="sidebar-chrome" class="shrink-0 z-40 md:w-64 lg:w-72 md:h-full md:flex md:flex-col border-b md:border-b-0 md:border-r border-slate-200/70 bg-white/80 backdrop-blur-xl shadow-sm">
+      <!-- Header -->
+      <header class="px-4 py-3 md:p-4 md:border-b md:border-slate-200/70 flex md:flex-col items-center md:items-stretch justify-between gap-3">
         <a href="index.html" class="flex items-center gap-2.5 group min-w-0">
           <img src="LOGO.png" alt="NextStep" class="w-9 h-9 rounded-xl object-cover shrink-0 shadow-md shadow-blue-600/15" />
-          <span class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight truncate">
+          <span class="text-lg font-extrabold text-slate-900 tracking-tight truncate">
             Next<span class="text-blue-600">Step</span>
-            <span class="ml-1.5 text-xs font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">AI Ustoz</span>
+            <span class="ml-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">AI Ustoz</span>
           </span>
         </a>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center justify-between gap-2">
           <!-- Language Switcher -->
           <div class="flex rounded-xl bg-slate-100 p-1 border border-slate-200">
             <button id="lang-en" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-blue-700 shadow-sm transition">🇬🇧 Ingliz</button>
             <button id="lang-ko" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">🇰🇷 Koreys</button>
           </div>
-          <button id="btn-tts-toggle" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition shrink-0">
+          <button id="btn-tts-toggle" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition shrink-0">
             <i class="fa-solid fa-volume-high sm:mr-1 text-blue-600"></i><span class="hidden sm:inline"> Ovoz: Yoqiq</span>
           </button>
         </div>
-      </div>
-    </header>
+      </header>
 
-    <!-- Tabs -->
-    <nav class="shrink-0 bg-white/70 backdrop-blur-lg border-b border-slate-200/70">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 flex gap-1 overflow-x-auto py-2">
-        <button data-tab="speaking" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-blue-600 text-white whitespace-nowrap transition">
-          <i class="fa-solid fa-chalkboard-user mr-1.5"></i> Jonli Ustoz
+      <!-- Tabs -->
+      <nav class="px-3 pb-2 md:p-3 flex md:flex-col gap-1 overflow-x-auto md:overflow-visible">
+        <button data-tab="speaking" class="tab-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 text-white whitespace-nowrap text-left transition">
+          <i class="fa-solid fa-chalkboard-user mr-2"></i> Jonli Ustoz
         </button>
-        <button data-tab="writing" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">
-          <i class="fa-solid fa-pen-nib mr-1.5"></i> Writing Tekshiruvi
+        <button data-tab="writing" class="tab-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap text-left transition">
+          <i class="fa-solid fa-pen-nib mr-2"></i> Writing Tekshiruvi
         </button>
-        <button data-tab="practice" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">
-          <i class="fa-solid fa-headphones mr-1.5"></i> Listening & Reading
+        <button data-tab="practice" class="tab-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap text-left transition">
+          <i class="fa-solid fa-headphones mr-2"></i> Listening & Reading
         </button>
-        <button data-tab="plan" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">
-          <i class="fa-solid fa-calendar-check mr-1.5"></i> O‘quv Reja
+        <button data-tab="plan" class="tab-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap text-left transition">
+          <i class="fa-solid fa-calendar-check mr-2"></i> O‘quv Reja
         </button>
-      </div>
-    </nav>
+      </nav>
+    </aside>
 
     <!-- Content -->
-    <main class="flex-1 overflow-y-auto max-w-5xl w-full mx-auto px-3 sm:px-6 py-4 space-y-4">
+    <main class="flex-1 flex flex-col h-full overflow-hidden max-w-5xl w-full mx-auto px-3 sm:px-6 py-3 sm:py-5 gap-3">
 
       <!-- Memory / Progress Banner -->
-      <div class="bg-white/80 backdrop-blur-md border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+      <div class="shrink-0 bg-white/80 backdrop-blur-md border border-slate-200/80 rounded-2xl p-3 sm:p-4 shadow-sm flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg">
             <i class="fa-solid fa-brain"></i>
@@ -122,8 +121,8 @@
       </div>
 
       <!-- TAB 1: SPEAKING / TUTOR -->
-      <section id="tab-speaking" class="tab-panel space-y-4">
-        <div id="sp-start-card" class="bg-white border border-slate-200 rounded-2xl p-8 text-center shadow-sm">
+      <section id="tab-speaking" class="tab-panel flex-1 min-h-0 flex flex-col">
+        <div id="sp-start-card" class="my-auto bg-white/85 backdrop-blur-md border border-slate-200/80 rounded-2xl p-8 text-center shadow-sm">
           <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-3xl">
             <i class="fa-solid fa-headset"></i>
           </div>
@@ -136,7 +135,7 @@
           </button>
         </div>
 
-        <div id="sp-active" class="hidden bg-white/85 backdrop-blur-md border border-slate-200/80 rounded-2xl shadow-sm overflow-hidden flex flex-col h-[calc(100dvh-230px)] min-h-[340px]">
+        <div id="sp-active" class="hidden flex-1 min-h-0 bg-white/85 backdrop-blur-md border border-slate-200/80 rounded-2xl shadow-sm overflow-hidden flex flex-col">
           <div class="shrink-0 px-4 sm:px-5 py-3 border-b border-slate-200/70 bg-white/60 backdrop-blur flex items-center justify-between gap-2">
             <span class="text-xs font-bold text-slate-600 uppercase tracking-wider">Jonli Dars Jarayoni</span>
             <button id="btn-sp-finish" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition shrink-0">
@@ -169,7 +168,7 @@
       </section>
 
       <!-- TAB 2: WRITING -->
-      <section id="tab-writing" class="tab-panel hidden space-y-4">
+      <section id="tab-writing" class="tab-panel hidden flex-1 overflow-y-auto space-y-4 pb-4">
         <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -198,7 +197,7 @@
       </section>
 
       <!-- TAB 3: LISTENING & READING -->
-      <section id="tab-practice" class="tab-panel hidden space-y-4">
+      <section id="tab-practice" class="tab-panel hidden flex-1 overflow-y-auto space-y-4 pb-4">
         <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -250,7 +249,7 @@
       </section>
 
       <!-- TAB 4: STUDY PLAN -->
-      <section id="tab-plan" class="tab-panel hidden space-y-4">
+      <section id="tab-plan" class="tab-panel hidden flex-1 overflow-y-auto space-y-4 pb-4">
         <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
           <div>
             <h2 class="text-lg font-extrabold text-slate-900">📅 Shaxsiy O‘quv Reja (0 dan boshlab!)</h2>
@@ -779,6 +778,13 @@
       document.getElementById("btn-sp-restart").addEventListener("click", startSpeaking);
       document.getElementById("btn-sp-send").addEventListener("click", () => sendSpeakingMsg(spInput.value.trim()));
       spInput.addEventListener("keydown", (e) => { if (e.key === "Enter") sendSpeakingMsg(spInput.value.trim()); });
+      const sidebarChrome = document.getElementById("sidebar-chrome");
+      spInput.addEventListener("focus", () => {
+        if (window.innerWidth < 768 && sidebarChrome) sidebarChrome.classList.add("hidden");
+      });
+      spInput.addEventListener("blur", () => {
+        setTimeout(() => { if (sidebarChrome) sidebarChrome.classList.remove("hidden"); }, 150);
+      });
       btnMic.addEventListener("click", () => {
         if (spBusy) return;
         if (!recognition) {
