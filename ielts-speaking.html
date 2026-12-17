@@ -203,6 +203,35 @@
     .ai-prose tr:nth-child(even) td {
       background: #f8fafc;
     }
+
+    @media (min-width: 768px) {
+      #app-screen { flex-direction: row !important; }
+      #sidebar-chrome {
+        width: 270px !important;
+        min-width: 270px !important;
+        max-width: 270px !important;
+        height: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        border-bottom: 0 !important;
+        border-right: 1px solid rgba(226, 232, 240, 0.85) !important;
+      }
+      #sidebar-chrome header {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 1rem !important;
+        border-bottom: 1px solid rgba(226, 232, 240, 0.8) !important;
+      }
+      #sidebar-chrome nav {
+        flex-direction: column !important;
+        padding: 0.75rem !important;
+        overflow-x: visible !important;
+      }
+      #sidebar-chrome .tab-btn {
+        width: 100% !important;
+        text-align: left !important;
+      }
+    }
   </style>
 </head>
 
