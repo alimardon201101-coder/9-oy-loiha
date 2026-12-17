@@ -46,6 +46,12 @@
 </head>
 <body class="font-sans bg-slate-50 text-slate-800 min-h-[100dvh] overflow-x-hidden flex flex-col antialiased selection:bg-blue-600 selection:text-white">
 
+  <!-- Firebase Loading Overlay -->
+  <div id="fb-loading" class="fixed inset-0 z-50 bg-slate-50/85 backdrop-blur-sm flex flex-col items-center justify-center gap-3 transition-opacity duration-200">
+    <div class="w-11 h-11 rounded-full border-4 border-blue-200 border-t-blue-600 animate-spin"></div>
+    <p class="text-sm font-semibold text-slate-700">Dars xotirasi yuklanmoqda...</p>
+  </div>
+
   <div id="app-screen" class="flex-1 flex flex-col">
     <!-- Header -->
     <header class="sticky top-0 z-40 ns-glass-bar border-b border-slate-200/80 bg-white/90 backdrop-blur">
@@ -336,7 +342,15 @@
         syncToCloud(currentLang, st);
       }
 
+      function hideFbLoading() {
+        const el = document.getElementById("fb-loading");
+        if (!el || el.classList.contains("hidden")) return;
+        el.classList.add("opacity-0");
+        setTimeout(() => el.classList.add("hidden"), 200);
+      }
+
       async function initFirebaseSync() {
+        setTimeout(hideFbLoading, 4500);
         const cs = document.getElementById("cloud-status");
         const FB = "https://www.gstatic.com/firebasejs/10.8.0/";
         const CFG = {
@@ -372,23 +386,18 @@
                   localStorage.setItem("ns_tutor_state_" + lk, JSON.stringify(tutor[lk]));
                 }
               });
-              document.getElementById("btn-pl-start-chat").addEventListener("click", () => {
-        const spTabBtn = document.querySelector('.tab-btn[data-tab="speaking"]');
-        if (spTabBtn) spTabBtn.click();
-        startSpeaking();
-      });
-
-      applyLangUI();
-      restoreChatUI();
-      initFirebaseSync();
+              applyLangUI();
               restoreChatUI();
               if (cs) cs.textContent = "☁️ Firebase ulangan";
             } catch (_) {
               if (cs) cs.textContent = "⚠️ Lokal xotira";
+            } finally {
+              hideFbLoading();
             }
           });
         } catch (_) {
           if (cs) cs.textContent = "💾 Lokal xotira";
+          hideFbLoading();
         }
       }
 
