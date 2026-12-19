@@ -2,10 +2,6 @@
 <html lang="uz" class="scroll-smooth">
 
 <head>
-  <script src="/assets/preferences-boot.js"></script>
-  <link rel="stylesheet" href="/assets/preferences.css">
-  <script defer src="/assets/translations.js"></script>
-  <script defer src="/assets/preferences.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Mening Profilim | NextStep</title>
@@ -90,8 +86,7 @@
       </div>
 
       <!-- Action Buttons -->
-      <div class="flex flex-wrap items-center gap-3 shrink-0 w-full sm:w-auto justify-center z-10">
-        <a href="#sozlamalar" class="px-4 py-3 rounded-xl font-bold text-sm bg-white text-brand-600 hover:bg-brand-50 shadow-md flex items-center gap-2"><i class="fa-solid fa-gear" aria-hidden="true"></i><span>Sozlamalar</span></a>
+      <div class="flex items-center gap-3 shrink-0 w-full sm:w-auto justify-center z-10">
         <button onclick="openRegisterModal()" class="px-5 py-3 rounded-xl font-bold text-xs sm:text-sm bg-white text-brand-600 hover:bg-brand-50 shadow-md hover:shadow-lg transition-all duration-200 active:scale-95 flex items-center gap-2">
           <i class="fa-solid fa-user-pen"></i>
           <span>Ro'yxatdan o'tish / Tahrirlash</span>
@@ -113,24 +108,6 @@
         </button>
       </div>
     </div>
-
-    <section id="sozlamalar" class="ns-preferences bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 sm:p-7" aria-labelledby="pref-heading">
-      <h2 id="pref-heading" class="text-xl font-extrabold text-slate-900">Interfeys sozlamalari</h2>
-      <div class="pref-grid">
-        <label>Interfeys tili
-          <select id="pref-language">
-            <option value="uz">O‘zbekcha</option><option value="en">Inglizcha</option>
-            <option value="ru">Ruscha</option><option value="ko">Koreyscha</option>
-          </select>
-        </label>
-        <label>Rang rejimi
-          <select id="pref-theme">
-            <option value="system">Tizimga mos</option><option value="light">Yorug‘</option><option value="dark">Qorong‘i</option>
-          </select>
-        </label>
-      </div>
-      <p id="pref-status" role="status" class="text-sm text-slate-500">Sozlamalar avtomatik saqlanadi.</p>
-    </section>
 
     <!-- Men haqimda -->
     <section class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 sm:p-7">
