@@ -1,5 +1,6 @@
 window.NS_TRANSLATIONS = `
 Interfeys sozlamalari|Interface settings|Настройки интерфейса|인터페이스 설정
+Sozlamalar|Settings|Настройки|설정
 Interfeys tili|Interface language|Язык интерфейса|화면 언어
 Rang rejimi|Color mode|Цветовой режим|화면 모드
 Yorug‘|Light|Светлый|라이트
