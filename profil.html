@@ -2,6 +2,10 @@
 <html lang="uz" class="scroll-smooth">
 
 <head>
+  <script src="/assets/preferences-boot.js"></script>
+  <link rel="stylesheet" href="/assets/preferences.css">
+  <script defer src="/assets/translations.js"></script>
+  <script defer src="/assets/preferences.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Mening Profilim | NextStep</title>
@@ -108,6 +112,24 @@
         </button>
       </div>
     </div>
+
+    <section class="ns-preferences bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 sm:p-7" aria-labelledby="pref-heading">
+      <h2 id="pref-heading" class="text-xl font-extrabold text-slate-900">Interfeys sozlamalari</h2>
+      <div class="pref-grid">
+        <label>Interfeys tili
+          <select id="pref-language">
+            <option value="uz">O‘zbekcha</option><option value="en">Inglizcha</option>
+            <option value="ru">Ruscha</option><option value="ko">Koreyscha</option>
+          </select>
+        </label>
+        <label>Rang rejimi
+          <select id="pref-theme">
+            <option value="system">Tizimga mos</option><option value="light">Yorug‘</option><option value="dark">Qorong‘i</option>
+          </select>
+        </label>
+      </div>
+      <p id="pref-status" role="status" class="text-sm text-slate-500">Sozlamalar avtomatik saqlanadi.</p>
+    </section>
 
     <!-- Men haqimda -->
     <section class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 sm:p-7">

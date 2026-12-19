@@ -1,0 +1,1 @@
+(function(){try{var p=JSON.parse(localStorage.getItem("ns_preferences")||"{}");var t=p.theme||"system";document.documentElement.dataset.theme=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.lang=["uz","en","ru","ko"].includes(p.language)?p.language:"uz"}catch(e){}})();
