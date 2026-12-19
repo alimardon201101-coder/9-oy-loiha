@@ -380,3 +380,17 @@ Ingliz, Koreys, Rus va Nemis tili kurslari|English, Korean, Russian and German c
 Talaffuz Mashqi|Pronunciation practice|Практика произношения|발음 연습
 Qurilmada saqlandi. Bulut bilan sinxronlash amalga oshmadi.|Saved on this device. Cloud sync failed.|Сохранено на устройстве. Синхронизация с облаком не удалась.|기기에 저장했습니다. 클라우드 동기화에 실패했습니다.
 `;
+window.NS_TRANSLATIONS += `
+AI ustoz uslubi|AI tutor style|Стиль ИИ-преподавателя|AI 튜터 스타일
+Normal|Normal|Обычный|보통
+Oddiy, professional ustoz|Professional teacher|Профессиональный преподаватель|전문적인 선생님
+Mehribon|Kind|Доброжелательный|친절
+Sabrli va dalda beruvchi|Patient and encouraging|Терпеливый и поддерживающий|인내심 있고 격려하는
+Jahldor|Strict|Строгий|엄격
+Qat’iy va talabchan|Firm and demanding|Требовательный|단호하고 엄격한
+Kinoyali|Playful|Ироничный|유머러스
+Yengil hazil va kinoya|Light humor and irony|Лёгкий юмор и ирония|가벼운 농담과 유머
+Jahldor rejim|Strict mode|Строгий режим|엄격 모드
+Bu rejimda ustoz qat’iy va talabchan gapiradi. Haqorat va o‘quvchiga qarata so‘kinish ishlatilmaydi. Davom etasizmi?|The tutor will speak firmly and directly. Insults and profanity directed at you are excluded. Continue?|Преподаватель будет говорить строго и прямо. Оскорбления и ругань в ваш адрес исключены. Продолжить?|튜터가 단호하고 직접적으로 말합니다. 학습자에 대한 모욕이나 욕설은 사용하지 않습니다. 계속할까요?
+Roziman|Confirm|Согласен|동의
+`;

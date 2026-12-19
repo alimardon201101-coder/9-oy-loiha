@@ -781,7 +781,7 @@
         const res = await fetch("/.netlify/functions/ai", {
           method: "POST",
           headers: await (await import("/assets/learning-api.js")).headers(),
-          body: JSON.stringify({ lang: currentLang, mode, studyContext: buildStudyContext(), messages })
+          body: JSON.stringify({ lang: currentLang, mode, tutorStyle: window.NSTutorStyle?.get() || "normal", studyContext: buildStudyContext(), messages })
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data.error || "Server xatosi");
@@ -1265,6 +1265,7 @@ const button=document.createElement("button");button.textContent="Tanlangan so�
 let selected="";
 document.addEventListener("selectionchange",()=>{const sel=window.getSelection();const t=sel?.toString().trim()||"";selected=t.length>0&&t.length<=120&&sel?.anchorNode?.parentElement?.closest("main")?t:"";button.hidden=!selected});
 button.onclick=async()=>{const word=selected;if(!word)return;const meaning=prompt("So‘zning o‘zbekcha tarjimasi");if(!meaning)return;try{const lang=document.documentElement.lang==="ko"?"korean":(document.querySelector('select[id*="lang"]')?.value==="korean"?"korean":"english");await request("cardSave",{word,meaning,lang});button.textContent="Saqlandi";setTimeout(()=>button.textContent="Tanlangan so‘zni saqlash",1800)}catch(e){alert(e.message)}};document.body.append(button);
-</script></body>
+</script><link rel="stylesheet" href="/assets/tutor-style.css"><script src="/assets/tutor-style.js"></script>
+</body>
 
 </html>

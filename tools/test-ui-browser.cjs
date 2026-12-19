@@ -40,7 +40,13 @@ async function main(){
   await call("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:false});
   const layout=await evalJS('({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,button:document.querySelector(\'a[href="#sozlamalar"]\').getBoundingClientRect().width})');
   assert.ok(layout.button>0);assert.ok(layout.scroll<=layout.width+1,JSON.stringify(layout));
-  console.log("Desktop/mobile profile checks passed. Runtime exceptions:",errors);
+  await call("Page.navigate",{url:"http://127.0.0.1:"+server.address().port+"/ielts-speaking.html"});
+  for(let i=0;i<100;i++){if(await evalJS("!!window.NSTutorStyle"))break;await sleep(100)}
+  assert.equal(await evalJS('document.querySelectorAll(".ns-style-choice").length'),4);
+  assert.equal(await evalJS('(()=>{document.querySelectorAll(".ns-style-choice")[2].click();return document.querySelector(".ns-style-dialog").open})()'),true);
+  assert.equal(await evalJS('(()=>{document.querySelector("[data-cancel]").click();return window.NSTutorStyle.get()})()'),"normal");
+  assert.equal(await evalJS('(()=>{document.querySelectorAll(".ns-style-choice")[2].click();document.querySelector("[data-confirm]").click();return window.NSTutorStyle.get()})()'),"strict");
+  console.log("Profile and tutor modal checks passed. Runtime exceptions:",errors);
  }finally{if(ws)ws.close();browser.kill();server.close();await sleep(500);try{fs.rmSync(dir,{recursive:true,force:true,maxRetries:5,retryDelay:200})}catch{}}
 }
 main().catch(e=>{console.error(e);process.exitCode=1;server.close()});

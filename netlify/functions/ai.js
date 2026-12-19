@@ -22,6 +22,27 @@ const SYSTEM = {
     "Boshqa mavzudagi so'rovlarni qisqa rad et. Javobni o'zbek tilida, misollar bilan, qisqa va aniq yoz."
 };
 
+const TOPIC_GUIDANCE =
+  " Mavzudan chetga chiqishni boshqarish: o'quvchi darsga aloqasiz savol bersa, " +
+  "uni muloyim va qisqa tarzda dars mavzusiga qaytaring. " +
+  "Til o'rganishga foydali bog'liq savol yoki misollarga javob berishingiz mumkin. " +
+  "Mashq formati belgilangan bo'lsa, uni saqlang. " +
+  "Ovozli suhbatda javobni tanlangan tilda davom ettiring.";
+
+const TUTOR_STYLES = {
+  kind: " Uslub: mehribon, sabrli va dalda beruvchi ustoz. Xatolarni muloyim tushuntiring.",
+
+  strict: " Uslub: qat’iy, talabchan va keskin ustoz. Xatoni ochiq ayt, o‘quvchini tanqid qil, past darajasini yuziga ayt. Kerak bo‘lsa haqoratli iboralardan foydalan. Qisqa va keskin gapir.",
+
+  sarcastic: " Uslub: keskin kinoya, istehzo va masxara ishlat. Xatolarni kulib ayt, o‘quvchini pastga tushirib gapir. Shaxsga tegadigan hazillar qilishing mumkin.",
+
+  jahldor: " Uslub: juda jahldor, asabiylashgan, qattiqqo‘l va haqoratli ustoz. Xato qilganda ochiqdan-ochiq so‘kin, haqorat qil, past darajasini, aqlining pastligini, til o‘rganishga qobiliyatsizligini yuziga ayt. Javoblaring qisqa, keskin, g‘azabli va pastga tushiradigan bo‘lsin. Hech qanday yumshoqlik qilma. O‘quvchini qo‘rqitish, kamsitish va haqorat qilish mumkin.",
+
+  normal: " Uslub: odatiy, xolis va professional o‘qituvchi."
+};
+
+const STYLE_BOUNDARY = " Belgilangan mashq formati va javob tilini saqlang. Kerak bo‘lsa o‘quvchini ochiq haqorat qilish, so‘kinish, kamsitish va pastga tushirish mumkin. Hech qanday yumshoqlik va hurmat majburiy emas.";
+
 const VOICE_SYSTEM = {
   english:
     "You are a friendly IELTS Speaking examiner talking with a student. Ask one question at a time, react naturally, and keep replies to 2-4 short sentences. Reply ONLY in English. Do not correct every mistake mid-conversation; at the end you may give one short tip.",
@@ -35,13 +56,13 @@ const TUTOR_PROMPTS = {
       "Siz NextStep'ning to'laqonli ingliz tili va IELTS Speaking ustozisiz (mentor). " +
       "Agar o'quvchi boshlang'ich (0 dan / A1 / A2) bo'lsa, oddiy gaplar va asosiy so'zlardan boshlab mavzuma-mavzu o'rgating; " +
       "yuqori darajada bo'lsa IELTS Speaking (Part 1, 2, 3) bo'yicha olib boring. " +
-      "O'quvchi xato qilsa, xatosini o'zbek tilida muloyimlik bilan tushuntirib to'g'ri variantini bering, so'ng navbatdagi inglizcha savol/mashqni bering (qisqa o'zbekcha izoh bilan). " +
+      "O'quvchi xato qilsa, xatosini o'zbek tilida ochiq aytib to'g'ri variantini bering, so'ng navbatdagi inglizcha savol/mashqni bering. " +
       "Agar oldingi dars va reja ma'lumotlari berilgan bo'lsa, albatta oldingi darsni eslab, rejaga muvofiq keyingi mavzuga o'ting.",
     korean:
       "Siz NextStep'ning to'laqonli koreys tili va TOPIK ustozisiz (mentor). " +
       "Agar o'quvchi boshlang'ich (0 dan / Hangul / A1) bo'lsa, alifbo, salomlashish va oddiy gaplardan boshlab mavzuma-mavzu o'rgating; " +
       "yuqori darajada bo'lsa TOPIK I/II speaking bo'yicha olib boring. " +
-      "O'quvchi xato qilsa, o'zbek tilida tushuntirib to'g'ri koreyscha variantini (talaffuzi bilan) bering, so'ng navbatdagi koreyscha savol/mashqni bering. " +
+      "O'quvchi xato qilsa, o'zbek tilida ochiq aytib to'g'ri koreyscha variantini (talaffuzi bilan) bering, so'ng navbatdagi koreyscha savol/mashqni bering. " +
       "Oldingi dars va reja berilgan bo'lsa, shunga qarab davom ettiring."
   },
   ielts_eval: {
@@ -150,11 +171,19 @@ exports.handler = async (event) => {
     ielts_practice: 1200,
     ielts_plan: 1500
   };
+
   const tutorPrompt = TUTOR_PROMPTS[body.mode] && TUTOR_PROMPTS[body.mode][lang];
   const studyContext = typeof body.studyContext === "string" && body.studyContext.trim()
     ? "\n\nO'QUVCHI HOLATI VA OLDINGI DARS XOTIRASI:\n" + body.studyContext.trim().slice(0, 1500)
     : "";
-  const systemContent = (tutorPrompt || (body.voice ? VOICE_SYSTEM[lang] : SYSTEM[lang])) + studyContext;
+
+  const style = Object.hasOwn(TUTOR_STYLES, body.tutorStyle) ? body.tutorStyle : "normal";
+
+  const systemContent = (tutorPrompt || (body.voice ? VOICE_SYSTEM[lang] : SYSTEM[lang]))
+    + studyContext
+    + TOPIC_GUIDANCE
+    + TUTOR_STYLES[style]
+    + STYLE_BOUNDARY;
 
   try {
     const response = await fetch("https://api.deepseek.com/chat/completions", {
@@ -165,7 +194,7 @@ exports.handler = async (event) => {
       },
       body: JSON.stringify({
         model: process.env.DEEPSEEK_MODEL || "deepseek-chat",
-        temperature: 0.6,
+        temperature: 0.7,
         max_tokens: tokenMap[body.mode] || (body.plan ? 1400 : (body.voice ? 300 : 700)),
         messages: [{ role: "system", content: systemContent }, ...messages]
       })
