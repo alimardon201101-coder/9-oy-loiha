@@ -4,6 +4,8 @@
 <head>
   <script src="/assets/preferences-boot.js"></script>
   <link rel="stylesheet" href="/assets/preferences.css">
+  <link rel="stylesheet" href="/assets/tutor-style.css">
+  <script defer src="/assets/tutor-style.js"></script>
   <script defer src="/assets/translations.js"></script>
   <script defer src="/assets/preferences.js"></script>
   <meta charset="UTF-8" />
@@ -307,6 +309,8 @@
 
     <!-- Content -->
     <main class="flex-1 flex flex-col h-full overflow-hidden max-w-5xl w-full mx-auto px-3 sm:px-6 py-3 sm:py-4 gap-3">
+
+      <div id="tutor-style-mount" class="shrink-0"></div>
 
       <!-- Memory / Progress Banner -->
       <div
@@ -1265,7 +1269,7 @@ const button=document.createElement("button");button.textContent="Tanlangan so�
 let selected="";
 document.addEventListener("selectionchange",()=>{const sel=window.getSelection();const t=sel?.toString().trim()||"";selected=t.length>0&&t.length<=120&&sel?.anchorNode?.parentElement?.closest("main")?t:"";button.hidden=!selected});
 button.onclick=async()=>{const word=selected;if(!word)return;const meaning=prompt("So‘zning o‘zbekcha tarjimasi");if(!meaning)return;try{const lang=document.documentElement.lang==="ko"?"korean":(document.querySelector('select[id*="lang"]')?.value==="korean"?"korean":"english");await request("cardSave",{word,meaning,lang});button.textContent="Saqlandi";setTimeout(()=>button.textContent="Tanlangan so‘zni saqlash",1800)}catch(e){alert(e.message)}};document.body.append(button);
-</script><link rel="stylesheet" href="/assets/tutor-style.css"><script src="/assets/tutor-style.js"></script>
+</script>
 </body>
 
 </html>

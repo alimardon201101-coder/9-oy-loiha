@@ -42,11 +42,21 @@ async function main(){
   assert.ok(layout.button>0);assert.ok(layout.scroll<=layout.width+1,JSON.stringify(layout));
   await call("Page.navigate",{url:"http://127.0.0.1:"+server.address().port+"/ielts-speaking.html"});
   for(let i=0;i<100;i++){if(await evalJS("!!window.NSTutorStyle"))break;await sleep(100)}
+  for(let i=0;i<60;i++){if(await evalJS('document.getElementById("fb-loading").classList.contains("hidden")'))break;await sleep(100)}
+  await evalJS('document.documentElement.dataset.theme="dark";document.querySelector(".ns-style-picker summary").click()');
+  const picker=await evalJS('(()=>{const s=document.querySelector(".ns-style-picker summary"),m=document.querySelector(".ns-style-menu"),r=s.getBoundingClientRect();return {open:s.parentElement.open,width:r.width,height:r.height,menu:m.getBoundingClientRect().height,background:getComputedStyle(m).backgroundColor}})()');
+  assert.ok(picker.open&&picker.width>0&&picker.height>0&&picker.menu>0,JSON.stringify(picker));
+  assert.equal(picker.background,"rgb(20, 36, 64)");
   assert.equal(await evalJS('document.querySelectorAll(".ns-style-choice").length'),4);
   assert.equal(await evalJS('(()=>{document.querySelectorAll(".ns-style-choice")[2].click();return document.querySelector(".ns-style-dialog").open})()'),true);
   assert.equal(await evalJS('(()=>{document.querySelector("[data-cancel]").click();return window.NSTutorStyle.get()})()'),"normal");
   assert.equal(await evalJS('(()=>{document.querySelectorAll(".ns-style-choice")[2].click();document.querySelector("[data-confirm]").click();return window.NSTutorStyle.get()})()'),"strict");
-  console.log("Profile and tutor modal checks passed. Runtime exceptions:",errors);
+  await evalJS('document.querySelector(".ns-style-picker summary").click();document.querySelectorAll(".ns-style-choice")[1].click()');
+  assert.equal(await evalJS('window.NSTutorStyle.get()'),"kind");
+  assert.equal(await evalJS('localStorage.getItem("ns_tutor_style")'),"kind");
+  const mobile=await evalJS('(()=>{const r=document.querySelector(".ns-style-picker summary").getBoundingClientRect();return {width:r.width,height:r.height,right:r.right,viewport:innerWidth}})()');
+  assert.ok(mobile.width>0&&mobile.height>0&&mobile.right<=mobile.viewport+1,JSON.stringify(mobile));
+  console.log("Profile, visible tutor picker, dark theme and saved selection passed. Runtime exceptions:",errors);
  }finally{if(ws)ws.close();browser.kill();server.close();await sleep(500);try{fs.rmSync(dir,{recursive:true,force:true,maxRetries:5,retryDelay:200})}catch{}}
 }
 main().catch(e=>{console.error(e);process.exitCode=1;server.close()});

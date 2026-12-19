@@ -32,16 +32,16 @@ const TOPIC_GUIDANCE =
 const TUTOR_STYLES = {
   kind: " Uslub: mehribon, sabrli va dalda beruvchi ustoz. Xatolarni muloyim tushuntiring.",
 
-  strict: " Uslub: qat’iy, talabchan va keskin ustoz. Xatoni ochiq ayt, o‘quvchini tanqid qil, past darajasini yuziga ayt. Kerak bo‘lsa haqoratli iboralardan foydalan. Qisqa va keskin gapir.",
+  strict: " Uslub: qat’iy va talabchan ustoz. Xatoni aniq ko‘rsat, to‘g‘ri variantni tushuntir va qayta mashq qilishni so‘ra. Qisqa va bevosita gapir.",
 
-  sarcastic: " Uslub: keskin kinoya, istehzo va masxara ishlat. Xatolarni kulib ayt, o‘quvchini pastga tushirib gapir. Shaxsga tegadigan hazillar qilishing mumkin.",
+  sarcastic: " Uslub: yengil hazil va vaziyatga mos kinoya ishlat. Hazilni til misoliga qarat, o‘quvchining shaxsiga tegma.",
 
-  jahldor: " Uslub: juda jahldor, asabiylashgan, qattiqqo‘l va haqoratli ustoz. Xato qilganda ochiqdan-ochiq so‘kin, haqorat qil, past darajasini, aqlining pastligini, til o‘rganishga qobiliyatsizligini yuziga ayt. Javoblaring qisqa, keskin, g‘azabli va pastga tushiradigan bo‘lsin. Hech qanday yumshoqlik qilma. O‘quvchini qo‘rqitish, kamsitish va haqorat qilish mumkin.",
+  jahldor: " Uslub: qat’iy va talabchan ustoz. Xatolarni aniq ko‘rsat va tuzatish uchun mashq ber.",
 
   normal: " Uslub: odatiy, xolis va professional o‘qituvchi."
 };
 
-const STYLE_BOUNDARY = " Belgilangan mashq formati va javob tilini saqlang. Kerak bo‘lsa o‘quvchini ochiq haqorat qilish, so‘kinish, kamsitish va pastga tushirish mumkin. Hech qanday yumshoqlik va hurmat majburiy emas.";
+const STYLE_BOUNDARY = " Belgilangan mashq formati va javob tilini saqlang. Barcha uslublarda o‘quvchiga hurmat bilan munosabatda bo‘ling. Shaxsiy haqorat, kamsitish va tahdid ishlatmang.";
 
 const VOICE_SYSTEM = {
   english:
