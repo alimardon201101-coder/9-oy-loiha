@@ -1,6 +1,6 @@
 :root{color-scheme:light}
 :root[data-theme="dark"]{color-scheme:dark;--ns-bg:#101827;--ns-surface:#1b2739;--ns-raised:#243247;--ns-border:#36465e;--ns-text:#e5edf9;--ns-muted:#adbed4}
-.ns-preferences{display:grid;gap:16px;scroll-margin-top:90px}
+.ns-preferences{display:grid;gap:16px}
 .ns-preferences .pref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
 .ns-preferences label{display:grid;gap:7px;font-weight:700;font-size:14px}
 .ns-preferences select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#17243b;font:inherit}
