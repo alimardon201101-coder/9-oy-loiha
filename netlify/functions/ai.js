@@ -136,7 +136,12 @@ exports.handler = async (event) => {
 
   const headers = event.headers || {};
   const ip = headers["x-nf-client-connection-ip"] || headers["client-ip"] || "unknown";
-  if (overLimit(ip)) return json(429, { error: "Kunlik limit tugadi. Ertaga qayta urinib ko'ring." });
+  const learning = require("../lib/learning");
+  try {
+    const user = await learning.identity(event);
+    if (!learning.available(user) && !user.demo) throw learning.fail(403, "AI hozircha yopiq.");
+    await learning.consume(user, body.mode);
+  } catch (err) { return learning.errorResponse(err); }
 
   const tokenMap = {
     ielts_speaking: 500,

@@ -2411,3 +2411,5 @@ if (document.readyState === "loading") {
 } else {
   boot();
 }
+
+if (document.body?.dataset.page !== "admin") import("/assets/learning-api.js").then(m=>m.mount()).catch(()=>{});

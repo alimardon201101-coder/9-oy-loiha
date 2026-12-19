@@ -100,6 +100,32 @@
       <div id="aiWaitlistContainer" class="p-2"></div>
     </div>
   </section>
+
+  <!-- AI Statistika va Obuna Boshqaruvi -->
+  <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 pb-10">
+    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+      <div class="p-4 border-b border-slate-100 bg-slate-50/50 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-chart-line text-brand-600"></i>
+          <h3 class="font-bold text-slate-800 text-sm">AI Statistika va Oylik Obuna Boshqaruvi</h3>
+        </div>
+        <button id="btnRefreshAiStats" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition">
+          <i class="fa-solid fa-rotate mr-1"></i> Yangilash
+        </button>
+      </div>
+      <div id="aiStatsSummary" class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 border-b border-slate-100 bg-slate-50/30">
+        <div class="p-3 rounded-xl bg-white border border-slate-200"><div class="text-xs text-slate-500">Jami foydalanuvchi</div><div id="stTotalUsers" class="text-lg font-extrabold text-slate-900">0</div></div>
+        <div class="p-3 rounded-xl bg-white border border-slate-200"><div class="text-xs text-slate-500">Bugungi AI so‘rovlar</div><div id="stTodayReq" class="text-lg font-extrabold text-blue-600">0</div></div>
+        <div class="p-3 rounded-xl bg-white border border-slate-200"><div class="text-xs text-slate-500">Faol obunalar (Pro/VIP)</div><div id="stActiveSubs" class="text-lg font-extrabold text-emerald-600">0</div></div>
+        <div class="p-3 rounded-xl bg-white border border-slate-200"><div class="text-xs text-slate-500">Muddati tugaganlar</div><div id="stExpiredSubs" class="text-lg font-extrabold text-red-600">0</div></div>
+      </div>
+      <div id="aiUsersTableWrap" class="overflow-x-auto p-3">
+        <p class="text-xs text-slate-400 p-2">Yuklanmoqda...</p>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="/assets/learning-admin.js"></script>
   <script src="./assets/ai.js" defer></script>
 </body>
 

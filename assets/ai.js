@@ -218,7 +218,7 @@
   async function askAI(lang, content, plan) {
     const r = await fetch("/.netlify/functions/ai", {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: await (await import("/assets/learning-api.js")).headers(),
       body: JSON.stringify({ lang, plan: !!plan, messages: [{ role: "user", content }] })
     });
     const d = await r.json().catch(() => ({}));
@@ -452,7 +452,7 @@
     try {
       const r = await fetch("/.netlify/functions/ai", {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: await (await import("/assets/learning-api.js")).headers(),
         body: JSON.stringify({ lang: VOICE_LANG, voice: true, messages: VOICE_HIST })
       });
       const d = await r.json().catch(() => ({}));

@@ -776,7 +776,7 @@
       async function callAI(mode, messages) {
         const res = await fetch("/.netlify/functions/ai", {
           method: "POST",
-          headers: { "content-type": "application/json" },
+          headers: await (await import("/assets/learning-api.js")).headers(),
           body: JSON.stringify({ lang: currentLang, mode, studyContext: buildStudyContext(), messages })
         });
         const data = await res.json().catch(() => ({}));
@@ -1254,6 +1254,13 @@
       initFirebaseSync();
     })();
   </script>
-</body>
+<script type="module" src="/assets/learning-mount.js"></script>
+<script type="module">
+import {request} from "/assets/learning-api.js";
+const button=document.createElement("button");button.textContent="Tanlangan so‘zni saqlash";button.style.cssText="position:fixed;left:16px;bottom:65px;z-index:50;background:#1748b8;color:white;padding:10px;border-radius:10px";button.hidden=true;
+let selected="";
+document.addEventListener("selectionchange",()=>{const sel=window.getSelection();const t=sel?.toString().trim()||"";selected=t.length>0&&t.length<=120&&sel?.anchorNode?.parentElement?.closest("main")?t:"";button.hidden=!selected});
+button.onclick=async()=>{const word=selected;if(!word)return;const meaning=prompt("So‘zning o‘zbekcha tarjimasi");if(!meaning)return;try{const lang=document.documentElement.lang==="ko"?"korean":(document.querySelector('select[id*="lang"]')?.value==="korean"?"korean":"english");await request("cardSave",{word,meaning,lang});button.textContent="Saqlandi";setTimeout(()=>button.textContent="Tanlangan so‘zni saqlash",1800)}catch(e){alert(e.message)}};document.body.append(button);
+</script></body>
 
 </html>
