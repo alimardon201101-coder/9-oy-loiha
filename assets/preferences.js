@@ -14,7 +14,7 @@
  function translate(s){
   if(prefs.language==="uz")return s;
   const index=langs.indexOf(prefs.language),row=dictionary.get(normalize(s));
-  if(row)return row[index+1];
+  if(row)return row[index];
   let m=s.match(/^(\d+) \/ (\d+) dars(?: · (\d+%))?$/i);
   if(m){const unit=["dars","lessons","уроков","개 수업"][index];return m[1]+" / "+m[2]+" "+unit+(m[3]?" · "+m[3]:"")}
   m=s.match(/^Kunlik ma[qQ]sad: (\d+) ta mashg['‘’]ulot$/);
